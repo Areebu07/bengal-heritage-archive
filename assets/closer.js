@@ -42,7 +42,7 @@
     dots.textContent = ""; S.steps.forEach(function (x, i) { dots.appendChild(el("i", i === n ? "on" : "")); });
     prev.disabled = !n; next.textContent = n < S.steps.length - 1 ? "Next" : key === "band" ? "See the mint" : "See the band";
     [].forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.k === key)); });
-    history.replaceState(null, "", "closer?p=" + key + (n ? "&n=" + n : "")); frame();
+    frame(); try { history.replaceState(null, "", "closer?p=" + key + (n ? "&n=" + n : "")); } catch (e) {}
   }
   function open(k, i) {
     var S = SETS[k]; key = k; n = Math.max(0, Math.min(S.steps.length - 1, i || 0)); img.className = ""; img.width = S.w; img.height = S.h; img.alt = S.alt; img.src = "img/" + S.src + ".webp"; show();
