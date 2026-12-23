@@ -65,7 +65,9 @@
     ["1576","Mughal armies take Bengal","Bengal becomes a Subah of the empire. See the Ain-i-Akbari."],
     ["1757","Battle of Plassey","The East India Company gains control of Bengal's politics."],
     ["1765","Company receives the Diwani","The right to collect revenue. Land records and surveys grow from here."],
+    ["1781","Rennell\u2019s atlas","James Rennell publishes the first detailed maps of Bengal."],
     ["1793","Permanent Settlement","Fixes land revenue and creates the zamindari system behind many later land disputes."],
+    ["1828","Rammohun Roy\u2019s Brahmo Sabha","The Calcutta reformer starts the movement later called the Brahmo Samaj."],
     ["1858","Crown takes over from the Company","Direct British rule begins."],
     ["1905","Partition of Bengal","The new province of Eastern Bengal and Assam is formed, with Dacca as its capital."],
     ["1911","Partition annulled","The province of Eastern Bengal and Assam, behind many gazetteers, is dissolved in 1912. The imperial capital moves to Delhi."],
@@ -96,18 +98,18 @@
     c.appendChild(get);
     return c;
   }
-  // The quick link under a cover: the PDF, or the book page when the book is in several files.
-  function getLink(files, page, url) {
+  // The quick link under a cover: the reader, or the book page when the book is in several files.
+  function getLink(files, page, url, id) {
     if (!files) return ["Read at Project Gutenberg", url, true];
-    return files.length > 1 ? ["Read, " + files.length + " parts", page] : ["Read PDF, " + files[0][2], files[0][1], true];
+    return files.length > 1 ? ["Read, " + files.length + " parts", page] : ["Read", readAt(id, 1, 1)];
   }
 
-  function fileButtons(title, files) {
+  function fileButtons(title, files, id) {
     var btns = el("div", "btns" + (files.length > 1 ? " many" : ""));
     files.forEach(function (f, k) {
-      var read = el("a", "btn" + (k === 0 ? " solid" : ""), "Read " + f[0] + " · " + f[2]); read.href = f[1]; read.target = "_blank"; read.rel = "noopener";
+      var read = el("a", "btn" + (k === 0 ? " solid" : ""), files.length > 1 ? "Read " + f[0] : "Read this book"); read.href = readAt(id, k + 1, 1);
       btns.appendChild(read);
-      var dl = el("a", "btn", "Download"); dl.href = f[1]; dl.setAttribute("download", ""); dl.setAttribute("aria-label", "Download " + title + " " + f[0]);
+      var dl = el("a", "btn", "PDF, " + f[2]); dl.href = f[1]; dl.setAttribute("download", ""); dl.setAttribute("aria-label", "Download " + title + " " + f[0]);
       btns.appendChild(dl);
     });
     return btns;
@@ -122,7 +124,7 @@
   var drawer = document.getElementById("drawer");
   var items = (drawer ? BOOKS : []).map(function (b) {
     var iaid = bookKey(b);
-    var node = card({ title: b[1], by: b[2], year: b[3], page: bookPage(b), star: b[6], cover: COVERS[iaid], get: getLink(FILES[iaid], bookPage(b), b[5]) });
+    var node = card({ title: b[1], by: b[2], year: b[3], page: bookPage(b), star: b[6], cover: COVERS[iaid], get: getLink(FILES[iaid], bookPage(b), b[5], iaid) });
     node.id = "book-" + iaid.replace(/[^A-Za-z0-9]/g, "_");
     var dwords = DISTRICTS.filter(function (d) { return d[3] === iaid; }).map(function (d) { return d[1] + " " + d[4]; }).join(" ");
     node.classList.add("t-" + b[0]);
@@ -131,7 +133,7 @@
   (drawer ? READING : []).forEach(function (r, i) {
     if (!r) return;
     var page = "book?id=read-" + i, theme = READ_THEME[i];
-    var node = card({ title: r[0], by: r[1], year: r[2], cover: RCOVERS[r[5][0][1]], page: page, get: getLink(r[5], page) });
+    var node = card({ title: r[0], by: r[1], year: r[2], cover: RCOVERS[r[5][0][1]], page: page, get: getLink(r[5], page, null, "read-" + i) });
     node.id = "book-read_" + i;
     node.classList.add("t-" + theme);
     items.push({ theme: theme, node: node, year: r[2], title: r[0], id: "read-" + i, text: [r[0], r[1], r[2], r[4], r[6], THEMES[theme], (OV["read-" + i] ? OV["read-" + i].s + " " + OV["read-" + i].i.join(" ") : "")].join(" ").toLowerCase() });
@@ -194,16 +196,20 @@
 
   var tl = document.getElementById("tl");
   var TLQ = { "1576": "ain", "1765": "statistical", "1905": "eastern bengal and assam", "1911": "census" };
+  // A picture for some of the dates: [gallery name, caption].
+  var TLP = { "1576": ["akbar-throne", "Akbar\u2019s throne"], "1793": ["william-carey", "The printer William Carey came to Bengal this year"], "1828": ["rammohun-roy", ""], "1905": ["census-map-1901", "Bengal at the 1901 census"] };
   (tl ? TIMELINE : []).forEach(function (t) {
-    var li = el("li", "tl-card");
+    var li = el("li", "tl-card"), tp = TLP[t[0]], pic = tp && (window.GALLERY || []).filter(function (g) { return g.f === tp[0]; })[0];
     li.appendChild(el("span", "yr", t[0]));
     li.appendChild(el("h3", null, t[1]));
     li.appendChild(el("p", null, t[2]));
+    if (t[0] === "1781") { var ra = el("a", null, "Open the atlas"); ra.href = "atlas"; li.appendChild(ra); }
     if (TLQ[t[0]]) {
       var a = el("a", null, "See related books"); a.href = "catalog?q=" + encodeURIComponent(TLQ[t[0]]);
       a.addEventListener("click", function (e) { e.preventDefault(); goSearch(TLQ[t[0]]); });
       li.appendChild(a);
     }
+    if (pic) { var ta = el("a", "tl-pic"), ti = el("img"); ta.href = readAt(pic.b, pic.part, pic.p); ti.src = "img/old/" + pic.f + "-s.webp"; ti.alt = pic.t; ti.loading = "lazy"; ta.appendChild(ti); if (tp[1]) ta.appendChild(el("span", null, tp[1])); li.appendChild(ta); }
     tl.appendChild(li);
   });
   function tlStep(dir) { tl.scrollBy({ left: dir * Math.min(tl.clientWidth * 0.8, 320), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
@@ -214,7 +220,7 @@
   function n(tag, attrs, parent) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function addPins(svg, left) {
     DISTRICTS.forEach(function (d) {
-      var g = n("a", { "class": "pin", href: "book?id=" + encodeURIComponent(d[3]), "aria-label": d[1] + ": open its gazetteer" }, svg), l = left.indexOf(d[0]) > -1;
+      var g = n("a", { "class": "pin", href: "district?id=" + d[0], "aria-label": d[1] + " district" }, svg), l = left.indexOf(d[0]) > -1;
       n("circle", { cx: d[5], cy: d[6], r: 20, "class": "hit" }, g);
       n("circle", { cx: d[5], cy: d[6], r: 7 }, g);
       n("text", { x: d[5] + (l ? -11 : 11), y: d[6] + 4, "text-anchor": l ? "end" : "start" }, g).textContent = d[0] === "cht" ? "Hill Tracts" : d[1].replace(/ \(.*\)/, "");
@@ -227,7 +233,7 @@
     var mc = document.getElementById("map-card");
     var showDistrict = function (d) {
       var b = BOOKS.filter(function (x) { return bookKey(x) === d[3]; })[0], t = el("span");
-      mc.textContent = ""; mc.href = bookPage(b); mc.classList.add("t-GAZ");
+      mc.textContent = ""; mc.href = "district?id=" + d[0]; mc.classList.add("t-GAZ");
       mc.appendChild(cloth({ cover: COVERS[d[3]], eager: true }));
       t.appendChild(el("b", null, d[1])); t.appendChild(el("span", null, b[4])); t.appendChild(el("span", null, b[2] + ", " + b[3]));
       mc.appendChild(t);
@@ -237,22 +243,19 @@
     showDistrict(DISTRICTS.filter(function (d) { return d[0] === "dacca"; })[0] || DISTRICTS[0]);
   }
   if (pick) {
-    DISTRICTS.slice().sort(function (a, b) { return a[1].localeCompare(b[1]); }).forEach(function (d) { var o = el("option", null, d[1]); o.value = d[3]; pick.appendChild(o); });
-    document.getElementById("district-go").addEventListener("click", function () { if (pick.value) goBook(pick.value); else pick.focus(); });
+    DISTRICTS.slice().sort(function (a, b) { return a[1].localeCompare(b[1]); }).forEach(function (d) { var o = el("option", null, d[1]); o.value = d[0]; pick.appendChild(o); });
+    document.getElementById("district-go").addEventListener("click", function () { if (pick.value) location.href = "district?id=" + pick.value; else pick.focus(); });
   }
 
   // District map: today's borders (Natural Earth, public domain) with a pin per gazetteer district.
   (function () {
     if (!document.getElementById("map-svg")) return;
-    var svg = n("svg", { viewBox: "0 0 " + MAPD.W + " " + MAPD.H, role: "group", "aria-label": "Map of Bengal with a pin for each district gazetteer in the catalog" });
-    n("rect", { width: MAPD.W, height: MAPD.H, "class": "map-sea" }, svg);
-    ["india", "mm", "np", "bt"].forEach(function (k) { n("path", { d: MAPD[k], "class": "map-land" }, svg); });
-    n("path", { d: MAPD.bd, "class": "map-bd" }, svg);
-    [["INDIA", 14, 26], ["BANGLADESH", 232, 362], ["MYANMAR", 642, 690], ["BAY OF BENGAL", 250, 770]].forEach(function (l) { var t = n("text", { x: l[1], y: l[2], "class": "map-lbl" }, svg); t.textContent = l[0]; });
-    addPins(svg, ["dinajpur", "jalpaiguri", "nadia", "24parganas", "hooghly"]);
+    var svg = n("svg", { viewBox: "3 3 709 778", "class": "rivers-map", role: "group", "aria-label": "Map of Bengal with a link for each district" });
+    svg.innerHTML = window.RIVERS;
+    addPins(svg, ["dinajpur"]);
     document.getElementById("map-svg").appendChild(svg);
     var list = document.getElementById("district-list");
-    DISTRICTS.forEach(function (d) { var b = el("button", null, d[1]); b.type = "button"; b.addEventListener("click", function () { goBook(d[3]); }); list.appendChild(b); });
+    DISTRICTS.forEach(function (d) { var a = el("a", null, d[1]); a.href = "district?id=" + d[0]; list.appendChild(a); });
   })();
 
   // District quiz: a pointer to the right sources, not a genealogical determination.
@@ -354,6 +357,9 @@
   BOOKS.forEach(function (b) { if (FILES[bookKey(b)]) window.BOOK_INFO[bookKey(b)] = { title: b[1], year: b[3], page: bookPage(b), files: FILES[bookKey(b)] }; });
   READING.forEach(function (x, i) { if (x) window.BOOK_INFO["read-" + i] = { title: x[0], year: x[2], page: "book?id=read-" + i, files: x[5] }; });
 
+  // A page of a hosted book, opened in the reader. part counts from 1.
+  function readAt(id, part, page) { return "read?id=" + encodeURIComponent(id) + (part > 1 ? "&part=" + part : "") + "&page=" + page; }
+
   // Pictures from the books: tiles that open a full-screen viewer.
   function pictures(box, list, small, max) {
     list.slice(0, max || list.length).forEach(function (x, i) {
@@ -375,7 +381,7 @@
       h.textContent = x.t; p.textContent = x.n;
       src.textContent = "From "; a.textContent = k.title; a.href = k.page; src.appendChild(a);
       src.appendChild(document.createTextNode(", " + x.y + ". "));
-      var pg = el("a", null, "See the page"); pg.href = k.files[x.part - 1][1] + "#page=" + x.p; pg.target = "_blank"; pg.rel = "noopener"; src.appendChild(pg);
+      var pg = el("a", null, "See the page"); pg.href = readAt(x.b, x.part, x.p); src.appendChild(pg);
     }
     b("v-close", "\u00d7", "Close", function () { d.close(); });
     if (list.length > 1) { b("v-prev", "\u2039", "Previous picture", function () { show(at - 1); }); b("v-next", "\u203a", "Next picture", function () { show(at + 1); }); }
@@ -386,6 +392,8 @@
     d.addEventListener("close", function () { d.remove(); });
     document.body.appendChild(d); show(at); d.showModal();
   }
+  // What the other pages' own scripts use (districts.js, reader.js and so on).
+  window.WAYMARK = { el: el, svg: n, cloth: cloth, covers: COVERS, districts: DISTRICTS, map: MAPD, page: readAt, pictures: pictures, view: view };
   document.querySelectorAll("[data-pics]").forEach(function (box) {
     pictures(box, box.getAttribute("data-pics").split(" ").map(function (f) { return GALLERY.filter(function (x) { return x.f === f; })[0]; }));
   });
@@ -396,7 +404,7 @@
       wall.textContent = ""; pictures(wall, GALLERY.filter(function (x) { return !g || x.g === g; }));
       Array.prototype.forEach.call(pf.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.g === g)); });
     };
-    [["", "All"], ["river", "On the river"], ["city", "Buildings and towns"], ["people", "People"], ["ballad", "Ballad drawings"]].forEach(function (x) {
+    [["", "All"], ["river", "On the river"], ["city", "Buildings and towns"], ["people", "People"], ["court", "Art and court"], ["ballad", "Ballad drawings"]].forEach(function (x) {
       var b = el("button", null, x[1]); b.type = "button"; b.dataset.g = x[0]; b.addEventListener("click", function () { showPics(x[0]); }); pf.appendChild(b);
     });
     showPics("");
@@ -441,7 +449,7 @@
     var tags = el("p", "bp-tags");
     [b ? (gut ? "Project Gutenberg" : "Internet Archive scan") : rd[6], "Public domain (pre-1931)"].forEach(function (x) { tags.appendChild(el("span", null, x)); });
     ht.appendChild(tags);
-    if (files) ht.appendChild(fileButtons(title, files));
+    if (files) ht.appendChild(fileButtons(title, files, id));
     else if (b) {
       var gb = el("div", "btns"), g = el("a", "btn solid", "Read at " + (gut ? "Project Gutenberg" : "Internet Archive")); g.href = b[5]; g.target = "_blank"; g.rel = "noopener"; gb.appendChild(g); ht.appendChild(gb);
     }
@@ -467,10 +475,9 @@
       var cw = el("div"), many = files.length > 1, part = 0, list = null;
       chaps.forEach(function (c) {
         if (!list || (many && c[0] !== part)) { part = c[0]; if (many) cw.appendChild(el("h3", null, files[part - 1][0])); list = el("ul", "bp-chaps"); cw.appendChild(list); }
-        var li = el("li"), a = el("a", null, c[2]); a.href = files[c[0] - 1][1] + "#page=" + c[1]; a.target = "_blank"; a.rel = "noopener";
+        var li = el("li"), a = el("a", null, c[2]); a.href = readAt(id, c[0], c[1]);
         li.appendChild(a); li.appendChild(el("span", null, "p. " + c[1])); list.appendChild(li);
       });
-      cw.appendChild(el("p", "fine", "Each link opens the PDF at that page. If your phone opens it at the start, go to the page number shown."));
       section("Chapters", cw, side);
     }
     if (side.children.length) body.appendChild(side); else body.classList.add("solo");
@@ -487,7 +494,7 @@
     if (b && b[0] === "GAZ") section("How a gazetteer is organised", el("p", null, "District gazetteers in this series follow one plan: the land and rivers, history, the people, public health, agriculture, natural calamities, rents and prices, trades, communications, land revenue, administration, education, and an alphabetical gazetteer of places with an index. The same plan makes it easy to compare two districts."));
     if (b) {
       var ds = DISTRICTS.filter(function (d) { return d[3] === id; });
-      if (ds.length) { var dl = el("p"); var da = el("a", null, "Find it on the district map"); da.href = "explore#map"; dl.appendChild(document.createTextNode(ds.map(function (d) { return d[1]; }).join(", ") + ". ")); dl.appendChild(da); section("Place covered", dl); }
+      if (ds.length) { var dl = el("p"); var da = el("a", null, "See the district page"); da.href = "district?id=" + ds[0][0]; dl.appendChild(document.createTextNode(ds.map(function (d) { return d[1]; }).join(", ") + ". ")); dl.appendChild(da); section("Place covered", dl); }
       var rights = "Published " + b[3] + ", so in the public domain in the United States. " + (gut ? "Text from Project Gutenberg ebook " + id + "." : "Scan from Internet Archive item " + id + ".") + (files ? " Hosted here as a PDF for reading and download." : "");
       section("Source and rights", el("p", null, rights));
       section("Cite this book", cite);

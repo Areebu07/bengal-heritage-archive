@@ -95,7 +95,7 @@
     function show(n) {
       pages.slice(shown, shown + n).forEach(function (g) {
         var p = place(books[id], g), li = el("li"), link = el("a", null, (books[id].length > 1 ? b.files[p.part][0] + ", page " : "Page ") + p.page);
-        link.href = p.file + "#page=" + p.page; link.target = "_blank"; link.rel = "noopener";
+        link.href = window.WAYMARK.page(id, p.part + 1, p.page) + "&q=" + encodeURIComponent(words.join(" "));
         li.appendChild(link); list.appendChild(li);
         unzip("t/" + p.chunk + ".gz").then(function (t) { li.appendChild(snippet(JSON.parse(t)[p.at], words)); }).catch(function () {});
       });

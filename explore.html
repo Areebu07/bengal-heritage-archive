@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500&display=swap">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css?v=7d6da0ea">
+<link rel="stylesheet" href="assets/site.css?v=6dba3c2d">
 </head>
 <body class="inner">
 <div id="gt-host" aria-hidden="true"><div id="google_translate_element"></div></div>
@@ -193,32 +193,39 @@
 </header>
 
 <main id="top">
-  <section id="map">
+  <div class="d-top night p-top" id="map">
     <div class="wrap">
-      <div class="prose stack">
-        <p class="label">Explore by place</p>
+      <div class="d-say">
         <h1>Which district was your family from?</h1>
-        <p>Tap a dot to open that district's gazetteer. Not sure? Take the quiz.</p>
+        <p>Tap a dot, or pick a name. Each district has its own page: how many people lived there, its old book, its pictures and its place on the map of 1781.</p>
+        <div class="d-all" id="district-list" role="group" aria-label="Districts"></div>
+        <p>Not sure? <a href="#quiz">Take the short quiz</a>.</p>
       </div>
-      <div class="explore">
-        <div class="mapbox">
-          <div id="map-svg"></div>
-          <div class="dlist" id="district-list" role="group" aria-label="Districts with a gazetteer"></div>
-          <p class="mapnote">Dots are the approximate centers of the districts we hold gazetteers for. Borders shown are today's, from Natural Earth (public domain). District boundaries changed after 1947 and again since, so use the gazetteer to check which villages belonged to which district.</p>
-        </div>
-        <div class="quiz" id="quiz" aria-live="polite"></div>
+      <figure class="x-map"><div id="map-svg"></div><figcaption>Dots mark the rough center of each district. Rivers and borders are today’s, from Natural Earth. District borders have changed since the books were written.</figcaption></figure>
+    </div>
+    <div class="frieze thin" aria-hidden="true"></div>
+  </div>
+
+  <section id="stories">
+    <div class="wrap">
+      <h2>Step inside</h2>
+      <div class="tales">
+        <a class="tale malua" href="malua"><span class="t-art" style="--pic:url(../img/story-malua-2.webp)"></span><span class="t-txt"><b>Malua</b><span>A village love story, told in the drawings and words of a 1923 book.</span></span></a>
+        <a class="tale river" href="river"><span class="t-art"><img src="img/atlas/east.webp" alt="" loading="lazy"><svg viewBox="0 0 6724 3208" aria-hidden="true"><path d="M2575 235C2640 300 2600 420 2650 500S2760 690 2880 755S3110 850 3260 845S3560 960 3610 1110S3700 1420 3850 1560S3850 1790 4010 1820S4150 1980 4200 2060S4340 2070 4350 2120S4290 2330 4160 2370S4020 2480 3990 2620S3900 2880 3730 3070"/></svg></span><span class="t-txt"><b>The river that moved</b><span>In 1781 the Brahmaputra ran past Mymensingh. Then it left.</span></span></a>
+        <a class="tale atlas-t" href="atlas"><span class="t-art"><img src="img/atlas/delta-3-1.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Bengal in 1781</b><span>The first detailed atlas, close enough to read the village names.</span></span></a>
       </div>
     </div>
   </section>
 
-  <hr class="stitch">
+  <section class="band" id="quiz-band">
+    <div class="wrap"><h2>Not sure where they came from?</h2><div class="quiz" id="quiz" aria-live="polite"></div></div>
+  </section>
 
   <section id="timeline">
     <div class="wrap">
       <div class="prose stack">
-        <p class="label">Context</p>
-        <h2>Bengal in ten dates</h2>
-        <p>A short frame for reading the catalog. The gazetteers, for instance, were written for the province of Eastern Bengal and Assam, which existed only from 1905 to 1912.</p>
+        <h2>Bengal in twelve dates</h2>
+        <p>Many of the gazetteers were written for the province of Eastern Bengal and Assam, which existed only from 1905 to 1912.</p>
       </div>
       <div class="tl-ctl"><button type="button" id="tl-prev" aria-label="Earlier events">&larr;</button><button type="button" id="tl-next" aria-label="Later events">&rarr;</button><span>Swipe or use the arrows</span></div>
       <ol class="tl-track" id="tl" tabindex="0" role="region" aria-label="Timeline of Bengal, scroll sideways"></ol>
@@ -230,7 +237,6 @@
   <section id="glossary">
     <div class="wrap">
       <div class="prose stack">
-        <p class="label">Glossary</p>
         <h2>Old words in the books</h2>
         <p>Eight terms you will meet in the gazetteers and censuses. Spellings vary from book to book.</p>
       </div>
@@ -254,14 +260,16 @@
       <p class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="mk-stone" d="M5 30V14a11 11 0 0 1 22 0v16z"/><path class="mk-river" d="M16 7c-5 4 5 7 0 11.500s4 7 0 11.500"/></svg><span>Waymark Project</span></p>
       <p><b>Waymark Project, Inc.</b> is a Maryland nonprofit corporation run by volunteers. It is recognized by the IRS as a 501(c)(3) public charity. It does not accept donations at this time. Its first program is the <b>Bengal Heritage Archive</b>.</p>
     </div>
-    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Map and quiz</a></li><li><a href="explore#timeline">Timeline</a></li><li><a href="explore#glossary">Glossary</a></li></ul></div>
+    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Districts</a></li><li><a href="malua">Malua, a ballad</a></li><li><a href="river">The river that moved</a></li><li><a href="atlas">Atlas of 1781</a></li><li><a href="explore#timeline">Timeline</a></li><li><a href="explore#glossary">Glossary</a></li></ul></div>
     <div><p class="label">Organization</p><ul><li><a href="about">About us</a></li><li><a href="governance">Governance</a></li><li><a href="about#papers">Family papers</a></li><li><a href="contact">FAQ &amp; contact</a></li></ul></div>
     <div><p class="label">Standards</p><ul><li><a href="about#standards">Standards</a></li><li><a href="about#cite">How to cite</a></li><li><a href="about#corrections">Corrections</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></div>
     <p class="f-src">Book scans come from the Internet Archive, the Digital Library of India and Project Gutenberg. Catalog descriptions are our own and may be reused with credit.</p>
   </div>
 </footer>
 
-<script src="assets/site.js?v=7d6da0ea"></script>
-<script src="assets/ui.js?v=7d6da0ea"></script>
+<script src="assets/gallery.js?v=6dba3c2d"></script>
+<script src="assets/rivers.js?v=6dba3c2d"></script>
+<script src="assets/site.js?v=6dba3c2d"></script>
+<script src="assets/ui.js?v=6dba3c2d"></script>
 </body>
 </html>
