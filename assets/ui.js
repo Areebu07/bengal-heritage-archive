@@ -1,7 +1,7 @@
-// Interface layer: menu, progress bar, back-to-top and motion. The site works without it; motion is skipped for visitors who ask for less.
+// Interface layer: menu, progress bar, back-to-top and motion. The site works without it; motion plays for everyone unless they press "Turn off animations" in the footer.
 (function () {
   var doc = document.documentElement, top = document.querySelector(".top");
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var calm = document.documentElement.classList.contains("still");
 
   // Menu (phones) and the submenus
   var menu = document.getElementById("menu"), subs = [].slice.call(document.querySelectorAll(".sub-btn"));
@@ -40,6 +40,14 @@
   }
   addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+  // The choice is kept in this browser; the page reloads so every animation follows it.
+  var foot = document.querySelector("footer .f-about");
+  if (foot) {
+    var sw = document.createElement("button"); sw.type = "button"; sw.className = "f-still"; sw.textContent = calm ? "Turn on animations" : "Turn off animations";
+    sw.addEventListener("click", function () { try { if (calm) localStorage.removeItem("motion"); else localStorage.setItem("motion", "off"); } catch (e) {} location.reload(); });
+    foot.appendChild(sw);
+  }
 
   if (calm || !("IntersectionObserver" in window) || !Element.prototype.animate) return;
 

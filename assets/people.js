@@ -3,7 +3,7 @@
   "use strict";
   var W = window.WAYMARK, D = window.DISTRICT_INFO, map = document.getElementById("pop-map"); if (!W || !D || !map) return;
   var YEARS = [1872, 1881, 1891, 1901, 1911], range = document.getElementById("pop-range"), play = document.getElementById("pop-play"), say = document.getElementById("pop-say"), big = document.getElementById("pop-year"), sum = document.getElementById("pop-sum");
-  var picked = null, run = 0, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var picked = null, run = 0, calm = document.documentElement.classList.contains("still");
   function at(p, y) { var i = 0; while (i < 3 && y > YEARS[i + 1]) i++; return p[i] + (p[i + 1] - p[i]) * (y - YEARS[i]) / (YEARS[i + 1] - YEARS[i]); }
   map.innerHTML = window.RIVERS;
   var all = W.districts.map(function (o) {

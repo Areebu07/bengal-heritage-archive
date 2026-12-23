@@ -22,7 +22,7 @@
     east: [["Dhaka", 3511, 2599], ["Cumilla", 4662, 3063], ["Faridpur", 2677, 2835], ["Kushtia", 1607, 2356], ["Mymensingh", 3503, 1003], ["Rajshahi", 831, 1607], ["Bogura", 1963, 848], ["Sylhet", 5662, 787], ["Sirajganj", 2457, 1477], ["Tangail", 2786, 1803], ["Brahmanbaria", 4551, 2261], ["Pabna", 1784, 2197]],
     north: [["Bogura", 3795, 3614], ["Rangpur", 3650, 2195], ["Dinajpur", 2766, 2355], ["Jalpaiguri", 2909, 951], ["Siliguri", 2496, 640], ["Cooch Behar", 3950, 1286], ["Dhubri", 4713, 1787], ["Purnia", 1088, 2076], ["English Bazar", 2024, 3325], ["Kurigram", 4216, 2107]]
   };
-  var T = 1000, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var T = 1000, calm = document.documentElement.classList.contains("still");
 
   // view(box, sheet, still): a map that can be dragged, zoomed and sent to a spot. still leaves out the controls.
   function view(box, name, still) {
