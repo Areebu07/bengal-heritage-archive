@@ -5,11 +5,10 @@ A static multi-page site (no build step): `index.html` (home), `catalog.html`, `
 ## Credibility pieces
 `about.html` holds the founder note, the method (how each entry is checked), the corrections log and the privacy note. Add a dated line to the corrections log (`#corrections`) whenever a card is fixed. `sitemap.xml` and the canonical and social tags use `https://waymark.areebuzzaman.com/`; update them if the address changes. `404.html` is served for unknown paths (`not_found_handling` in `wrangler.jsonc`).
 
-## Before going live
-- Contact email is archive@areebuzzaman.com (set).
-- Fill the remaining placeholder: the founder's personal note under "How it started" in `about.html`.
-- Confirm the working name "Bengal Heritage Archive" isn't already taken (search the name, IRS Tax Exempt Organization Search, Maryland SDAT business search).
-- Keep the footer wording ("independent, volunteer-run project ... not a registered nonprofit") until the organization is incorporated and IRS-recognized.
+## Status wording
+- Contact email is hello@areebuzzaman.com (one address for everything).
+- Waymark Project, Inc. is a Maryland nonprofit, recognized by the IRS as a 501(c)(3) public charity (letter dated 30 Nov 2026, effective 2 Nov 2026). No donate button or donation wording until the board passes a resolution.
+- Keep personal details minimal: no street address, no founder biography.
 - Family papers stay "Closed" and unnamed until the family signs off. No photos of living people.
 
 ## Address
