@@ -1,0 +1,423 @@
+# The place-name finder's list. One place per line, under the book its page comes from:
+#   old name as the book prints it | today's spelling and other spellings | today's district | page (only when the headword scan cannot find it)
+# tools/build-places.py checks every name against the page text and writes assets/places.js.
+
+@dacca daccaallen00alle 182
+Dacca|Dhaka, Jahangirnagar|Dhaka|183
+Baidya Bazar|Baidyer Bazar|Narayanganj
+Bajrajogini|Bajrayogini, Vajrayogini|Munshiganj
+Baliati|Baliati|Manikganj|182
+Barmi|Barmi|Gazipur
+Baradi|Baradi|Narayanganj
+Bhagyakul|Bhagyakul|Munshiganj|183
+Dasora|Dashora|Manikganj
+Dhamrai||Dhaka
+Dhankora||Manikganj
+Durduria||Gazipur
+Jaydebpur|Joydebpur, Gazipur, Bhawal|Gazipur
+Kaliganj||Gazipur
+Kapasia||Gazipur
+Kasimpur|Kashimpur|Gazipur
+Lohajang|Louhajang|Munshiganj
+Mirkadim||Munshiganj
+Mirpur||Dhaka
+Manohardi|Monohardi|Narsingdi
+Munshiganj|Munshigonj|Munshiganj
+Nangalband|Langalbandh|Narayanganj
+Narayanganj|Narayangonj|Narayanganj
+Narsinghdi|Narsingdi|Narsingdi
+Raipura||Narsingdi
+Rajabari||Munshiganj|202
+Rampal||Munshiganj
+Rekabi Bazar|Rikabi Bazar|Munshiganj|202
+Rupganj|Rupgonj|Narayanganj
+
+@bogra dli.ministry.07911 157
+Bogra|Bogura|Bogura
+Badal|Badalgachhi|Naogaon
+Belamla|Bel Amla|Joypurhat
+Bhawanipur|Bhabanipur|Bogura
+Hilli|Hili|Dinajpur
+Jaipur|Joypurhat, Jaipur Hat|Joypurhat
+Khanjanpur||Joypurhat
+Khetlal||Joypurhat
+Mahasthan|Mahasthangarh, Pundranagar|Bogura
+Naokhila|Naukhila|Bogura
+Sherpur||Bogura
+Sibganj|Shibganj|Bogura
+Vasu Bihar|Bhasu Bihar|Bogura
+
+@chittagong in.ernet.dli.2015.228204 186
+Chittagong|Chattogram, Islamabad|Chattogram
+Cox's Bazar|Coxs Bazar|Cox's Bazar
+Garjania|Garjoniya|Cox's Bazar
+Hathazari||Chattogram
+Kutubdia||Cox's Bazar
+Maiskhal|Maheshkhali, Moheshkhali|Cox's Bazar
+Patiya|Potiya|Chattogram
+Phatikchari|Fatikchhari|Chattogram
+Ramu||Cox's Bazar
+Raojan|Rauzan|Chattogram
+Satkania||Chattogram
+Shahpuri|Shah Porir Dwip, Shahparir Dwip|Cox's Bazar
+Sitakund|Sitakunda|Chattogram
+
+@cht dli.ministry.07913 108
+Ajodhya Bazar|Ayodhya|Khagrachhari
+Bandarban||Bandarban
+Barkal||Rangamati
+Chandraghona||Rangamati|109
+Kasalong|Kassalong|Rangamati
+Lama||Bandarban
+Mahalcheri|Mahalchhari|Khagrachhari
+Nainyachur|Naniarchar|Rangamati
+Rangamati||Rangamati
+Ruma||Bandarban
+Ramghar|Ramgarh|Khagrachhari
+Shubalong|Shuvolong, Subalong|Rangamati
+
+@dinajpur in.ernet.dli.2015.228205 140
+Dinajpur||Dinajpur
+Balurghat||Dakshin Dinajpur (India)
+Churaman||Uttar Dinajpur (India)
+Gangarampur|Bangarh, Devkot|Dakshin Dinajpur (India)
+Ghoraghat||Dinajpur
+Haripur||Thakurgaon
+Kantanagar|Kantajew Temple, Kantaji Temple, Kantanagar|Dinajpur
+Khansama||Dinajpur
+Mahipal-dighi|Mahipal Dighi|Dakshin Dinajpur (India)
+Nawabganj||Dinajpur
+Nekmarad|Nekmard|Thakurgaon
+Nithpur|Nitpur|Naogaon
+Parbatipur||Dinajpur
+Phulbari|Fulbari|Dinajpur
+Raiganj||Uttar Dinajpur (India)
+Sapahar||Naogaon
+Thakurgaon||Thakurgaon
+
+@nadia dli.ministry.07416 172
+Nadia|Nabadwip, Navadvipa|Nadia (India)
+Aranghata||Nadia (India)
+Bagula||Nadia (India)
+Birnagar|Ula|Nadia (India)
+Chakdaha||Nadia (India)
+Chuadanga||Chuadanga
+Damukdia||Kushtia
+Ghoshpara||Nadia (India)
+Ghurni||Nadia (India)
+Hanskhali||Nadia (India)
+Kapasdanga|Karpasdanga|Chuadanga
+Khoksa||Kushtia
+Krishnagar|Krishnanagar|Nadia (India)
+Kumarkhali||Kushtia
+Kushtia||Kushtia
+Plassey|Palashi|Nadia (India)
+Poradah|Poradaha|Kushtia
+Ranaghat||Nadia (India)
+Santipur|Shantipur|Nadia (India)
+Sibnibas|Shibnibas|Nadia (India)
+Swarupganj||Nadia (India)
+Meherpur||Meherpur
+
+@jalpaiguri dli.ministry.07915 154
+Jalpaiguri||Jalpaiguri (India)
+Alipur Duar|Alipurduar|Alipurduar (India)
+Ambari Falakata||Jalpaiguri (India)
+Bagrakot||Jalpaiguri (India)
+Barnes Junction||Jalpaiguri (India)
+Bhitargarh||Panchagarh
+Boda||Panchagarh
+Buxa|Baksa Duar|Alipurduar (India)
+Chalsa||Jalpaiguri (India)
+Dam-Dim|Damdim|Jalpaiguri (India)
+Dhupguri||Jalpaiguri (India)
+Domohani||Jalpaiguri (India)
+Falakata||Alipurduar (India)
+Gairkata||Jalpaiguri (India)
+Jalpes|Jalpesh|Jalpaiguri (India)
+Kumargram||Alipurduar (India)
+Madari Hat|Madarihat|Alipurduar (India)
+Mainaguri|Maynaguri|Jalpaiguri (India)
+Mal|Malbazar|Jalpaiguri (India)
+Matiali|Matelli|Jalpaiguri (India)
+Nagrakata||Jalpaiguri (India)
+Patgram||Lalmonirhat
+Rajabhatkhoa|Rajabhatkhawa|Alipurduar (India)
+Rajganj||Jalpaiguri (India)
+Ramshai Hat|Ramsai|Jalpaiguri (India)
+Titalya|Tetulia|Panchagarh
+
+@noakhali dli.ministry.07917 37
+Sudharam|Noakhali town, Maijdee|Noakhali|41
+Bhulua|Bhullua|Noakhali
+Feni||Feni
+Lakhipur|Lakshmipur, Laxmipur, Luckipour|Lakshmipur
+Raipur||Lakshmipur
+Sandwip|Sondwip, Sandip|Chattogram
+Jagdia|Jugdia|
+
+@24parganas dli.ministry.07372 214
+Achipur|Achhipur|South 24 Parganas (India)
+Alipore|Alipur|Kolkata (India)
+Baduria||North 24 Parganas (India)
+Baraset|Barasat|North 24 Parganas (India)
+Barnagore|Baranagar|North 24 Parganas (India)
+Barrackpore|Barrackpur|North 24 Parganas (India)
+Baruipur||South 24 Parganas (India)
+Basirhat|Bashirhat|North 24 Parganas (India)
+Bhatpara||North 24 Parganas (India)
+Budge-Budge|Budge Budge, Bajbaj|South 24 Parganas (India)
+Canning|Port Canning|South 24 Parganas (India)
+Cossipur-Chitpur|Cossipore, Kashipur, Chitpur|Kolkata (India)
+Diamond Harbour||South 24 Parganas (India)
+Dum-Dum|Dum Dum, Dumdum|North 24 Parganas (India)
+Falta||South 24 Parganas (India)
+Fraserganj||South 24 Parganas (India)
+Garden Reach||Kolkata (India)
+Garulia||North 24 Parganas (India)
+Gobardanga||North 24 Parganas (India)
+Halishahar|Halisahar|North 24 Parganas (India)
+Haroa||North 24 Parganas (India)
+Hasanabad||North 24 Parganas (India)
+Henckellganj|Hingalganj|North 24 Parganas (India)
+Ichapur|Ichhapur|North 24 Parganas (India)
+Jaynagar|Joynagar|South 24 Parganas (India)
+Kamarhati||North 24 Parganas (India)
+Kanchrapara||North 24 Parganas (India)
+Kankinara||North 24 Parganas (India)
+Khardah|Khardaha|North 24 Parganas (India)
+Kulpi||South 24 Parganas (India)
+Magra Hat|Magrahat|South 24 Parganas (India)
+Maniktala||Kolkata (India)
+Naihati||North 24 Parganas (India)
+Palta||North 24 Parganas (India)
+Panihati||North 24 Parganas (India)
+Rajpur||South 24 Parganas (India)
+Sagar Island|Ganga Sagar, Gangasagar|South 24 Parganas (India)
+Salt Water Lake|Salt Lake, Bidhannagar|North 24 Parganas (India)
+Shamnagar|Shyamnagar|North 24 Parganas (India)
+South Suburbs|Behala|Kolkata (India)
+Taki||North 24 Parganas (India)
+Titagarh||North 24 Parganas (India)
+Tollygunge|Tollyganj|Kolkata (India)
+
+@hooghly dli.csl.3116 251
+Hooghly|Hugli|Hooghly (India)
+Arambagh|Jahanabad|Hooghly (India)
+Badanganj||Hooghly (India)
+Bainchi|Boinchi|Hooghly (India)
+Balagarh||Hooghly (India)
+Ballabhpur||Hooghly (India)
+Bandel||Hooghly (India)|257
+Bhadreswar|Bhadreshwar|Hooghly (India)
+Bhitargarh||Hooghly (India)
+Champdani||Hooghly (India)
+Chandernagore|Chandannagar|Hooghly (India)
+Chanditala||Hooghly (India)
+Chinsura|Chuchura, Chinsurah|Hooghly (India)
+Dadpur||Hooghly (India)
+Dhaniakhali|Dhaniakhali|Hooghly (India)
+Diwanganj|Dewanganj|Hooghly (India)|267
+Dwarbasini||Hooghly (India)
+Haripal||Hooghly (India)
+Inchura||Hooghly (India)
+Janai||Hooghly (India)
+Khanakul||Hooghly (India)
+Konnagar||Hooghly (India)
+Kotrang||Hooghly (India)
+Magra|Mogra|Hooghly (India)
+Mandaran|Garh Mandaran|Hooghly (India)
+Nalikul||Hooghly (India)
+Pandua||Hooghly (India)
+Phurphura|Furfura Sharif|Hooghly (India)
+Polba||Hooghly (India)
+Pursura||Hooghly (India)
+Rajbalhat||Hooghly (India)
+Satgaon|Saptagram|Hooghly (India)
+Serampore|Srirampur, Shrirampur|Hooghly (India)
+Sheoraphuli|Seoraphuli|Hooghly (India)|328
+Singur||Hooghly (India)|328
+Tarakeswar|Tarakeshwar|Hooghly (India)|328
+Tribeni||Hooghly (India)|331
+
+@khulna dli.ministry.07400 169
+Khulna|Culna|Khulna
+Alaipur||Khulna
+Amadi||Khulna
+Asasuni|Assasuni|Satkhira|170
+Bagherhat|Bagerhat|Bagerhat
+Bardal|Bardal|Satkhira
+Chandkhali||Khulna
+Chitalmari||Bagerhat
+Chuknagar||Khulna
+Damrail||Satkhira
+Daulatpur||Khulna
+Dumria|Dumuria|Khulna
+Fakirhat||Bagerhat
+Iswaripur|Ishwaripur, Jessoreswari|Satkhira
+Jatrapur||Bagerhat
+Kachua||Bagerhat
+Kalaroa||Satkhira
+Kaliganj||Satkhira
+Kapilmuni||Khulna
+Katipara||Khulna
+Labsa||Satkhira
+Magura||Satkhira
+Mansa||Bagerhat
+Masjidkur||Khulna
+Mollahat||Bagerhat
+Morrellganj|Morrelganj|Bagerhat
+Paikgacha|Paikgachha|Khulna
+Patkelghata||Satkhira
+Phultala||Khulna
+Rampal||Bagerhat
+Satkhira||Satkhira
+Senhati||Khulna
+Sundarbans|Sundarban, Soonderbuns|Khulna
+Tala||Satkhira
+
+@murshidabad dli.ministry.07411 179
+Murshidabad|Moorshedabad, Makhsudabad|Murshidabad (India)
+Baranagar||Murshidabad (India)
+Berhampore|Baharampur|Murshidabad (India)
+Bhagwangola||Murshidabad (India)|189
+Cossimbazar|Kasimbazar, Kashimbazar|Murshidabad (India)
+Dhulian||Murshidabad (India)
+Ghiasabad||Murshidabad (India)
+Giria||Murshidabad (India)
+Jangipur||Murshidabad (India)
+Jiaganj||Murshidabad (India)
+Kalkapur||Murshidabad (India)
+Kandi||Murshidabad (India)
+Lalbagh||Murshidabad (India)
+Maidapur||Murshidabad (India)
+Nashipur||Murshidabad (India)
+Raghunathganj||Murshidabad (India)
+Rangamati|Karnasuvarna, Karnasubarna|Murshidabad (India)
+Sagardighi||Murshidabad (India)
+Saidabad||Murshidabad (India)
+
+@pabna dli.ministry.07417 122
+Pabna|Pubna|Pabna
+Bera||Pabna
+Chatmohar||Pabna
+Handial||Pabna|123
+Hati Kumrail|Hatikumrul|Sirajganj
+Potajia||Sirajganj
+Sara|Ishwardi, Hardinge Bridge|Pabna
+Shahzadpur||Sirajganj
+Sirajganj|Serajganj|Sirajganj
+Tantiband||Pabna
+Taras|Tarash|Sirajganj
+Ullapara||Sirajganj
+
+@rajshahi dli.csl.3031 161
+Rampur Boalia|Rajshahi, Boalia, Bauleah|Rajshahi
+Badalgachhi||Naogaon
+Bagatipara||Natore
+Bagha||Rajshahi
+Balihar||Naogaon
+Bhandarpur||Naogaon
+Bilmaria||Natore
+Dayarampur||Natore
+Dighapatia||Natore
+Dubalhati||Naogaon
+Godagari||Rajshahi
+Gurudaspur||Natore
+Kalam||Natore
+Kasimpur||Naogaon
+Kusumba|Kusumba Mosque|Naogaon
+Lakshmanhati||Natore
+Lalpur||Natore
+Mahadebpur||Naogaon
+Malanchi||Natore
+Manda||Naogaon
+Naogaon||Naogaon
+Nator|Natore|Natore
+Niamatpur||Naogaon
+Paharpur|Somapura Mahavihara, Sompur Bihar|Naogaon
+Pananagar||Rajshahi
+Puthia||Rajshahi
+Tahirpur|Taherpur|Rajshahi
+
+@rangpur dli.ministry.07919 150
+Rangpur|Rungpore|Rangpur
+Domar||Nilphamari
+Fulchari|Fulchhari, Phulchhari|Gaibandha
+Gaibanda|Gaibandha|Gaibandha
+Kakina||Lalmonirhat
+Kurigram||Kurigram
+Nilphamari||Nilphamari
+Saidpur|Syedpur|Nilphamari
+Tajhat||Rangpur
+Bardhankote|Bardhankuthi|Gaibandha
+Dimla||Nilphamari
+
+@mymensingh dli.ministry.07413 28
+Mymensingh|Nasirabad|Mymensingh|40
+Adampur||Kishoreganj
+Atia||Tangail
+Bajitpur||Kishoreganj|31
+Bhairab Bazar|Bhairab|Kishoreganj
+Datta Bazar||Mymensingh|31
+Dewanganj||Jamalpur
+Dilduar|Delduar|Tangail
+Durgapur|Susang Durgapur, Susung|Netrokona
+Elashin||Tangail
+Gafargaon|Gaffargaon|Mymensingh
+Gopalpur||Tangail
+Hiluchia||Kishoreganj
+Itna||Kishoreganj
+Jagannathganj||Jamalpur
+Jamalpur||Jamalpur
+Jamurki||Tangail
+Karatia|Korotia|Tangail
+Karimganj||Kishoreganj
+Katiadi||Kishoreganj
+Khaliajuri||Netrokona
+Kishorganj|Kishoreganj|Kishoreganj
+Madanpur||Netrokona
+Madhupur||Tangail
+Mohanganj||Netrokona
+Mriga||Kishoreganj
+Muktagacha|Muktagachha|Mymensingh
+Netrakona|Netrokona|Netrokona
+Nikli-Dampara|Nikli|Kishoreganj
+Nilganj||Kishoreganj
+Pingna||Jamalpur
+Purbadhala||Netrokona
+Sarisabari|Sarishabari|Jamalpur
+Sherpur||Sherpur
+Santosh||Tangail
+Tangail||Tangail|49
+Tarail||Kishoreganj
+
+@tippera dli.ministry.07920 118
+Comilla|Cumilla, Tippera|Cumilla
+Brahmanbaria|B. Baria|Brahmanbaria
+Chandpur||Chandpur
+Daulatganj|Laksam|Cumilla
+Sarail||Brahmanbaria
+
+# Hunter's Statistical Account, 1875, and Beveridge's Bakarganj, 1876, for places with no gazetteer chapter here. A dash means the site has no page for that old district.
+@dacca india.history.resource.77657 60 1
+Manikganj||Manikganj|66
+Sabhar|Savar|Dhaka|67
+Sholaghar||Munshiganj|67
+Siddhiganj|Siddhirganj|Narayanganj|67
+
+@- india.history.resource.77657 40 3
+Faridpur|Furreedpore|Faridpur|43
+Bhanga||Faridpur|43
+Gopalganj||Gopalganj|43
+Boalmari||Faridpur|43
+Sayyidpur|Saidpur|Faridpur|43
+Madhukhali||Faridpur|43
+Kamarkhali||Faridpur|43
+Goalanda|Goalundo, Goalundo Ghat|Rajbari|44
+Satair||Faridpur|44
+
+@bakarganj districtofbkar00beve 30 1
+Barisal|Barishal, Bakarganj, Backergunge|Barishal|36
+Nalchiti|Nalchity|Jhalokati|180
+Daulat Khan|Daulatkhan|Bhola|38

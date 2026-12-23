@@ -150,6 +150,16 @@
     search(q, pick.value);
   }
 
+  function load() {
+    return fetch("search/meta.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("meta"); return r.json(); }).then(function (m) { meta = m; return m; });
+  }
+
+  // The place-name finder borrows the word lists and the page texts.
+  if (!form) {
+    window.WAYMARK_WORDS = function () { return load().then(function (m) { return { books: m.books, shards: m.shards, unzip: unzip, lookup: lookup, place: place, snippet: snippet }; }); };
+    return;
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var to = address(box.value.trim(), pick.value);
@@ -158,8 +168,7 @@
   pick.addEventListener("change", function () { if (box.value.trim()) location.hash = address(box.value.trim(), pick.value); });
 
   if (!window.DecompressionStream) { status.textContent = "This browser is too old for the search. You can still open any book and use its own find tool."; return; }
-  fetch("search/meta.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("meta"); return r.json(); }).then(function (m) {
-    meta = m;
+  load().then(function (m) {
     m.stop.forEach(function (w) { stop[w] = 1; });
     m.books.forEach(function (b) {
       books[b[0]] = b[1];
