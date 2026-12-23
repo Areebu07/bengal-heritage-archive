@@ -1,7 +1,7 @@
 // The district pages: /district?id=noakhali. Each entry holds
 //   now    today's districts on roughly the same ground
 //   pop    people counted in 1872, 1881, 1891, 1901 and 1911 (Census of India 1911, Bengal tables, Table II)
-//   q      a passage from the district's own book, with the file number and page it is on
+//   q      a passage from the district's own book, with the page it is on
 //   books  other books that name the district, with the word to search and the number of pages found
 //   pics   pictures in assets/gallery.js
 //   bg     the picture behind the district's name, and which part of it to keep in view
@@ -9,61 +9,61 @@
   "use strict";
   var D = {
     dacca: { now: "Dhaka, Gazipur, Manikganj, Munshiganj, Narayanganj and Narsingdi", pop: [1824867, 2087041, 2390816, 2644435, 2960402],
-      q: ["A visitor to one of these hamlets may see a grey-bearded patriarch swimming towards him from the fields and may be asked for alms by an old woman standing in water breast high amongst the jute plants.", 1, 15],
+      q: ["A visitor to one of these hamlets may see a grey-bearded patriarch swimming towards him from the fields and may be asked for alms by an old woman standing in water breast high amongst the jute plants.", 15],
       find: "dacca", books: [["asketchtopograp00taylgoog"], ["romanceofeastern00brad"], ["india.history.resource.77657"], ["notes-on-the-races-castes-and-trades-of-eastern-bengal-by-james-wise-ed-1883"]],
       pics: "lalbagh-fort dhakeshwari pari-bibi satgumbad isha-khan-cannon janmashtami-elephants anchor-sonargaon ferry-dhaleshwari", bg: ["lalbagh-fort", "50% 60%"] },
     mymensingh: { now: "Mymensingh, Jamalpur, Kishoreganj, Netrokona, Sherpur and Tangail", pop: [2354794, 3058322, 3475166, 3918102, 4526422],
-      q: ["Except at the ploughing season it is one expanse of vivid green up to the horizon, the whole of which is belted with groups of houses hidden in clusters of graceful bamboos and palms.", 1, 11],
+      q: ["Except at the ploughing season it is one expanse of vivid green up to the horizon, the whole of which is belted with groups of houses hidden in clusters of graceful bamboos and palms.", 11],
       find: "mymensingh", books: [["easternbengalbal032892mbp"], ["easternbengaibal11dine"], ["india.history.resource.77657"]],
       pics: "chandravati malua-steps kenaram isha-khan-mosque kamala isha-khan-inscription santi madina", bg: ["isha-khan-mosque", "50% 60%"] },
     bakarganj: { now: "Barishal, Barguna, Bhola, Jhalokathi, Patuakhali and Pirojpur", pop: [1887586, 1900889, 2153965, 2291752, 2428911],
-      q: ["There is something cheering and inspiriting in the sight of a fleet of white-sailed boats trooping through a long reach of one of the larger rivers.", 1, 34],
+      q: ["There is something cheering and inspiriting in the sight of a fleet of white-sailed boats trooping through a long reach of one of the larger rivers.", 34],
       find: "barisal", books: [["india.history.resource.77657"], ["dli.ministry.07400"], ["notes-on-the-races-castes-and-trades-of-eastern-bengal-by-james-wise-ed-1883"]], pics: "storm-wave storm-tracks", bg: ["storm-wave", "0% 62%"] },
     tippera: { now: "Cumilla, Brahmanbaria and Chandpur", pop: [1404045, 1514361, 1782935, 2117991, 2430138],
-      q: ["Some of the villages are buried in veritable forests where the stranger may lose his way, and looking round from some high place the horizon is bounded on every side by trees and not a house can be seen.", 1, 13],
+      q: ["Some of the villages are buried in veritable forests where the stranger may lose his way, and looking round from some high place the horizon is bounded on every side by trees and not a house can be seen.", 13],
       find: "tippera", books: [["dli.ministry.07917"], ["historyofbengali00sendrich"], ["in.ernet.dli.2015.228204"]], pics: "satara-ratna-temple", bg: ["satara-ratna-temple", "50% 42%"] },
     noakhali: { now: "Noakhali, Feni and Lakshmipur", pop: [840376, 820772, 1009693, 1141728, 1302090],
-      q: ["Rich groves of areca-nut and coco-nut palms rising out from a dense undergrowth of M\u0101nd\u0101r trees and other shrubs, make every village look like a forest.", 1, 7],
+      q: ["Rich groves of areca-nut and coco-nut palms rising out from a dense undergrowth of M\u0101nd\u0101r trees and other shrubs, make every village look like a forest.", 7],
       find: "noakhali", books: [["dli.ministry.07920"], ["in.ernet.dli.2015.228204"], ["districtofbkar00beve"]], pics: "storm-wave noakhali-tiger", bg: ["noakhali-tiger", "50% 45%"] },
     chittagong: { now: "Chattogram and Cox's Bazar", pop: [1127402, 1132341, 1290167, 1353250, 1508433],
-      q: ["These sandy jungle-covered hills, and the rivers, meandering through verdant plains interspersed with groves of bamboos and betel-nut palms, present some very picturesque scenery.", 1, 18],
+      q: ["These sandy jungle-covered hills, and the rivers, meandering through verdant plains interspersed with groves of bamboos and betel-nut palms, present some very picturesque scenery.", 18],
       find: "chittagong", books: [["dli.ministry.07913"], ["districtofbkar00beve"], ["dli.ministry.07917"], ["easternbengaibal11dine"]],
       pics: "chittagong-ship chittagong-sloop sarenga-boats gadhu-boat balam-boat", bg: ["sarenga-boats", "50% 60%"] },
     cht: { now: "Rangamati, Bandarban and Khagrachhari", pop: [69607, 101597, 107286, 124762, 153830],
-      q: ["The cultivated areas of the valleys, dotted here and there, appear as islands, carpeted with emerald green, cloth of gold, or sober brown according to the season of the year.", 1, 9],
+      q: ["The cultivated areas of the valleys, dotted here and there, appear as islands, carpeted with emerald green, cloth of gold, or sober brown according to the season of the year.", 9],
       find: "hill tracts", books: [["in.ernet.dli.2015.228204"], ["india.history.resource.92556"]], pics: "hill-weaving hill-baskets hill-collection", bg: ["hill-weaving", "50% 58%"] },
     khulna: { now: "Khulna, Bagerhat and Satkhira", pop: [1046878, 1079948, 1177652, 1253043, 1366766],
-      q: ["Further south, nearer the sea, is the Sundarbans tract, a region of morasses and swampy islands, most of which are clothed with a dense evergreen forest, while some are covered with salt water at flood tide.", 1, 10],
+      q: ["Further south, nearer the sea, is the Sundarbans tract, a region of morasses and swampy islands, most of which are clothed with a dense evergreen forest, while some are covered with salt water at flood tide.", 10],
       find: "khulna", books: [["dli.ministry.07372"], ["india.history.resource.92556"], ["dli.ministry.07416"]], pics: "sixty-dome sixty-dome-plan", bg: ["sixty-dome", "50% 40%"] },
     pabna: { now: "Pabna and Sirajganj", pop: [1211570, 1311649, 1362225, 1421395, 1428586],
-      q: ["The steamer traverses a flat green land and swings past village after village screened by dense foliage. At every halting place the crowd of passengers on the banks reveals a cluster of fresh colours.", 1, 9],
+      q: ["The steamer traverses a flat green land and swings past village after village screened by dense foliage. At every halting place the crowd of passengers on the banks reveals a cluster of fresh colours.", 9],
       find: "pabna", books: [["dli.csl.3031"], ["dli.ministry.07911"], ["dli.ministry.07413"]], pics: "sara-bridge sara-bridge-river sara-ferry", bg: ["sara-bridge-river", "50% 60%"] },
     rajshahi: { now: "Rajshahi, Natore and most of Naogaon", pop: [1421865, 1449033, 1437859, 1460584, 1480587],
-      q: ["At this time of the year it is a curious sight to see boats large and small making their way across country through lanes in the green fields of tall rice that cover the water surface.", 1, 12],
+      q: ["At this time of the year it is a curious sight to see boats large and small making their way across country through lanes in the green fields of tall rice that cover the water surface.", 12],
       find: "rajshahi", books: [["dli.ministry.07911"], ["dli.ministry.07417"], ["dli.ministry.07411"]], pics: "paharpur-dig paharpur-plaques paharpur-reliefs paharpur-carving", bg: ["paharpur-dig", "50% 70%"] },
     bogra: { now: "Bogura and Joypurhat", pop: [641281, 686185, 763574, 853504, 983567],
-      q: ["One of my objects in visiting this part of the country was to search for the ancient capital which Hiuen Tsiang calls Paundravardhana.", 1, 26, "Alexander Cunningham, on the ruins of Mahasthan"],
+      q: ["One of my objects in visiting this part of the country was to search for the ancient capital which Hiuen Tsiang calls Paundravardhana.", 26, "Alexander Cunningham, on the ruins of Mahasthan"],
       find: "bogra", books: [["dli.ministry.07417"], ["dli.ministry.07919"], ["dli.csl.3031"]], pics: "mahasthan-plan mahasthan-map", bg: ["mahasthan-plan", "50% 12%"] },
     rangpur: { now: "Rangpur, Gaibandha, Kurigram, Lalmonirhat and Nilphamari", pop: [2153061, 2097553, 2065249, 2154115, 2385330],
-      q: ["Among the larger birds of the district the splendid white-tailed eagle may often be seen perched on a dead tree ready to pounce on an unwary fish or eel.", 1, 28],
+      q: ["Among the larger birds of the district the splendid white-tailed eagle may often be seen perched on a dead tree ready to pounce on an unwary fish or eel.", 28],
       find: "rangpur", books: [["dli.ministry.07915"], ["dli.ministry.07911"], ["in.ernet.dli.2015.228205"]], pics: "rangpur-vishnu rangpur-water", bg: ["rangpur-vishnu", "50% 40%"] },
     dinajpur: { now: "Dinajpur and Thakurgaon in Bangladesh, and Dakshin Dinajpur with part of Uttar Dinajpur in India", pop: [1429900, 1442320, 1482355, 1566845, 1687863],
-      q: ["The villages are embowered in greenery, clumps of wild bamboos are to be seen on all sides, and the banks of the rivers and old tanks are overgrown with thickets of shrubs and bramble.", 1, 21],
+      q: ["The villages are embowered in greenery, clumps of wild bamboos are to be seen on all sides, and the banks of the rivers and old tanks are overgrown with thickets of shrubs and bramble.", 21],
       find: "dinajpur", books: [["dli.ministry.07919"], ["dli.ministry.07911"], ["dli.csl.3031"]], pics: "kantanagar-1871 dinajpur-gate-b dinajpur-gate-a dinajpur-palace dinajpur-oil", bg: ["kantanagar-1871", "50% 32%"] },
     jalpaiguri: { now: "Jalpaiguri and Alipurduar in India, and most of Panchagarh in Bangladesh", pop: [416781, 579373, 679623, 786326, 902660],
-      q: ["The early cold weather months are delightful; the atmosphere is clear and fine and views of the snows are seen.", 1, 23],
+      q: ["The early cold weather months are delightful; the atmosphere is clear and fine and views of the snows are seen.", 23],
       find: "jalpaiguri", books: [["dli.ministry.07919"], ["india.history.resource.92556"], ["in.ernet.dli.2015.228205"]], pics: "jainti-hills jainti-timber", bg: ["jainti-hills", "50% 60%"] },
     murshidabad: { now: "Murshidabad, India", pop: [1214104, 1226790, 1250946, 1333184, 1372274],
-      q: ["The city of Murshid\u0101b\u0101d is as extensive, populous, and rich as the city of London, with this difference, that there are individuals, in the first possessing infinitely greater property than in the last city.", 1, 213, "Robert Clive, after the battle of Plassey"],
+      q: ["The city of Murshid\u0101b\u0101d is as extensive, populous, and rich as the city of London, with this difference, that there are individuals, in the first possessing infinitely greater property than in the last city.", 213, "Robert Clive, after the battle of Plassey"],
       find: "murshidabad", books: [["annalsofruralben01hunt"], ["dli.csl.3031"], ["romanceofeastern00brad"]], pics: "murshidabad-river chowk-procession katra-mosque jaffarganj murshidabad-drawing-room", bg: ["chowk-procession", "50% 50%"] },
     nadia: { now: "Nadia in India, and Kushtia, Chuadanga and Meherpur in Bangladesh", pop: [1492315, 1653589, 1634445, 1658281, 1617846],
-      q: ["The district of Nadi\u0101 was, for centuries, famous as a centre of literature and learning.", 1, 44],
+      q: ["The district of Nadi\u0101 was, for centuries, famous as a centre of literature and learning.", 44],
       find: "nadia", books: [["dli.ministry.07411"], ["dli.csl.3116"], ["dli.ministry.07372"]], pics: "mulnath-market krishnagar-college krishnagar-church indigo-beating indigo-vats", bg: ["mulnath-market", "50% 50%"] },
     "24parganas": { now: "North and South 24 Parganas, India", pop: [1581448, 1690771, 1891288, 2078359, 2434104],
-      q: ["A tiger, in such surroundings, would be rendered conspicuous by his stripes, so the sand dune tiger has almost lost his stripes.", 1, 28],
+      q: ["A tiger, in such surroundings, would be rendered conspicuous by his stripes, so the sand dune tiger has almost lost his stripes.", 28],
       find: "parganas", books: [["dli.ministry.07400"], ["india.history.resource.92556"], ["dli.csl.3116"]], pics: "calcutta-suburb-temples khardah-temples barrackpore-rhinoceros barrackpore-house", bg: ["calcutta-suburb-temples", "50% 55%"] },
     hooghly: { now: "Hooghly, India", pop: [1119397, 974773, 1034077, 1049041, 1090097],
-      q: ["Above Tribeni the quieter village life predominates\u2014men bathing, women going up and down the bank with water-jars, boats moored alongside or plying on the river.", 1, 12],
+      q: ["Above Tribeni the quieter village life predominates\u2014men bathing, women going up and down the bank with water-jars, boats moored alongside or plying on the river.", 12],
       find: "hooghly", books: [["dli.ministry.07372"], ["romanceofeastern00brad"], ["read-3"]], pics: "hooghly-imambara bandel chandernagore chinsurah", bg: ["chinsurah", "50% 60%"] }
   };
   window.DISTRICT_INFO = D;
@@ -97,8 +97,8 @@
   say.appendChild(el("h1", null, d[1]));
   say.appendChild(el("p", "d-now", "Roughly today\u2019s " + x.now + "."));
   var q = el("figure", "d-quote"), bq = el("blockquote", null, "\u201c" + x.q[0] + "\u201d"), qc = el("figcaption");
-  if (x.q[3]) qc.appendChild(document.createTextNode(x.q[3] + ", quoted in the "));
-  qc.appendChild(link((x.q[3] ? "" : "The ") + (id === "bakarganj" ? "district history" : "district gazetteer") + " of " + book.year + ", page " + x.q[2], W.page(d[3], x.q[1], x.q[2])));
+  if (x.q[2]) qc.appendChild(document.createTextNode(x.q[2] + ", quoted in the "));
+  qc.appendChild(link((x.q[2] ? "" : "The ") + (id === "bakarganj" ? "district history" : "district gazetteer") + " of " + book.year + ", page " + x.q[1], W.page(d[3], x.q[1])));
   q.appendChild(bq); q.appendChild(qc); say.appendChild(q);
   var map = W.svg("svg", { viewBox: "3 3 709 778", "class": "rivers-map d-map", role: "img", "aria-label": "Where " + name + " lies among the rivers of Bengal" });
   map.innerHTML = window.RIVERS;
@@ -137,16 +137,16 @@
   });
   pop.appendChild(chart);
   var src = el("p", "fine", "Adjusted by the census office for boundary changes. Source: ");
-  src.appendChild(link("Census of India 1911, Table II", W.page("india.history.resource.92566", 1, 12))); src.appendChild(document.createTextNode(".")); pop.appendChild(src);
+  src.appendChild(link("Census of India 1911, Table II", W.page("india.history.resource.92566", 12))); src.appendChild(document.createTextNode(".")); pop.appendChild(src);
 
   // The same ground on Rennell's map of 1781.
   var spot = window.ATLAS && window.ATLAS.places[id];
   if (spot) {
-    var old = section("On the map of 1781", left, "d-old"), oa = link("", "atlas?id=" + id, "d-atlas"), ob = el("span");
-    oa.setAttribute("aria-label", "Open the 1781 map at " + name); oa.appendChild(ob); old.appendChild(oa);
-    var om = window.ATLAS.view(ob, spot[0], true); om.jump(spot[1], spot[2], 1000); if (spot[3]) om.ring(spot[1], spot[2]);
+    var old = section("On the map of 1781, and today", left, "d-old"), ob = el("div", "d-atlas");
+    old.appendChild(ob);
+    var om = window.ATLAS.view(ob, spot[0], true); om.jump(spot[1], spot[2], 1000); if (spot[3]) om.ring(spot[1], spot[2]); window.ATLAS.whenSeen(ob, om);
     old.appendChild(el("p", null, spot[3] ? "James Rennell wrote it “" + spot[3] + "”" + (spot[4] ? ", " + spot[4] : "") + "." : spot[4] + "."));
-    old.appendChild(link("Explore this map", "atlas?id=" + id, "more"));
+    old.appendChild(link("Explore this map", "atlas?id=" + id + "&today", "more")); old.appendChild(window.ATLAS.credit());
   }
 
   // Its own book, open at the chapters people use most.
@@ -154,8 +154,8 @@
   cv.setAttribute("aria-label", book.title); cv.appendChild(W.cloth({ cover: W.covers[d[3]], eager: true })); oc.appendChild(cv);
   od.appendChild(link(book.title, book.page, "d-title")); od.appendChild(el("p", "fine", String(book.year)));
   var ul = el("ul", "bp-chaps"), want = /people|history|calamit|places A to Z|Situation|trade/i;
-  chaps.filter(function (c) { return want.test(c[2]); }).slice(0, 6).forEach(function (c) {
-    var li = el("li"); li.appendChild(link(c[2], W.page(d[3], c[0], c[1]))); li.appendChild(el("span", null, "p. " + c[1])); ul.appendChild(li);
+  chaps.filter(function (c) { return want.test(c[1]); }).slice(0, 6).forEach(function (c) {
+    var li = el("li"); li.appendChild(link(c[1], W.page(d[3], c[0]))); li.appendChild(el("span", null, "p. " + c[0])); ul.appendChild(li);
   });
   od.appendChild(ul); oc.appendChild(od); own.appendChild(oc);
 

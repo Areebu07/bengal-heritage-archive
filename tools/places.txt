@@ -147,8 +147,8 @@ Rajganj||Jalpaiguri (India)
 Ramshai Hat|Ramsai|Jalpaiguri (India)
 Titalya|Tetulia|Panchagarh
 
-@noakhali dli.ministry.07917 37
-Sudharam|Noakhali town, Maijdee|Noakhali|41
+@noakhali dli.ministry.07917 107
+Sudharam|Noakhali town, Maijdee|Noakhali|111
 Bhulua|Bhullua|Noakhali
 Feni||Feni
 Lakhipur|Lakshmipur, Laxmipur, Luckipour|Lakshmipur
@@ -353,13 +353,13 @@ Tajhat||Rangpur
 Bardhankote|Bardhankuthi|Gaibandha
 Dimla||Nilphamari
 
-@mymensingh dli.ministry.07413 28
-Mymensingh|Nasirabad|Mymensingh|40
+@mymensingh dli.ministry.07413 148
+Mymensingh|Nasirabad|Mymensingh|160
 Adampur||Kishoreganj
 Atia||Tangail
-Bajitpur||Kishoreganj|31
+Bajitpur||Kishoreganj|151
 Bhairab Bazar|Bhairab|Kishoreganj
-Datta Bazar||Mymensingh|31
+Datta Bazar||Mymensingh|151
 Dewanganj||Jamalpur
 Dilduar|Delduar|Tangail
 Durgapur|Susang Durgapur, Susung|Netrokona
@@ -389,7 +389,7 @@ Purbadhala||Netrokona
 Sarisabari|Sarishabari|Jamalpur
 Sherpur||Sherpur
 Santosh||Tangail
-Tangail||Tangail|49
+Tangail||Tangail|169
 Tarail||Kishoreganj
 
 @tippera dli.ministry.07920 118
@@ -400,24 +400,24 @@ Daulatganj|Laksam|Cumilla
 Sarail||Brahmanbaria
 
 # Hunter's Statistical Account, 1875, and Beveridge's Bakarganj, 1876, for places with no gazetteer chapter here. A dash means the site has no page for that old district.
-@dacca india.history.resource.77657 60 1
+@dacca india.history.resource.77657 60
 Manikganj||Manikganj|66
 Sabhar|Savar|Dhaka|67
 Sholaghar||Munshiganj|67
 Siddhiganj|Siddhirganj|Narayanganj|67
 
-@- india.history.resource.77657 40 3
-Faridpur|Furreedpore|Faridpur|43
-Bhanga||Faridpur|43
-Gopalganj||Gopalganj|43
-Boalmari||Faridpur|43
-Sayyidpur|Saidpur|Faridpur|43
-Madhukhali||Faridpur|43
-Kamarkhali||Faridpur|43
-Goalanda|Goalundo, Goalundo Ghat|Rajbari|44
-Satair||Faridpur|44
+@- india.history.resource.77657 293
+Faridpur|Furreedpore|Faridpur|296
+Bhanga||Faridpur|296
+Gopalganj||Gopalganj|296
+Boalmari||Faridpur|296
+Sayyidpur|Saidpur|Faridpur|296
+Madhukhali||Faridpur|296
+Kamarkhali||Faridpur|296
+Goalanda|Goalundo, Goalundo Ghat|Rajbari|297
+Satair||Faridpur|297
 
-@bakarganj districtofbkar00beve 30 1
+@bakarganj districtofbkar00beve 30
 Barisal|Barishal, Bakarganj, Backergunge|Barishal|36
 Nalchiti|Nalchity|Jhalokati|180
 Daulat Khan|Daulatkhan|Bhola|38

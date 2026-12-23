@@ -34,8 +34,7 @@ window.OVERVIEWS = {
         "History, the people, public health, and prices, rents, wages and measures.",
         "Agriculture, natural calamities, communications, trades and manufactures.",
         "Land revenue, general administration, local self-government and education, then a gazetteer of places and an index."],
-    u: "Many diaspora families trace their roots to Noakhali. The alluvion section explains why villages and plots mentioned in older records may no longer exist.",
-    c: "The scan is hosted in two parts."
+    u: "Many diaspora families trace their roots to Noakhali. The alluvion section explains why villages and plots mentioned in older records may no longer exist."
   },
   "dli.ministry.07920": {
     s: "J. E. Webster's 1910 gazetteer of Tippera (now the Comilla region, including Brahmanbaria and Chandpur), one of the biggest sources of emigration from Bengal.",
@@ -79,8 +78,7 @@ window.OVERVIEWS = {
         "History: Buddhist kingdoms, the first Muslim inroads, Isa Khan, Shaista Khan, the Company and the Sanyasis, plus archaeology at Garh Jaripa, Atia, Agarasindur, Durmut and Kishorganj.",
         "The people: growth of population, emigrants, Muhammadan castes and sects, saint worship, Hindu castes, tribes and language.",
         "Public health, agriculture and later chapters on trade, land revenue and administration, with a gazetteer."],
-    u: "The key volume for families from Mymensingh, Netrokona, Kishoreganj, Jamalpur and Sherpur.",
-    c: "The scan is hosted in three parts."
+    u: "The key volume for families from Mymensingh, Netrokona, Kishoreganj, Jamalpur and Sherpur."
   },
   "dli.ministry.07400": {
     s: "L. S. S. O'Malley's 1908 gazetteer of Khulna, a district of rivers, rice and the Sundarbans.",
@@ -210,8 +208,7 @@ window.OVERVIEWS = {
         "The Sundarbans, including whether they were inhabited in ancient times.",
         "Land tenures, government estates, rent-free tenures.",
         "The people (Muslims, Hindus, Buddhists, Christians and others, with the census); productions, manufactures and prices; and the English administration, revenue, police, jails and education."],
-    u: "The detailed record of Barisal, Patuakhali, Jhalokati, Barguna and Pirojpur, useful for pargana and tenure names.",
-    c: "The scan is hosted in two parts."
+    u: "The detailed record of Barisal, Patuakhali, Jhalokati, Barguna and Pirojpur, useful for pargana and tenure names."
   },
   "india.history.resource.323": {
     s: "H. Blochmann's 1873 English translation of Volume 1 of Abu'l-Fazl's Ain-i-Akbari, Akbar's imperial register. It describes the Mughal court, treasury, mint and imperial household.",
@@ -227,8 +224,7 @@ window.OVERVIEWS = {
         "An area table of the Bengal provinces and an index map to the eight divisions of Bengal and Bihar.",
         "Map No. 1: the delta of the Ganges with adjacent countries to the east.",
         "Further maps of the country, rivers and towns, followed by plans."],
-    u: "Lets you see the rivers and places as they were in the 1760s to 1770s. Rivers shifted a great deal afterward, so this is useful for historical geography.",
-    c: "The scan is hosted in four parts."
+    u: "Lets you see the rivers and places as they were in the 1760s to 1770s. Rivers shifted a great deal afterward, so this is useful for historical geography."
   },
   "in.gov.ignca.30990": {
     s: "The Census of India 1901 report on Bengal (Volume 6, Part 1). The census reports count and describe the whole population, province by province.",
@@ -236,8 +232,7 @@ window.OVERVIEWS = {
         "Religion, age, sex, education, language and infirmities.",
         "Caste and occupation, with appendices.",
         "Other parts of the same census hold the imperial tables, the provincial tables and the administrative report."],
-    u: "A good source for caste, language and religion statistics at district level a century ago, and for placing a family origin.",
-    c: "The scan is hosted in four parts."
+    u: "A good source for caste, language and religion statistics at district level a century ago, and for placing a family origin."
   },
   "india.history.resource.92556": {
     s: "The Census of India 1911 report on Bengal, Bihar and Orissa and Sikkim (Volume 5, Part 1). It compares the 1911 results with earlier censuses.",
@@ -246,8 +241,7 @@ window.OVERVIEWS = {
         "Chapter 8, Education; Chapter 9, Language; Chapter 10, Infirmities.",
         "Chapter 11, Caste; Chapter 12, Occupations; appendix.",
         "The tables for these chapters are in Part 2."],
-    u: "A chapter on caste and one on religion for every district, helpful when you only know that a family came from a given district.",
-    c: "The scan is hosted in four parts."
+    u: "A chapter on caste and one on religion for every district, helpful when you only know that a family came from a given district."
   },
   "india.history.resource.92566": {
     s: "The Census of India 1911 tables for Bengal (Volume 5, Part 2). It holds the numbers behind the report.",
@@ -257,7 +251,7 @@ window.OVERVIEWS = {
         "Birthplace, infirmities, caste, civil condition by age for selected castes.",
         "Occupation and means of livelihood, with a corrigendum at the start."],
     u: "Look up a district's caste, language, birthplace or occupation counts directly.",
-    c: "Tables only; the explanation is in the Part 1 report. Hosted in two parts."
+    c: "Tables only; the explanation is in the Part 1 report."
   },
   "tribesandcastes00rislgoog": {
     s: "H. H. Risley's Tribes and Castes of Bengal: Anthropometric Data, Volume 2 (1891). It is a book of body measurements by caste, collected by a colonial official. Despite the title, this volume covers Bihar, the North-Western Provinces and Oudh (now Uttar Pradesh), and Punjab.",
@@ -281,7 +275,7 @@ window.OVERVIEWS = {
         "Accounts of the communities who live there, their customs and their trades.",
         "Notes on religions and occupations in the district."],
     u: "A detailed record of the people and trades of Dhaka in the 1880s, useful alongside Taylor (1840) and Hunter (1875).",
-    c: "Written by a colonial medical officer. It shares the framing of Risley's work. Hosted in three parts."
+    c: "Written by a colonial medical officer. It shares the framing of Risley's work."
   },
   "historyofbengali00sendrich": {
     s: "Dinesh Chandra Sen's 1911 History of the Bengali Language and Literature, the foundational survey, written in English, from the earliest influences through the Vaishnava poets and later writers.",
@@ -290,7 +284,7 @@ window.OVERVIEWS = {
         "Chandidas and Vidyapati, then the later Vaishnava, mangal and translation literature.",
         "Supplementary notes on Bengali as a form of Prakrit and on the relationship with Assamese and Oriya."],
     u: "A starting point for anyone reading Bengali literature in English, with plenty of names to follow up.",
-    c: "A pioneering book from 1911. Later scholarship has revised many of its dates and claims. Hosted in four parts."
+    c: "A pioneering book from 1911. Later scholarship has revised many of its dates and claims."
   },
   "folkliteratureof00send": {
     s: "Dinesh Chandra Sen's 1920 Folk-Literature of Bengal, a collection of folk tales, rhymes and songs that compares Bengali stories with European ones.",
@@ -314,8 +308,7 @@ window.OVERVIEWS = {
         "The ballads of Nizam Dacoit and Isha Khan Mashnad Ali of Jangalbari.",
         "Surat Jamal and Adhua, a love-tale and tragedy, and Firoj Khan Dewari.",
         "Prefaces to each ballad, and illustrations including Isha Khan's cannon and his descendants' mosque."],
-    u: "A direct link to stories about Isha Khan and the village world of eastern Bengal.",
-    c: "Hosted in four parts."
+    u: "A direct link to stories about Isha Khan and the village world of eastern Bengal."
   },
   "7164": {
     s: "Rabindranath Tagore's Gitanjali (Song Offerings), the collection of prose poems in English that Tagore prepared himself from his Bengali songs. The English edition has an introduction by W. B. Yeats and was published in 1912. Tagore won the Nobel Prize in Literature in 1913.",

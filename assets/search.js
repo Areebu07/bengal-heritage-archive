@@ -56,11 +56,11 @@
     return a.length > b.length ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
   }
 
-  // The file a page is in: { file, part, page in that PDF, name of its text chunk, place in the chunk }.
+  // The file a page is in: { file, page in that PDF, name of its text chunk, place in the chunk }.
   function place(book, g) {
     for (var i = 0; i < book.length; i++) {
       var f = book[i], n = g - f[1];
-      if (n >= 0 && n < f[2]) return { file: f[0], part: i, page: n + 1, chunk: f[1] + Math.floor(n / meta.chunk) * meta.chunk, at: n % meta.chunk };
+      if (n >= 0 && n < f[2]) return { file: f[0], page: n + 1, chunk: f[1] + Math.floor(n / meta.chunk) * meta.chunk, at: n % meta.chunk };
     }
   }
 
@@ -94,8 +94,8 @@
     var more = el("button", "btn"); more.type = "button";
     function show(n) {
       pages.slice(shown, shown + n).forEach(function (g) {
-        var p = place(books[id], g), li = el("li"), link = el("a", null, (books[id].length > 1 ? b.files[p.part][0] + ", page " : "Page ") + p.page);
-        link.href = window.WAYMARK.page(id, p.part + 1, p.page) + "&q=" + encodeURIComponent(words.join(" "));
+        var p = place(books[id], g), li = el("li"), link = el("a", null, "Page " + p.page);
+        link.href = window.WAYMARK.page(id, p.page) + "&q=" + encodeURIComponent(words.join(" "));
         li.appendChild(link); list.appendChild(li);
         unzip("t/" + p.chunk + ".gz").then(function (t) { li.appendChild(snippet(JSON.parse(t)[p.at], words)); }).catch(function () {});
       });

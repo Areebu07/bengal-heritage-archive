@@ -1,4 +1,4 @@
-// The book reader. Address: read?id=<book>&part=<n>&page=<n>&q=<words to mark>. It uses Mozilla's pdf.js (assets/pdfjs)
+// The book reader. Address: read?id=<book>&page=<n>&q=<words to mark>. It uses Mozilla's pdf.js (assets/pdfjs)
 // and only fetches the pages being read, so a large book opens quickly.
 (function () {
   "use strict";
@@ -7,25 +7,22 @@
   function by(n) { return document.getElementById(n); }
   var sheet = by("rd-sheet"), note = by("rd-note"), num = by("rd-num"), of = by("rd-of"), toc = by("rd-toc"), save = by("rd-save"), prev = by("rd-prev"), next = by("rd-next"), zoom = by("rd-zoom");
   if (!book || !book.files) { note.textContent = "That book is not here. "; var c = el("a", null, "See the catalog"); c.href = "catalog"; note.appendChild(c); box.classList.add("empty"); return; }
-  var files = book.files, part = Math.min(files.length, Math.max(1, +q.get("part") || 1)), page = Math.max(1, +q.get("page") || 1), words = (q.get("q") || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; });
-  var atlas = /rennell/.test(files[0][1]), lib = null, doc = null, big = false, turn = 0, cache = {};
+  var file = book.files[0][1], page = Math.max(1, +q.get("page") || 1), words = (q.get("q") || "").toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2; });
+  var atlas = /rennell/.test(file), lib = null, doc = null, big = false, turn = 0, opened = null;
   document.title = book.title + " \u00b7 Waymark Project";
   var t = by("rd-title"); t.textContent = book.title; t.href = book.page;
 
-  // Contents: the chapters, or just the parts.
-  var chaps = (window.CHAPTERS || {})[id] || files.map(function (f, i) { return [i + 1, 1, files.length > 1 ? f[0] : "Start"]; });
-  chaps.forEach(function (c, i) { var o = el("option", null, c[2] + (files.length > 1 && window.CHAPTERS[id] ? " (" + files[c[0] - 1][0] + ")" : "")); o.value = i; toc.appendChild(o); });
-  function mark() { var at = -1; chaps.forEach(function (c, i) { if (c[0] < part || (c[0] === part && c[1] <= page)) at = i; }); toc.value = at < 0 ? "" : at; }
-  toc.addEventListener("change", function () { var c = chaps[toc.value]; if (c) go(c[0], c[1]); });
+  var chaps = (window.CHAPTERS || {})[id] || [[1, "Start"]];
+  chaps.forEach(function (c, i) { var o = el("option", null, c[1]); o.value = i; toc.appendChild(o); });
+  function mark() { var at = -1; chaps.forEach(function (c, i) { if (c[0] <= page) at = i; }); toc.value = at < 0 ? "" : at; }
+  toc.addEventListener("change", function () { var c = chaps[toc.value]; if (c) go(c[0]); });
 
   function two() { return !big && innerWidth >= 1000 && innerWidth > innerHeight * 1.15; }
   function fail() {
-    note.textContent = "This book did not open here. "; var a = el("a", null, "Open the PDF at page " + page); a.href = files[part - 1][1] + "#page=" + page; note.appendChild(a); note.hidden = false; box.classList.add("empty");
+    note.textContent = "This book did not open here. "; var a = el("a", null, "Open the PDF at page " + page); a.href = file + "#page=" + page; note.appendChild(a); note.hidden = false; box.classList.add("empty");
   }
-  function open(n) {
-    if (cache[n]) return cache[n];
-    var task = lib.getDocument({ url: files[n - 1][1], disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, isEvalSupported: false });
-    return (cache[n] = task.promise);
+  function open() {
+    return opened || (opened = lib.getDocument({ url: file, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, isEvalSupported: false }).promise);
   }
 
   function hit(layer) {
@@ -57,12 +54,12 @@
       if (me !== turn || note.hidden || box.classList.contains("empty")) return;
       note.textContent = "Still opening. This page is a very large scan. "; if (atlas) { var a = el("a", null, "Use the quick map instead"); a.href = "atlas"; note.appendChild(a); }
     }, 5000);
-    open(part).then(function (d) {
+    open().then(function (d) {
       if (me !== turn) return; doc = d; page = Math.min(page, d.numPages); of.textContent = "of " + d.numPages; num.max = d.numPages; num.value = page; mark();
       var pair = two() && page < d.numPages, room = by("rd-room"), w = room.clientWidth - (innerWidth < 700 ? 0 : 150), h = room.clientHeight - 24;
       if (big) w = Math.min(w, 1100);
-      history.replaceState(null, "", "read?id=" + encodeURIComponent(id) + (files.length > 1 ? "&part=" + part : "") + "&page=" + page + (q.get("q") ? "&q=" + encodeURIComponent(q.get("q")) : ""));
-      save.href = files[part - 1][1]; prev.disabled = page <= 1 && part <= 1; next.disabled = page + (pair ? 1 : 0) >= d.numPages && part >= files.length;
+      history.replaceState(null, "", "read?id=" + encodeURIComponent(id) + "&page=" + page + (q.get("q") ? "&q=" + encodeURIComponent(q.get("q")) : ""));
+      save.href = file; prev.disabled = page <= 1; next.disabled = page + (pair ? 1 : 0) >= d.numPages;
       return Promise.all((pair ? [page, page + 1] : [page]).map(function (n) { return leaf(d, n, pair ? w / 2 : w, h, me); })).then(function (fs) {
         if (me !== turn) return; sheet.textContent = ""; fs.forEach(function (f) { sheet.appendChild(f); }); sheet.className = "rd-sheet" + (pair ? " pair" : "") + (dir ? dir > 0 ? " fwd" : " back" : ""); void sheet.offsetWidth; sheet.classList.add("in");
         note.hidden = true; box.classList.remove("busy"); room.scrollTop = 0; room.scrollLeft = 0;
@@ -70,14 +67,14 @@
       });
     }).catch(function () { if (me === turn) fail(); });
   }
-  function go(pt, pg, dir) { part = pt; page = pg; show(dir); }
+  function go(n, dir) { page = n; show(dir); }
   function step(dir) {
     if (!doc) return; var by = two() ? 2 : 1;
-    if (dir > 0) { if (page + by <= doc.numPages) go(part, page + by, 1); else if (part < files.length) go(part + 1, 1, 1); }
-    else if (page > 1) go(part, Math.max(1, page - by), -1); else if (part > 1) open(part - 1).then(function (d) { go(part - 1, d.numPages, -1); });
+    if (dir > 0) { if (page + by <= doc.numPages) go(page + by, 1); }
+    else if (page > 1) go(Math.max(1, page - by), -1);
   }
   prev.addEventListener("click", function () { step(-1); }); next.addEventListener("click", function () { step(1); });
-  num.addEventListener("change", function () { if (+num.value >= 1) go(part, +num.value); });
+  num.addEventListener("change", function () { if (+num.value >= 1) go(+num.value); });
   zoom.addEventListener("click", function () { big = !big; zoom.setAttribute("aria-pressed", String(big)); box.classList.toggle("big", big); show(); });
   by("rd-find").addEventListener("submit", function (e) { e.preventDefault(); var v = by("rd-q").value.trim(); if (v) location.href = "search#q=" + encodeURIComponent(v) + "&book=" + encodeURIComponent(id); });
   addEventListener("keydown", function (e) { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === "ArrowRight" || e.key === "PageDown") { step(1); e.preventDefault(); } if (e.key === "ArrowLeft" || e.key === "PageUp") { step(-1); e.preventDefault(); } });

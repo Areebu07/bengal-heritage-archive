@@ -18,10 +18,9 @@ def key(s):
     return re.sub(r"[^a-z]", "", s.lower().replace("&", "a").replace("4", "a"))
 
 
-def pages(book, start, part=None):
-    part = part or (len(FILES[book]) if book in ("dli.ministry.07917", "dli.ministry.07413") else 1)
-    text = (TEXT / (pathlib.Path(FILES[book][part - 1][1]).stem + ".txt")).read_text().split("\f")
-    return part, [(n, t) for n, t in enumerate(text, 1) if start <= n < start + 75]
+def pages(book, start):
+    text = (TEXT / (pathlib.Path(FILES[book][0][1]).stem + ".txt")).read_text().split("\f")
+    return [(n, t) for n, t in enumerate(text, 1) if start <= n < start + 75]
 
 
 def find(name, text):
@@ -47,8 +46,8 @@ for line in (ROOT / "tools/places.txt").read_text().split("\n"):
     if not line.strip() or line.startswith("#"):
         continue
     if line.startswith("@"):
-        district, book, start, *given = line[1:].split()
-        part, text = pages(book, int(start), int(given[0]) if given else None)
+        district, book, start = line[1:].split()
+        text = pages(book, int(start))
         continue
     old, other, today, page = (line.split("|") + ["", "", ""])[:4]
     score, n, seen = find(old, text)
@@ -59,8 +58,8 @@ for line in (ROOT / "tools/places.txt").read_text().split("\n"):
         continue
     if "-v" in sys.argv:
         print(f"{district:12}{old:20}{n:4} {score:.2f} {'(set)' if page else seen}")
-    out.append([old, [o.strip() for o in other.split(",") if o.strip() and o.strip() != old], today, district if district != "-" else "", book, part, n])
+    out.append([old, [o.strip() for o in other.split(",") if o.strip() and o.strip() != old], today, district if district != "-" else "", book, n])
 
-js = "// Made by tools/build-places.py from tools/places.txt: [name in the book, other spellings, today's district, old district's page, book, part, page]\n"
+js = "// Made by tools/build-places.py from tools/places.txt: [name in the book, other spellings, today's district, old district's page, book, page]\n"
 (ROOT / "assets/places.js").write_text(js + "window.PLACE_NAMES = [\n" + ",\n".join(json.dumps(o, ensure_ascii=False) for o in out) + "\n];\n")
 print(len(out), "places")

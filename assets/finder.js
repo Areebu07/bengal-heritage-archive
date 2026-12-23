@@ -93,10 +93,10 @@
     if (d) fact("Old district", link(d[1], "district?id=" + d[0]));
     c.appendChild(dl);
     var say = el("blockquote", "pl-say"); c.appendChild(say);
-    var act = el("p", "acts"); act.appendChild(link("Read the page about it", W.page(p[4], p[5], p[6]), "btn solid")); act.appendChild(el("span", "pl-src", b.title + ", " + b.year)); c.appendChild(act);
+    var act = el("p", "acts"); act.appendChild(link("Read the page about it", W.page(p[4], p[5]), "btn solid")); act.appendChild(link("Make a page to print", "village?n=" + encodeURIComponent(p[0]), "btn")); act.appendChild(el("span", "pl-src", b.title + ", " + b.year)); c.appendChild(act);
     var more = el("div", "pl-more"); c.appendChild(more);
     load().then(function (x) {
-      var book = x.books.filter(function (k) { return k[0] === p[4]; })[0][1], at = x.place(book, book[p[5] - 1][1] + p[6] - 1);
+      var book = x.books.filter(function (k) { return k[0] === p[4]; })[0][1], at = x.place(book, book[0][1] + p[5] - 1);
       return x.unzip("t/" + at.chunk + ".gz").then(function (t) {
         var text = JSON.parse(t)[at.at], ws = p[0].toLowerCase().replace(/['\u2019]/g, "").match(/[a-z]{3,}/g);
         var s = x.snippet(text, ws); 

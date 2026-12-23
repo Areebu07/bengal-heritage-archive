@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500&display=swap">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css?v=773da6c8">
+<link rel="stylesheet" href="assets/site.css?v=a0cc2619">
 </head>
 <body>
 <div id="gt-host" aria-hidden="true"><div id="google_translate_element"></div></div>
@@ -250,6 +250,13 @@
     </div>
   </section>
 
+  <section id="two-maps">
+    <div class="wrap">
+      <div class="sec-head"><div class="stack"><h2>The same ground, 1781 and today</h2><p>The Brahmaputra ran past Mymensingh when James Rennell mapped it. Drag the bar to see where it went.</p></div><a class="more" href="atlas?sheet=east&amp;today">Open the full map</a></div>
+      <div id="home-two" class="h-two"></div>
+    </div>
+  </section>
+
   <section id="stories">
     <div class="wrap">
       <h2>Step inside</h2>
@@ -257,6 +264,8 @@
         <a class="tale malua" href="malua"><span class="t-art" style="--pic:url(../img/story-malua-2.webp)"></span><span class="t-txt"><b>Malua</b><span>A village love story, told in the drawings and words of a 1923 book.</span></span></a>
         <a class="tale river" href="river"><span class="t-art"><img src="img/atlas/east.webp" alt="" loading="lazy"><svg viewBox="0 0 6724 3208" aria-hidden="true"><path d="M2575 235C2640 300 2600 420 2650 500S2760 690 2880 755S3110 850 3260 845S3560 960 3610 1110S3700 1420 3850 1560S3850 1790 4010 1820S4150 1980 4200 2060S4340 2070 4350 2120S4290 2330 4160 2370S4020 2480 3990 2620S3900 2880 3730 3070"/></svg></span><span class="t-txt"><b>The river that moved</b><span>In 1781 the Brahmaputra ran past Mymensingh. Then it left.</span></span></a>
         <a class="tale atlas-t" href="atlas"><span class="t-art"><img src="img/atlas/delta-3-1.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Bengal in 1781</b><span>The first detailed atlas, close enough to read the village names.</span></span></a>
+        <a class="tale photo" href="dhaka"><span class="t-art"><img src="img/old/bara-katra.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Dhaka in 1906</b><span>Seven old photographs, pinned to the city of today.</span></span></a>
+        <a class="tale atlas-t c-tale" href="closer"><span class="t-art"><img src="img/closer-band.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Look closer</b><span>The Emperor’s band and his mint, one detail at a time.</span></span></a>
       </div>
     </div>
   </section>
@@ -266,11 +275,15 @@
     <figcaption class="wrap">Covers of handwritten books, painted in lacquer on wood in Birbhum in the 1500s and 1600s. <a href="read?id=historyofbengali00sendrich&amp;page=251">See them in the book</a></figcaption>
   </figure>
 
+  <section id="today" hidden>
+    <div class="wrap day" id="day"></div>
+  </section>
+
   <section id="pictures">
     <div class="wrap">
       <div class="sec-head">
         <div class="stack"><h2>Old Bengal in pictures</h2><p>Photographs and drawings from inside the books.</p></div>
-        <a class="more" href="gallery">See all <span id="pic-count">103</span> pictures</a>
+        <a class="more" href="gallery">See all <span id="pic-count">104</span> pictures</a>
       </div>
       <div class="mosaic" data-pics="anchor-sonargaon chandravati dhakeshwari jute-boat"></div>
     </div>
@@ -351,15 +364,18 @@
       <p class="brand"><svg class="mark" viewBox="60 40 392 448" aria-hidden="true" focusable="false"><path class="mk-stone" fill-rule="evenodd" d="M76 472V236a180 180 0 0 1 360 0v236zM104 273C164 250 224 265 256 308C246 332 214 340 216 366C218 396 262 392 258 420C256 432 241 438 228 444H104zM408 273C348 250 288 265 256 308C260 331 240 338 242 360C244 386 318 382 318 416C318 430 313 438 306 444H408z"/><path class="mk-sun" d="M174 256a82 82 0 1 1 164 0C305 252 276 275 256 303C236 275 207 252 174 256z"/></svg><span>Waymark Project</span></p>
       <p><b>Waymark Project, Inc.</b> is a Maryland nonprofit corporation run by volunteers. It is recognized by the IRS as a 501(c)(3) public charity. It does not accept donations at this time. Its first program is the <b>Bengal Heritage Archive</b>.</p>
     </div>
-    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="places">Place names</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Districts</a></li><li><a href="malua">Malua, a ballad</a></li><li><a href="river">The river that moved</a></li><li><a href="atlas">Atlas of 1781</a></li><li><a href="explore#timeline">Timeline</a></li><li><a href="explore#glossary">Glossary</a></li></ul></div>
+    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="places">Place names</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Districts</a></li><li><a href="malua">Malua, a ballad</a></li><li><a href="dhaka">Dhaka in 1906</a></li><li><a href="closer">Look closer</a></li><li><a href="river">The river that moved</a></li><li><a href="atlas">Atlas of 1781</a></li><li><a href="explore#timeline">Timeline</a></li><li><a href="explore#glossary">Glossary</a></li></ul></div>
     <div><p class="label">Organization</p><ul><li><a href="about">About us</a></li><li><a href="governance">Governance</a></li><li><a href="about#papers">Family papers</a></li><li><a href="contact">FAQ &amp; contact</a></li></ul></div>
     <div><p class="label">Standards</p><ul><li><a href="about#standards">Standards</a></li><li><a href="about#cite">How to cite</a></li><li><a href="about#corrections">Corrections</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></div>
     <p class="f-src">Book scans come from the Internet Archive, the Digital Library of India and Project Gutenberg. Catalog descriptions are our own and may be reused with credit.</p>
   </div>
 </footer>
 
-<script src="assets/gallery.js?v=773da6c8"></script>
-<script src="assets/site.js?v=773da6c8"></script>
-<script src="assets/ui.js?v=773da6c8"></script>
+<script src="assets/gallery.js?v=a0cc2619"></script>
+<script src="assets/site.js?v=a0cc2619"></script>
+<script src="assets/atlas.js?v=a0cc2619"></script>
+<script src="assets/districts.js?v=a0cc2619"></script>
+<script src="assets/home.js?v=a0cc2619"></script>
+<script src="assets/ui.js?v=a0cc2619"></script>
 </body>
 </html>
