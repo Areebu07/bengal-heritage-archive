@@ -9,7 +9,7 @@
   "use strict";
   var D = {
     dacca: { now: "Dhaka, Gazipur, Manikganj, Munshiganj, Narayanganj and Narsingdi", pop: [1824867, 2087041, 2390816, 2644435, 2960402],
-      q: ["A visitor to one of these hamlets may see a grey-bearded patriarch swimming towards him from the fields and may be asked for alms by an old woman standing in water breast high amongst the jute plants.", 15],
+      q: ["A visitor to one of these hamlets in the rains may see a grey-bearded patriarch swimming towards him from the fields and may be asked for alms by an old woman standing in water breast high amongst the jute plants.", 15],
       find: "dacca", books: [["asketchtopograp00taylgoog"], ["romanceofeastern00brad"], ["india.history.resource.77657"], ["notes-on-the-races-castes-and-trades-of-eastern-bengal-by-james-wise-ed-1883"]],
       pics: "lalbagh-fort dhakeshwari pari-bibi satgumbad isha-khan-cannon janmashtami-elephants anchor-sonargaon ferry-dhaleshwari", bg: ["lalbagh-fort", "50% 60%"] },
     mymensingh: { now: "Mymensingh, Jamalpur, Kishoreganj, Netrokona, Sherpur and Tangail", pop: [2354794, 3058322, 3475166, 3918102, 4526422],

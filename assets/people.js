@@ -24,9 +24,9 @@
     all.forEach(function (a) { var n = at(a.p, y); t += n; a.c.setAttribute("r", (Math.sqrt(n / 1e6) * 23).toFixed(2)); a.g.classList.toggle("less", n < a.p[0] * .995); });
     big.textContent = r; sum.textContent = (t / 1e6).toFixed(1) + " million people in these 18 districts"; range.value = r; range.setAttribute("aria-valuetext", String(r));
   }
+  // It never starts by itself for visitors who ask for less motion, but it always plays when they press the button.
   function go() {
-    var me = ++run, t0 = 0, from = +range.value >= 1911 ? 1872 : +range.value; play.textContent = "Pause"; play.dataset.on = "1";
-    if (calm) { draw(1911); stop(); return; }
+    var me = ++run, t0 = 0, from = +range.value >= 1911 ? 1872 : +range.value; draw(from); play.textContent = "Pause"; play.dataset.on = "1";
     requestAnimationFrame(function step(t) { if (me !== run) return; t0 = t0 || t; var y = Math.min(1911, from + (t - t0) / 1000 * 5.5); draw(y); if (y < 1911) requestAnimationFrame(step); else stop(); });
   }
   function stop() { run++; play.textContent = +range.value >= 1911 ? "Play again" : "Play"; delete play.dataset.on; }

@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500&display=swap">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css?v=2e2d3754">
+<link rel="stylesheet" href="assets/site.css?v=489a0a01">
 </head>
 <body>
 <div id="gt-host" aria-hidden="true"><div id="google_translate_element"></div></div>
@@ -35,7 +35,16 @@
     <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="catalog">Catalog</a></li>
-        <li><a href="explore">Explore</a></li>
+        <li class="has-sub">
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="nav-explore">Explore</button>
+          <ul id="nav-explore" class="sub">
+            <li><a href="explore">Maps and districts</a></li>
+            <li><a href="explore#stories">Stories</a></li>
+            <li><a href="gallery">Pictures</a></li>
+            <li><a href="places">Place names</a></li>
+            <li><a href="learn">Learn</a></li>
+          </ul>
+        </li>
         <li class="has-sub">
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="nav-about">About</button>
           <ul id="nav-about" class="sub">
@@ -259,13 +268,11 @@
 
   <section id="stories">
     <div class="wrap">
-      <h2>Step inside</h2>
-      <div class="tales">
+      <div class="sec-head"><h2>Step inside</h2><a class="more" href="explore#stories">See all five</a></div>
+      <div class="tales three">
         <a class="tale malua" href="malua"><span class="t-art" style="--pic:url(../img/story-malua-2.webp)"></span><span class="t-txt"><b>Malua</b><span>A village love story, told in the drawings and words of a 1923 book.</span></span></a>
         <a class="tale river" href="river"><span class="t-art"><img src="img/atlas/east.webp" alt="" loading="lazy"><svg viewBox="0 0 6724 3208" aria-hidden="true"><path d="M2575 235C2640 300 2600 420 2650 500S2760 690 2880 755S3110 850 3260 845S3560 960 3610 1110S3700 1420 3850 1560S3850 1790 4010 1820S4150 1980 4200 2060S4340 2070 4350 2120S4290 2330 4160 2370S4020 2480 3990 2620S3900 2880 3730 3070"/></svg></span><span class="t-txt"><b>The river that moved</b><span>In 1781 the Brahmaputra ran past Mymensingh. Then it left.</span></span></a>
         <a class="tale atlas-t" href="atlas"><span class="t-art"><img src="img/atlas/delta-3-1.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Bengal in 1781</b><span>The first detailed atlas, close enough to read the village names.</span></span></a>
-        <a class="tale photo" href="dhaka"><span class="t-art"><img src="img/old/bara-katra.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Dhaka in 1906</b><span>Seven old photographs, pinned to the city of today.</span></span></a>
-        <a class="tale atlas-t c-tale" href="closer"><span class="t-art"><img src="img/closer-band.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Look closer</b><span>The Emperor’s band and his mint, one detail at a time.</span></span></a>
       </div>
     </div>
   </section>
@@ -279,16 +286,6 @@
     <div class="wrap day" id="day"></div>
   </section>
 
-  <section id="pictures">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="stack"><h2>Old Bengal in pictures</h2><p>Photographs and drawings from inside the books.</p></div>
-        <a class="more" href="gallery">See all <span id="pic-count">104</span> pictures</a>
-      </div>
-      <div class="mosaic" data-pics="anchor-sonargaon chandravati dhakeshwari jute-boat"></div>
-    </div>
-  </section>
-
   <section class="band">
     <div class="wrap">
       <h2>Search every page of 39 books at once</h2>
@@ -300,40 +297,10 @@
     </div>
   </section>
 
-  <section id="start">
+  <section class="lead">
     <div class="wrap">
-      <h2>Three ways in</h2>
-      <div class="paths">
-        <div class="path" style="--tint:#b9d6bf;--y:28%">
-          <div class="ink"><img src="img/old/lila-s.webp" alt="" loading="lazy"></div>
-          <div><h3>I want to find my family's village</h3>
-          <ol>
-            <li>Type the village in the <a href="places">place-name finder</a>, or tap its district on the <a href="#map">map above</a>.</li>
-            <li>Read its page, then open its gazetteer at the chapters on the people and the towns.</li>
-            <li><a href="search">Search inside all the books</a> for the old spelling or the family name.</li>
-            <li>Learn the old land words in the <a href="explore#glossary">glossary</a>.</li>
-          </ol></div>
-        </div>
-        <div class="path" style="--tint:#f6c96f;--y:78%">
-          <div class="ink"><img src="img/old/kenaram-s.webp" alt="" loading="lazy"></div>
-          <div><h3>I want stories and songs</h3>
-          <ol>
-            <li>Start with <a href="malua">Malua</a>, a ballad told in pictures.</li>
-            <li>Read the rest in the <a href="book?id=easternbengalbal032892mbp">Eastern Bengal Ballads</a>, with English translations.</li>
-            <li>Read the tales and rhymes in <a href="book?id=folkliteratureof00send">The Folk-Literature of Bengal</a>.</li>
-            <li>See <a href="#" data-q="tagore">Tagore's</a> poems, stories and memoir in English.</li>
-          </ol></div>
-        </div>
-        <div class="path" style="--tint:#efb09a;--y:62%">
-          <div class="ink"><img src="img/old/gypsies-s.webp" alt="" loading="lazy"></div>
-          <div><h3>I want to read the history</h3>
-          <ol>
-            <li>Skim the <a href="explore#timeline">timeline</a> for the frame.</li>
-            <li>Start with the books marked "Start here" in the <a href="catalog">catalog</a>.</li>
-            <li>Read the notes on each book's page before you trust a colonial source.</li>
-          </ol></div>
-        </div>
-      </div>
+      <div class="stack"><h2>New to these books?</h2><p>Three easy ways to start, a timeline, the old words explained, and free sheets for the classroom.</p></div>
+      <p><a class="btn solid" href="learn">Start learning</a></p>
     </div>
   </section>
 
@@ -364,18 +331,18 @@
       <p class="brand"><svg class="mark" viewBox="60 40 392 448" aria-hidden="true" focusable="false"><path class="mk-stone" fill-rule="evenodd" d="M76 472V236a180 180 0 0 1 360 0v236zM104 273C164 250 224 265 256 308C246 332 214 340 216 366C218 396 262 392 258 420C256 432 241 438 228 444H104zM408 273C348 250 288 265 256 308C260 331 240 338 242 360C244 386 318 382 318 416C318 430 313 438 306 444H408z"/><path class="mk-sun" d="M174 256a82 82 0 1 1 164 0C305 252 276 275 256 303C236 275 207 252 174 256z"/></svg><span>Waymark Project</span></p>
       <p><b>Waymark Project, Inc.</b> is a Maryland nonprofit corporation run by volunteers. It is recognized by the IRS as a 501(c)(3) public charity. It does not accept donations at this time. Its first program is the <b>Bengal Heritage Archive</b>.</p>
     </div>
-    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="places">Place names</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Districts</a></li><li><a href="malua">Malua, a ballad</a></li><li><a href="dhaka">Dhaka in 1906</a></li><li><a href="closer">Look closer</a></li><li><a href="river">The river that moved</a></li><li><a href="atlas">Atlas of 1781</a></li><li><a href="explore#timeline">Timeline</a></li><li><a href="explore#glossary">Glossary</a></li></ul></div>
+    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="places">Place names</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Districts</a></li><li><a href="malua">Malua, a ballad</a></li><li><a href="dhaka">Dhaka in 1906</a></li><li><a href="closer">Look closer</a></li><li><a href="river">The river that moved</a></li><li><a href="atlas">Atlas of 1781</a></li><li><a href="learn">Learn</a></li><li><a href="learn#sheets">Classroom sheets</a></li><li><a href="learn#data">Downloads</a></li></ul></div>
     <div><p class="label">Organization</p><ul><li><a href="about">About us</a></li><li><a href="governance">Governance</a></li><li><a href="about#papers">Family papers</a></li><li><a href="contact">FAQ &amp; contact</a></li></ul></div>
     <div><p class="label">Standards</p><ul><li><a href="about#standards">Standards</a></li><li><a href="about#cite">How to cite</a></li><li><a href="about#corrections">Corrections</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></div>
     <p class="f-src">Book scans come from the Internet Archive, the Digital Library of India and Project Gutenberg. Catalog descriptions are our own and may be reused with credit.</p>
   </div>
 </footer>
 
-<script src="assets/gallery.js?v=2e2d3754"></script>
-<script src="assets/site.js?v=2e2d3754"></script>
-<script src="assets/atlas.js?v=2e2d3754"></script>
-<script src="assets/districts.js?v=2e2d3754"></script>
-<script src="assets/home.js?v=2e2d3754"></script>
-<script src="assets/ui.js?v=2e2d3754"></script>
+<script src="assets/gallery.js?v=489a0a01"></script>
+<script src="assets/site.js?v=489a0a01"></script>
+<script src="assets/atlas.js?v=489a0a01"></script>
+<script src="assets/districts.js?v=489a0a01"></script>
+<script src="assets/home.js?v=489a0a01"></script>
+<script src="assets/ui.js?v=489a0a01"></script>
 </body>
 </html>

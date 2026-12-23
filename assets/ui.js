@@ -3,24 +3,26 @@
   var doc = document.documentElement, top = document.querySelector(".top");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Menu (phones) and the About submenu
-  var menu = document.getElementById("menu"), sub = document.querySelector(".sub-btn");
+  // Menu (phones) and the submenus
+  var menu = document.getElementById("menu"), subs = [].slice.call(document.querySelectorAll(".sub-btn"));
   function set(btn, open) { if (btn) btn.setAttribute("aria-expanded", String(open)); }
   function isOpen(btn) { return !!btn && btn.getAttribute("aria-expanded") === "true"; }
   function setMenu(open) { set(menu, open); doc.classList.toggle("menu-open", open); }
   if (menu) menu.addEventListener("click", function () { setMenu(!isOpen(menu)); });
-  if (sub) sub.addEventListener("click", function () { set(sub, !isOpen(sub)); });
+  subs.forEach(function (sub) {
+    var box = sub.closest(".has-sub");
+    sub.addEventListener("click", function () { var open = !isOpen(sub); subs.forEach(function (s) { set(s, s === sub && open); }); });
+    box.addEventListener("focusout", function (e) { if (e.relatedTarget && !box.contains(e.relatedTarget)) set(sub, false); });
+  });
   document.addEventListener("click", function (e) {
-    if (isOpen(sub) && !e.target.closest(".has-sub")) set(sub, false);
+    subs.forEach(function (s) { if (isOpen(s) && (!s.closest(".has-sub").contains(e.target) || e.target.closest(".sub a"))) set(s, false); });
     if (isOpen(menu) && (!e.target.closest(".top") || e.target.closest("#site-nav a"))) setMenu(false);
   });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
-    if (isOpen(sub)) { set(sub, false); if (!isOpen(menu)) sub.focus(); }
+    subs.forEach(function (s) { if (isOpen(s)) { set(s, false); if (!isOpen(menu)) s.focus(); } });
     if (isOpen(menu)) { setMenu(false); menu.focus(); }
   });
-  var hs = document.querySelector(".has-sub");
-  if (hs) hs.addEventListener("focusout", function (e) { if (e.relatedTarget && !hs.contains(e.relatedTarget)) set(sub, false); });
 
   // Reading progress and back to top
   var bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true");

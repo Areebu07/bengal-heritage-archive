@@ -43,7 +43,7 @@
     }
     function slide(v) { cut = Math.max(0, Math.min(100, v)); box.style.setProperty("--cut", cut + "%"); bar.setAttribute("aria-valuenow", Math.round(cut)); }
     // The satellite picture on the right of a bar that can be dragged.
-    me.compare = function (on) {
+    me.compare = function (on, asked) {
       if (!clip && on) {
         clip = document.createElement("div"); clip.className = "a-clip"; now = document.createElement("div"); now.className = "a-plane a-now"; clip.appendChild(now); box.insertBefore(clip, plane.nextSibling);
         bar = document.createElement("div"); bar.className = "a-bar"; bar.tabIndex = 0;
@@ -58,11 +58,11 @@
       }
       if (!clip) return;
       clip.hidden = bar.hidden = !on; box.classList.toggle("a-two", !!on);
-      if (on) me.sweep(100, 50, 1500);
+      if (on) me.sweep(100, 50, 1500, asked);
     };
     // Move the bar by itself, until someone takes hold of it.
-    me.sweep = function (a, b, ms) {
-      me.still = false; if (calm) { slide(b); return; } var t0 = 0; slide(a);
+    me.sweep = function (a, b, ms, asked) {
+      me.still = false; if (calm && !asked) { slide(b); return; } var t0 = 0; slide(a);
       requestAnimationFrame(function step(t) { if (me.still) return; t0 = t0 || t; var k = Math.min(1, (t - t0) / ms); slide(a + (b - a) * (k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2)); if (k < 1) requestAnimationFrame(step); });
     };
     function fitScale() { return Math.min(box.clientWidth / S.w, box.clientHeight / S.h); }
@@ -164,8 +164,8 @@
     var a = W.el("a", null, "More about " + d[1]); a.href = "district?id=" + id; say.appendChild(a);
   }
   var both = document.getElementById("a-both"), credit = document.getElementById("a-credit");
-  function two(on) { m.compare(on); both.setAttribute("aria-pressed", String(on)); both.textContent = on ? "Show only 1781" : "Slide to today"; credit.hidden = !on; }
-  both.addEventListener("click", function () { two(both.getAttribute("aria-pressed") !== "true"); });
+  function two(on, asked) { m.compare(on, asked); both.setAttribute("aria-pressed", String(on)); both.textContent = on ? "Show only 1781" : "Slide to today"; credit.hidden = !on; }
+  both.addEventListener("click", function () { two(both.getAttribute("aria-pressed") !== "true", true); });
   function go(id) {
     var p = PLACES[id]; if (!p) return;
     if (m.sheet !== p[0]) m.load(p[0]);
