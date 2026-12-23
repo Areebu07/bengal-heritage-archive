@@ -20,7 +20,7 @@ window.OVERVIEWS = {
     u: "Useful for families from Chittagong town and its sub-districts, including Cox's Bazar, and for anyone tracing coastal trade, seafaring or Arakanese links."
   },
   "dli.ministry.07913": {
-    s: "The 1909 gazetteer of the Chittagong Hill Tracts, compiled by H. Sneyd-Hutchinson. Unlike most district gazetteers it gives whole chapters to the hill peoples, their customs and their folklore.",
+    s: "The 1909 gazetteer of the Chittagong Hill Tracts, compiled by R. H. Sneyd Hutchinson. Unlike most district gazetteers it gives whole chapters to the hill peoples, their customs and their folklore.",
     i: ["Physical aspects: the Karnaphuli, Feni, Sangu and Matamuri rivers, lakes, geology, minerals, plants, animals, fisheries and climate.",
         "A short history of the hills, from prehistoric peoples to British rule.",
         "The people: population, language and dialects, written character, occupations, marriage and religion, with sections on the Chakma, Bohmong and Mong circles.",
@@ -65,7 +65,7 @@ window.OVERVIEWS = {
     u: "Helpful for families from Rangpur and the districts later carved from it, and for anyone studying land tenure in the north."
   },
   "in.ernet.dli.2015.228205": {
-    s: "The 1912 gazetteer of Dinajpur, a district of temples, rice and jute on the north-western edge of Bengal.",
+    s: "F. W. Strong's 1912 gazetteer of Dinajpur, a district of temples, rice and jute on the north-western edge of Bengal.",
     i: ["The land, its rivers and its early settlement.",
         "A long chapter on agriculture: how the land is formed, embankments, rainfall, irrigation, and crops such as rice, jute, oilseeds, sugarcane, tobacco and chillies.",
         "Natural calamities: cyclones, floods, earthquakes and famine, including the scarcity of 1908 to 1909.",
@@ -125,7 +125,8 @@ window.OVERVIEWS = {
         "The people: religions, castes and tribes, fairs and religious gatherings.",
         "Public health, agriculture (including mulberry and indigo), famines and floods.",
         "Industries and trade, especially the silk industry and ivory carving."],
-    u: "The standard reference for the Nawabi period and for families from Murshidabad, Berhampore and the Bhagirathi towns."
+    u: "The standard reference for the Nawabi period and for families from Murshidabad, Berhampore and the Bhagirathi towns.",
+    c: "The lower corners of pages 31 and 32 are damaged in this scan, so a few words are missing."
   },
   "dli.ministry.07416": {
     s: "J. H. E. Garrett's 1910 gazetteer of Nadia, home of Nabadwip and a centre of Bengali learning.",
@@ -190,7 +191,7 @@ window.OVERVIEWS = {
         "Revenue under the Mughals and the Company; population, Hindus, Muslims and Christians.",
         "Manners, dress and customs; food, wages and the condition of the poor; diseases and hospitals; the decline of manufactures and ideas for improvement."],
     u: "Excellent for anyone whose family worked in Dhaka's crafts or trade, or lived in the old city.",
-    c: "A surgeon's report from 1840. It records what the author saw and was told."
+    c: "A surgeon's report from 1840. It records what the author saw and was told. In this scan the hospital table on page 361 is mostly hidden by a fold."
   },
   "romanceofeastern00brad": {
     s: "F. B. Bradley-Birt's 1906 Romance of an Eastern Capital, a readable history of Dacca with period photographs, written when Dacca had just become the capital of the new province of Eastern Bengal and Assam.",
@@ -345,5 +346,42 @@ window.OVERVIEWS = {
     i: ["The Hungry Stones, The Victory, Once There Was a King, The Home-coming, My Lord the Baby and The Kingdom of Cards.", "The Devotee, Vision, The Babus of Nayanjore, Living or Dead?, We Crown Thee King, The Renunciation and The Cabuliwallah."],
     u: "A first book of Tagore's short stories, with village scenes and river towns.",
     c: "Hosted only at Project Gutenberg."
+  },
+  "read-0": {
+    s: "Three surviving pages of an English-language Arabic grammar by Maulavi Obaidullah, Professor of Arabic at Hugli College, printed at the Baptist Mission Press in Calcutta in 1873. It was written for Arabic students of Calcutta University, and an essay on the Arabic language and its literature was added to it.",
+    i: ["The title page of the new edition, with Imperial Library, Calcutta stamps.",
+        "The first page of the preface. The author says he became Professor of Arabic at Hugli College in 1865, first wrote a grammar in Urdu, and then wrote this one because university examinations were held in English.",
+        "Page 225, from the essay on literature, on the Arabian Nights and the story of Shaddad bin 'Antara."],
+    u: "A small record of how Arabic was taught to Bengal's college students in the 1860s and 1870s. It names a teacher, his college and its principal, Mr. Thwaytes.",
+    c: "This is an excerpt, not the full book. The edges of the preface page are torn, so some words are missing."
+  },
+  "read-2": {
+    s: "A 1906 introduction to Muslim family law in the Maliki school, by A. D. Russell, Chief Magistrate of the Gambia, and Abdullah al-Mamun Suhrawardy, a barrister. It prints excerpts from Ibn Abu Zayd's Arabic text beside an English translation, with notes.",
+    i: ["A preface explaining that the book was made for legal officers in Britain's West African colonies and for students of Arabic.",
+        "An introduction to Muslim jurisprudence, its Sunni schools and the life of Malik.",
+        "More than three hundred numbered rules on civil status, marriage, succession, gifts, wills and guardianship, with Arabic and English together.",
+        "Appendices, most of them working through how an inheritance is shared, and an index."],
+    u: "It is not about Bengal. It is here for its co-author, Abdullah al-Mamun Suhrawardy, a barrister and scholar from Bengal.",
+    c: "It covers the Maliki school. The authors note that the standard books for India follow the Hanafi school, so do not use it to explain a Bengali family's inheritance. It is a historical text, not legal advice."
+  },
+  "read-3": {
+    s: "An illustrated guide to Calcutta by Major Hassan Suhrawardy, a doctor and member of the Bengal Legislative Council. It was first written for visitors to the Indian Science Congress of 1921. This is the revised second edition of December 1923, with an introduction by H. E. A. Cotton.",
+    i: ["A short history of the city's origins in the villages of Sutanuti, Gobindapur and Kalikhetra, then its climate, drainage and water supply.",
+        "Public buildings and landmarks: Howrah Station and Bridge, Government House, Fort William, the High Court, the Indian Museum, the Maidan and Dalhousie Square.",
+        "Places of worship: Kalighat, Jain temples, mosques, churches, the synagogue and the Parsee fire temple.",
+        "The university, colleges and hospitals, and the city's Christian, Hindu, Parsi, Muslim and Jewish burial and cremation grounds.",
+        "The suburbs and trips by river, rail and car to places such as Barrackpore, Serampore, Chandernagore and Hooghly, then an index of localities and lists of hotels, clubs, theatres and banks."],
+    u: "Useful if a relative studied, worked or was buried in Calcutta in the 1920s. The index lists the city by locality, and the chapters on colleges, hospitals and cemeteries describe places that appear in family stories.",
+    c: "The scan is black and white. Some lines are too faint to read on many pages, and its text cannot be searched. The contents page lists a map of Calcutta at the end, but we did not find it in this scan."
+  },
+  "read-4": {
+    s: "A first-aid handbook by Major Hassan Suhrawardy, a Calcutta doctor and St. John Ambulance lecturer. The first edition came out in 1925. This revised second edition of 1927 was written because the English textbook did not suit Indian conditions.",
+    i: ["The preface, which explains the changes: more on sunstroke, snake bites, dog bites, burns and opium poisoning, and Indian figures in the drawings.",
+        "The St. John Ambulance Association's syllabus for India.",
+        "The body, fractures, dislocations, bandages and slings.",
+        "Bleeding, wounds, burns, bites and stings, choking and drowning.",
+        "Shock, fainting, sunstroke and poisons, then ways to lift and carry an injured person and prepare a sick room."],
+    u: "It shows what first-aid classes taught in 1920s India, which helps if a relative served in an ambulance brigade, on the railways or in a hospital.",
+    c: "Do not follow its medical advice. It is almost a century old, and much of it has been replaced."
   }
 };
