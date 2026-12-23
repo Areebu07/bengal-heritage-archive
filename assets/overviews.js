@@ -20,7 +20,7 @@ window.OVERVIEWS = {
     u: "Useful for families from Chittagong town and its sub-districts, including Cox's Bazar, and for anyone tracing coastal trade, seafaring or Arakanese links."
   },
   "dli.ministry.07913": {
-    s: "The 1909 gazetteer of the Chittagong Hill Tracts, compiled by H. Sneyd-Hutchinson. Unlike most district gazetteers it gives whole chapters to the hill peoples, their customs and their folklore.",
+    s: "The 1909 gazetteer of the Chittagong Hill Tracts, compiled by R. H. Sneyd Hutchinson. Unlike most district gazetteers it gives whole chapters to the hill peoples, their customs and their folklore.",
     i: ["Physical aspects: the Karnaphuli, Feni, Sangu and Matamuri rivers, lakes, geology, minerals, plants, animals, fisheries and climate.",
         "A short history of the hills, from prehistoric peoples to British rule.",
         "The people: population, language and dialects, written character, occupations, marriage and religion, with sections on the Chakma, Bohmong and Mong circles.",
@@ -65,7 +65,7 @@ window.OVERVIEWS = {
     u: "Helpful for families from Rangpur and the districts later carved from it, and for anyone studying land tenure in the north."
   },
   "in.ernet.dli.2015.228205": {
-    s: "The 1912 gazetteer of Dinajpur, a district of temples, rice and jute on the north-western edge of Bengal.",
+    s: "F. W. Strong's 1912 gazetteer of Dinajpur, a district of temples, rice and jute on the north-western edge of Bengal.",
     i: ["The land, its rivers and its early settlement.",
         "A long chapter on agriculture: how the land is formed, embankments, rainfall, irrigation, and crops such as rice, jute, oilseeds, sugarcane, tobacco and chillies.",
         "Natural calamities: cyclones, floods, earthquakes and famine, including the scarcity of 1908 to 1909.",
@@ -125,7 +125,8 @@ window.OVERVIEWS = {
         "The people: religions, castes and tribes, fairs and religious gatherings.",
         "Public health, agriculture (including mulberry and indigo), famines and floods.",
         "Industries and trade, especially the silk industry and ivory carving."],
-    u: "The standard reference for the Nawabi period and for families from Murshidabad, Berhampore and the Bhagirathi towns."
+    u: "The standard reference for the Nawabi period and for families from Murshidabad, Berhampore and the Bhagirathi towns.",
+    c: "The lower corners of pages 31 and 32 are damaged in this scan, so a few words are missing."
   },
   "dli.ministry.07416": {
     s: "J. H. E. Garrett's 1910 gazetteer of Nadia, home of Nabadwip and a centre of Bengali learning.",
@@ -190,7 +191,7 @@ window.OVERVIEWS = {
         "Revenue under the Mughals and the Company; population, Hindus, Muslims and Christians.",
         "Manners, dress and customs; food, wages and the condition of the poor; diseases and hospitals; the decline of manufactures and ideas for improvement."],
     u: "Excellent for anyone whose family worked in Dhaka's crafts or trade, or lived in the old city.",
-    c: "A surgeon's report from 1840. It records what the author saw and was told."
+    c: "A surgeon's report from 1840. It records what the author saw and was told. In this scan the hospital table on page 361 is mostly hidden by a fold."
   },
   "romanceofeastern00brad": {
     s: "F. B. Bradley-Birt's 1906 Romance of an Eastern Capital, a readable history of Dacca with period photographs, written when Dacca had just become the capital of the new province of Eastern Bengal and Assam.",
@@ -371,7 +372,7 @@ window.OVERVIEWS = {
         "The university, colleges and hospitals, and the city's Christian, Hindu, Parsi, Muslim and Jewish burial and cremation grounds.",
         "The suburbs and trips by river, rail and car to places such as Barrackpore, Serampore, Chandernagore and Hooghly, then an index of localities and lists of hotels, clubs, theatres and banks."],
     u: "Useful if a relative studied, worked or was buried in Calcutta in the 1920s. The index lists the city by locality, and the chapters on colleges, hospitals and cemeteries describe places that appear in family stories.",
-    c: "The scan is black and white and faint in places, and its text cannot be searched. The contents page lists a map of Calcutta at the end, but we did not find it in this scan."
+    c: "The scan is black and white. Some lines are too faint to read on many pages, and its text cannot be searched. The contents page lists a map of Calcutta at the end, but we did not find it in this scan."
   },
   "read-4": {
     s: "A first-aid handbook by Major Hassan Suhrawardy, a Calcutta doctor and St. John Ambulance lecturer. The first edition came out in 1925. This revised second edition of 1927 was written because the English textbook did not suit Indian conditions.",
