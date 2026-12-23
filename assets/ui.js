@@ -55,9 +55,13 @@
         { duration: line ? 1100 : 550, delay: line ? 0 : Math.min(n++, 6) * 60, easing: EASE, fill: "backwards" });
     });
   }, { rootMargin: "0px 0px -6% 0px" });
-  document.querySelectorAll("main .card, main .path, main .guide article, main .stitch, main .sec-head, main .prose, main .tl-card, main details, main .docs, main .shelf li, main .bp-sec, main .access > div").forEach(function (e) {
+  document.querySelectorAll("main .card, main .path, main .guide article, main .stitch, main .sec-head, main .prose, main .tl-card, main details, main .docs, main .shelf li, main .bp-sec, main .access > div, main .pic").forEach(function (e) {
     if (e.getBoundingClientRect().top > innerHeight) { e.classList.add("rv"); io.observe(e); }
   });
+
+  // The rivers draw themselves when the map comes into view
+  var box = document.getElementById("home-map-box");
+  if (box) { var mo = new IntersectionObserver(function (l) { if (l[0].isIntersecting) { mo.disconnect(); box.classList.add("drawn"); } }, { threshold: .25 }); mo.observe(box); }
 
   // Small counts tick up on the home page
   document.querySelectorAll(".facts b").forEach(function (b) {

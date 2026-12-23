@@ -1,6 +1,6 @@
 # Bengal Heritage Archive website
 
-A static multi-page site (no build step): `index.html` (home, with the district map), `catalog.html`, `book.html` (one book), `search.html` (search inside the books), `explore.html` (map, quiz, timeline, glossary), `about.html` (about, standards, family papers, citation, corrections), `governance.html` (legal facts, finances, documents), `contact.html` (FAQ, contact), `privacy.html` and `terms.html`. `guide.html`, `reading-room.html`, `papers.html`, `programs.html`, `finances.html` and `documents.html` only redirect, so old links keep working. Shared styles are in `assets/site.css` and scripts in `assets/site.js`; the book list, hosted-file map and district data are at the top of `site.js`. The language menu sets Google's `googtrans` cookie and reloads; choosing English clears it plus the PDFs in `books/` (about 977 MB in 66 files, each under 25 MB so they fit Cloudflare Pages' 25 MiB per-file cap and GitHub's 100 MB limit). `books/catalog/` holds the hosted copies of the Internet Archive catalog books; long books are split into `-partN.pdf` files. A repo this size is near GitHub's recommended 1 GB; Cloudflare Pages handles it, but keep the repo public and avoid re-committing PDFs. Fonts load from Google Fonts; everything else is inline.
+A static multi-page site (no build step): `index.html` (home, with the district map), `catalog.html`, `book.html` (one book), `search.html` (search inside the books), `gallery.html` (pictures from the books), `explore.html` (map, quiz, timeline, glossary), `about.html` (about, standards, family papers, citation, corrections), `governance.html` (legal facts, finances, documents), `contact.html` (FAQ, contact), `privacy.html` and `terms.html`. `guide.html`, `reading-room.html`, `papers.html`, `programs.html`, `finances.html` and `documents.html` only redirect, so old links keep working. Shared styles are in `assets/site.css` and scripts in `assets/site.js`; the book list, hosted-file map and district data are at the top of `site.js`. The language menu sets Google's `googtrans` cookie and reloads; choosing English clears it plus the PDFs in `books/` (about 977 MB in 66 files, each under 25 MB so they fit Cloudflare Pages' 25 MiB per-file cap and GitHub's 100 MB limit). `books/catalog/` holds the hosted copies of the Internet Archive catalog books; long books are split into `-partN.pdf` files. A repo this size is near GitHub's recommended 1 GB; Cloudflare Pages handles it, but keep the repo public and avoid re-committing PDFs. Fonts load from Google Fonts; everything else is inline.
 
 ## Credibility pieces
 `about.html` holds the mission, the standards and method, the citation form and the corrections log. Add a dated line to the corrections log (`#corrections`) whenever a card is fixed. `sitemap.xml` and the canonical and social tags use `https://waymark.areebuzzaman.com/`; update them if the address changes. `404.html` is served for unknown paths (`not_found_handling` in `wrangler.jsonc`).
@@ -54,6 +54,10 @@ Links leave out `.html` (`catalog`, not `catalog.html`), and the home page is `.
 ## Chapter links
 
 `assets/chapters.js` lists where each chapter starts, by file and PDF page. Check each page against the scan when adding a book.
+
+## Pictures
+
+`assets/gallery.js` lists the pictures in `img/old/`, with the book and PDF page each came from. Every picture has a small `-s.webp` version for tiles. They are black and white, and the CSS adds the color behind them. Only use pictures from books in the catalog.
 
 ## Before you commit
 

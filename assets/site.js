@@ -75,31 +75,35 @@
   ];
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function card(o) {
-    var c = el("article", "card");
-    var h = el("div", "head");
-    h.appendChild(el("span", "call", o.call));
-    c.appendChild(h);
-    var row = el("div", "cardrow"), txt = el("div", "txt");
-    if (o.cover) { var im = el("img", "cover"); im.src = o.cover; im.alt = "Title page of " + o.title; im.loading = "lazy"; im.width = 76; row.appendChild(im); }
-    var t = el("h3");
-    if (o.page) { var pa = el("a", null, o.title); pa.href = o.page; t.appendChild(pa); }
-    else if (o.url) { var a = el("a", null, o.title); a.href = o.url; a.target = "_blank"; a.rel = "noopener"; t.appendChild(a); }
-    else t.textContent = o.title;
-    if (o.star) { var st = el("span", null, " ★"); st.setAttribute("aria-label", "recommended first"); st.style.color = "var(--jute)"; t.appendChild(st); }
-    txt.appendChild(t);
-    if (o.by) txt.appendChild(el("p", "by", o.by + " · " + o.year));
-    txt.appendChild(el("p", "why", o.why));
-    if (o.note) txt.appendChild(el("p", "note", "Context: " + o.note));
-    row.appendChild(txt); c.appendChild(row);
-    var f = el("div", "foot");
-    o.foot.forEach(function (x) { f.appendChild(el("span", null, x)); });
-    c.appendChild(f);
+  // A cover: the title page printed on the theme's cloth color, or a typed one when there is no scan.
+  function cloth(o) {
+    var c = el("span", "cloth" + (o.cover ? "" : " typed"));
+    if (o.cover) { var im = el("img"); im.src = o.cover; im.alt = o.alt || ""; im.loading = o.eager ? "eager" : "lazy"; c.appendChild(im); }
+    else { c.appendChild(document.createTextNode(o.title)); c.appendChild(el("small", null, o.by)); }
     return c;
+  }
+  function card(o) {
+    var c = el("article", "card"), txt = el("div", "txt"), t = el("h3"), a = el("a", null, o.title), cover = cloth(o);
+    a.href = o.page; t.appendChild(a);
+    // The cover grows into the book page in browsers that support it.
+    a.addEventListener("click", function () { cover.style.viewTransitionName = "book-cover"; });
+    c.appendChild(cover);
+    if (o.star) cover.appendChild(el("span", "star", "Start here"));
+    txt.appendChild(t); txt.appendChild(el("p", "by", o.by + " \u00b7 " + o.year)); c.appendChild(txt);
+    var get = el("a", "get", o.get[0]); get.href = o.get[1];
+    if (o.get[2]) { get.target = "_blank"; get.rel = "noopener"; }
+    get.setAttribute("aria-label", o.get[0] + ": " + o.title);
+    c.appendChild(get);
+    return c;
+  }
+  // The quick link under a cover: the PDF, or the book page when the book is in several files.
+  function getLink(files, page, url) {
+    if (!files) return ["Read at Project Gutenberg", url, true];
+    return files.length > 1 ? ["Read, " + files.length + " parts", page] : ["Read PDF, " + files[0][2], files[0][1], true];
   }
 
   function fileButtons(title, files) {
-    var btns = el("div", "btns");
+    var btns = el("div", "btns" + (files.length > 1 ? " many" : ""));
     files.forEach(function (f, k) {
       var read = el("a", "btn" + (k === 0 ? " solid" : ""), "Read " + f[0] + " · " + f[2]); read.href = f[1]; read.target = "_blank"; read.rel = "noopener";
       btns.appendChild(read);
@@ -108,8 +112,6 @@
     });
     return btns;
   }
-  function moreLine() { var m = el("p", "more", "Read the overview"); m.setAttribute("aria-hidden", "true"); return m; }
-  function partsButton(n, page) { var w = el("div", "btns"), a = el("a", "btn solid", "Read or download · " + n + " parts"); a.href = page; w.appendChild(a); return w; }
   // Call numbers: theme, year, then the book's place among the books of its theme.
   function bookCall(b) { var same = BOOKS.filter(function (x) { return x[0] === b[0]; }); return "BHA·" + b[0] + "·" + b[3] + "·" + String(same.indexOf(b) + 1).padStart(2, "0"); }
   function readCall(r, i) { return "BHA·READ·" + r[2] + "·" + String(i + 1).padStart(2, "0"); }
@@ -119,42 +121,25 @@
 
   var drawer = document.getElementById("drawer");
   var items = (drawer ? BOOKS : []).map(function (b) {
-    var pg = b[5].indexOf("gutenberg") > -1;
-    var node = card({
-      call: bookCall(b),
-      title: b[1], by: b[2], year: b[3], why: b[4], page: bookPage(b), star: b[6], note: b[7],
-      foot: [pg ? "Project Gutenberg" : "Internet Archive scan", "Public domain (pre-1931)"],
-      cover: COVERS[b[5].split("/").pop()]
-    });
-    var iaid = b[5].split("/").pop();
+    var iaid = bookKey(b);
+    var node = card({ title: b[1], by: b[2], year: b[3], page: bookPage(b), star: b[6], cover: COVERS[iaid], get: getLink(FILES[iaid], bookPage(b), b[5]) });
     node.id = "book-" + iaid.replace(/[^A-Za-z0-9]/g, "_");
     var dwords = DISTRICTS.filter(function (d) { return d[3] === iaid; }).map(function (d) { return d[1] + " " + d[4]; }).join(" ");
     node.classList.add("t-" + b[0]);
-    node.querySelector(".txt").appendChild(moreLine());
-    var fl = FILES[b[5].split("/").pop()];
-    if (fl && fl.length > 1) node.appendChild(partsButton(fl.length, bookPage(b)));
-    else if (fl) node.appendChild(fileButtons(b[1], fl));
-    else {
-      var gb = el("div", "btns");
-      var src = el("a", "btn solid", "Read at " + (pg ? "Project Gutenberg" : "Internet Archive")); src.href = b[5]; src.target = "_blank"; src.rel = "noopener"; gb.appendChild(src);
-      node.appendChild(gb);
-    }
     return { theme: b[0], node: node, year: b[3], title: b[1], id: iaid, text: [b[1], b[2], b[3], b[4], b[7] || "", THEMES[b[0]], dwords, (OV[iaid] ? OV[iaid].s + " " + OV[iaid].i.join(" ") : "")].join(" ").toLowerCase() };
   });
   (drawer ? READING : []).forEach(function (r, i) {
     if (!r) return;
     var page = "book?id=read-" + i, theme = READ_THEME[i];
-    var node = card({ call: readCall(r, i), title: r[0], by: r[1], year: r[2], why: r[4], note: r[7],
-      foot: [r[3], r[6], "Public domain (pre-1931)"], cover: RCOVERS[r[5][0][1]], page: page });
+    var node = card({ title: r[0], by: r[1], year: r[2], cover: RCOVERS[r[5][0][1]], page: page, get: getLink(r[5], page) });
     node.id = "book-read_" + i;
     node.classList.add("t-" + theme);
-    node.querySelector(".txt").appendChild(moreLine());
-    node.appendChild(r[5].length > 1 ? partsButton(r[5].length, page) : fileButtons(r[0], r[5]));
     items.push({ theme: theme, node: node, year: r[2], title: r[0], id: "read-" + i, text: [r[0], r[1], r[2], r[4], r[6], THEMES[theme], (OV["read-" + i] ? OV["read-" + i].s + " " + OV["read-" + i].i.join(" ") : "")].join(" ").toLowerCase() });
   });
   var themeOrder = Object.keys(THEMES);
   items.sort(function (a, b) { return themeOrder.indexOf(a.theme) - themeOrder.indexOf(b.theme); });
-  items.forEach(function (i) { drawer.appendChild(i.node); });
+  var shades = {};
+  items.forEach(function (i) { shades[i.theme] = (shades[i.theme] || 0) + 1; i.node.classList.add("s" + shades[i.theme] % 4); drawer.appendChild(i.node); });
 
   var filters = document.getElementById("filters"), count = document.getElementById("count");
   var buttons = [];
@@ -236,7 +221,21 @@
     });
   }
   var homeMap = document.getElementById("home-map"), pick = document.getElementById("district");
-  if (homeMap) addPins(homeMap, ["dinajpur"]);
+  if (homeMap) {
+    addPins(homeMap, ["dinajpur"]);
+    // Pointing at a district shows its book beside the map.
+    var mc = document.getElementById("map-card");
+    var showDistrict = function (d) {
+      var b = BOOKS.filter(function (x) { return bookKey(x) === d[3]; })[0], t = el("span");
+      mc.textContent = ""; mc.href = bookPage(b); mc.classList.add("t-GAZ");
+      mc.appendChild(cloth({ cover: COVERS[d[3]], eager: true }));
+      t.appendChild(el("b", null, d[1])); t.appendChild(el("span", null, b[4])); t.appendChild(el("span", null, b[2] + ", " + b[3]));
+      mc.appendChild(t);
+    };
+    var pins = homeMap.querySelectorAll(".pin");
+    DISTRICTS.forEach(function (d, i) { ["pointerenter", "focus"].forEach(function (ev) { pins[i].addEventListener(ev, function () { showDistrict(d); }); }); });
+    showDistrict(DISTRICTS.filter(function (d) { return d[0] === "dacca"; })[0] || DISTRICTS[0]);
+  }
   if (pick) {
     DISTRICTS.slice().sort(function (a, b) { return a[1].localeCompare(b[1]); }).forEach(function (d) { var o = el("option", null, d[1]); o.value = d[3]; pick.appendChild(o); });
     document.getElementById("district-go").addEventListener("click", function () { if (pick.value) goBook(pick.value); else pick.focus(); });
@@ -355,6 +354,54 @@
   BOOKS.forEach(function (b) { if (FILES[bookKey(b)]) window.BOOK_INFO[bookKey(b)] = { title: b[1], year: b[3], page: bookPage(b), files: FILES[bookKey(b)] }; });
   READING.forEach(function (x, i) { if (x) window.BOOK_INFO["read-" + i] = { title: x[0], year: x[2], page: "book?id=read-" + i, files: x[5] }; });
 
+  // Pictures from the books: tiles that open a full-screen viewer.
+  function pictures(box, list, small, max) {
+    list.slice(0, max || list.length).forEach(function (x, i) {
+      var t = el("button", "pic g-" + x.g), im = el("img");
+      t.type = "button"; t.setAttribute("aria-label", x.t + ", " + x.y + ". Open the picture");
+      im.src = "img/old/" + x.f + (small || box.id === "pics" ? "-s" : "") + ".webp"; im.alt = ""; im.width = x.w; im.height = x.h; im.loading = "lazy";
+      t.appendChild(im); if (!small) t.appendChild(el("span", null, x.t));
+      t.addEventListener("click", function () { view(list, i); });
+      box.appendChild(t);
+    });
+  }
+  function view(list, at) {
+    var d = el("dialog", "viewer"), fig = el("figure"), im = el("img"), txt = el("div", "v-text"), h = el("h2"), p = el("p"), src = el("p"), a = el("a");
+    function b(cls, sign, label, fn) { var x = el("button", "v-btn " + cls, sign); x.type = "button"; x.setAttribute("aria-label", label); x.addEventListener("click", fn); d.appendChild(x); }
+    function show(i) {
+      at = (i + list.length) % list.length;
+      var x = list[at], k = window.BOOK_INFO[x.b];
+      fig.className = "g-" + x.g; im.src = "img/old/" + x.f + ".webp"; im.width = x.w; im.height = x.h; im.alt = x.t;
+      h.textContent = x.t; p.textContent = x.n;
+      src.textContent = "From "; a.textContent = k.title; a.href = k.page; src.appendChild(a);
+      src.appendChild(document.createTextNode(", " + x.y + ". "));
+      var pg = el("a", null, "See the page"); pg.href = k.files[x.part - 1][1] + "#page=" + x.p; pg.target = "_blank"; pg.rel = "noopener"; src.appendChild(pg);
+    }
+    b("v-close", "\u00d7", "Close", function () { d.close(); });
+    if (list.length > 1) { b("v-prev", "\u2039", "Previous picture", function () { show(at - 1); }); b("v-next", "\u203a", "Next picture", function () { show(at + 1); }); }
+    var plate = el("div", "plate"); plate.appendChild(im); fig.appendChild(plate); d.appendChild(fig); txt.appendChild(h); txt.appendChild(p); txt.appendChild(src); d.appendChild(txt);
+    d.setAttribute("aria-label", "Picture viewer");
+    d.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(at - 1); if (e.key === "ArrowRight") show(at + 1); });
+    d.addEventListener("click", function (e) { if (e.target === fig) d.close(); });
+    d.addEventListener("close", function () { d.remove(); });
+    document.body.appendChild(d); show(at); d.showModal();
+  }
+  document.querySelectorAll("[data-pics]").forEach(function (box) {
+    pictures(box, box.getAttribute("data-pics").split(" ").map(function (f) { return GALLERY.filter(function (x) { return x.f === f; })[0]; }));
+  });
+  var pc = document.getElementById("pic-count"); if (pc) pc.textContent = GALLERY.length;
+  var wall = document.getElementById("pics"), pf = document.getElementById("pic-filters");
+  if (wall) {
+    var showPics = function (g) {
+      wall.textContent = ""; pictures(wall, GALLERY.filter(function (x) { return !g || x.g === g; }));
+      Array.prototype.forEach.call(pf.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.g === g)); });
+    };
+    [["", "All"], ["river", "On the river"], ["city", "Buildings and towns"], ["people", "People"], ["ballad", "Ballad drawings"]].forEach(function (x) {
+      var b = el("button", null, x[1]); b.type = "button"; b.dataset.g = x[0]; b.addEventListener("click", function () { showPics(x[0]); }); pf.appendChild(b);
+    });
+    showPics("");
+  }
+
   // Book page: book?id=<Internet Archive id, Gutenberg number or read-N>
   var bp = document.getElementById("book-page");
   if (bp) (function () {
@@ -364,6 +411,7 @@
     var m = /^read-(\d+)$/.exec(id);
     if (!b && m && READING[+m[1]]) rd = READING[+m[1]];
     if (!b && !rd) {
+      bp.className = "wrap bp-missing";
       bp.appendChild(el("h1", null, "We couldn't find that book"));
       var back = el("p"); var bl = el("a", null, "Back to the catalog"); bl.href = "catalog"; back.appendChild(bl); bp.appendChild(back);
       return;
@@ -380,13 +428,14 @@
     var crumbs = el("p", "crumbs");
     var c1 = el("a", null, "Catalog"); c1.href = "catalog"; crumbs.appendChild(c1);
     crumbs.appendChild(document.createTextNode(" / ")); var c2 = el("a", null, theme); c2.href = "catalog?theme=" + themeKey; crumbs.appendChild(c2);
-    bp.appendChild(crumbs);
+    bp.className = "t-" + themeKey;
+    var banner = el("div", "bp-banner"), inner = el("div", "wrap"), body = el("div", "wrap bookpage"), main = el("div", "bp-main"), side = el("aside", "bp-side");
+    inner.appendChild(crumbs); banner.appendChild(inner); bp.appendChild(banner); body.appendChild(main); bp.appendChild(body);
 
     var head = el("header", "bp-head");
     var cv = b ? COVERS[id] : RCOVERS[rd[5][0][1]];
-    if (cv) { var im = el("img", "bp-cover"); im.src = cv; im.alt = "Title page of " + title; im.width = 150; head.appendChild(im); }
+    var cover = cloth({ cover: cv, alt: "Title page of " + title, eager: true, title: title, by: by }); cover.classList.add("bp-cover"); head.appendChild(cover);
     var ht = el("div", "bp-title");
-    ht.appendChild(el("p", "label", theme));
     ht.appendChild(el("h1", null, title));
     ht.appendChild(el("p", "by", by + " · " + year));
     var tags = el("p", "bp-tags");
@@ -401,18 +450,18 @@
       ". https://waymark.areebuzzaman.com/book?id=" + encodeURIComponent(id) + ". Accessed " + now.getDate() + " " + MONTHS[now.getMonth()] + " " + now.getFullYear() + ".");
     var cb = el("button", "btn", "Copy citation"); cb.type = "button"; cb.setAttribute("aria-live", "polite"); copyOnClick(cb, cite);
     ht.querySelector(".btns").appendChild(cb);
-    head.appendChild(ht); bp.appendChild(head);
+    head.appendChild(ht); inner.appendChild(head);
 
-    function section(h, node) { var s = el("section", "bp-sec"); s.appendChild(el("h2", null, h)); s.appendChild(node); bp.appendChild(s); return s; }
+    function section(h, node, to) { var s = el("section", "bp-sec"); s.appendChild(el("h2", null, h)); s.appendChild(node); (to || main).appendChild(s); return s; }
     section("Overview", el("p", null, summary));
     if (ov && ov.i) { var ul = el("ul"); ov.i.forEach(function (x) { ul.appendChild(el("li", null, x)); }); section("What is inside", ul); }
     var chaps = (window.CHAPTERS || {})[id];
     if (files && files.length) {
       var sf = el("form", "bp-find"), sl = el("label", "sr", "Search inside this book"), si = el("input"), sb = el("button", "btn", "Search");
-      si.type = "search"; si.id = "in-book"; sl.htmlFor = "in-book"; si.placeholder = "A village, a name, a word"; si.autocomplete = "off"; sb.type = "submit";
+      si.type = "search"; si.id = "in-book"; sl.htmlFor = "in-book"; si.placeholder = "A place or name"; si.autocomplete = "off"; sb.type = "submit";
       sf.appendChild(sl); sf.appendChild(si); sf.appendChild(sb);
       sf.addEventListener("submit", function (e) { e.preventDefault(); if (si.value.trim()) location.href = "search#q=" + encodeURIComponent(si.value.trim()) + "&book=" + encodeURIComponent(id); });
-      section("Search inside this book", sf);
+      section("Search this book", sf, side);
     }
     if (files && chaps) {
       var cw = el("div"), many = files.length > 1, part = 0, list = null;
@@ -422,8 +471,13 @@
         li.appendChild(a); li.appendChild(el("span", null, "p. " + c[1])); list.appendChild(li);
       });
       cw.appendChild(el("p", "fine", "Each link opens the PDF at that page. If your phone opens it at the start, go to the page number shown."));
-      section("Go to a chapter", cw);
+      section("Chapters", cw, side);
     }
+    if (side.children.length) body.appendChild(side); else body.classList.add("solo");
+    var pics = (window.GALLERY || []).filter(function (x) { return x.b === id; });
+    if (pics.length) { var pw = el("div", "bp-pics"); pictures(pw, pics, true, 8);
+      var pd = el("div"); pd.appendChild(pw); if (pics.length > 8) { var pl = el("p"), pa = el("a", null, "See all the pictures"); pa.href = "gallery"; pl.appendChild(pa); pd.appendChild(pl); }
+      section("Pictures from this book", pd); }
     if (ov && ov.u) section("Why it helps a family historian", el("p", null, ov.u));
     var cares = [];
     if (b && b[7]) cares.push(b[7]);
@@ -448,7 +502,7 @@
       section("Source and rights", el("p", null, "Published " + year + ", so in the public domain in the United States. " + rd[6] + ". Hosted here as a PDF for reading and download."));
       section("Cite this book", cite);
     }
-    bp.appendChild(el("p", "bp-foot", "This overview was written by the Waymark Project from the book's own title page and contents. It is a guide, not a substitute for the book. If you spot a mistake, please write to us."));
+    main.appendChild(el("p", "bp-foot", "This overview was written by the Waymark Project from the book's own title page and contents. It is a guide, not a substitute for the book. If you spot a mistake, please write to us."));
   })();
 
   // Language: our own select sets or clears Google's googtrans cookie and reloads, so switching back to English always works.
