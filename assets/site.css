@@ -1,6 +1,7 @@
 /* Waymark Project. Bengal's own colors: indigo ink, muslin paper, brick, turmeric and river green.
    Order: tokens, base, header, home, components, pages, footer, motion. */
 :root {
+  color-scheme: light;
   --paper: #f8f1e2;      /* muslin */
   --card: #fffbf2;
   --ink: #1c2150;        /* indigo */
@@ -23,13 +24,7 @@
   --lift-2: 0 3px 6px rgb(60 35 15 / .12), 0 24px 44px -16px rgb(60 35 15 / .45);
   --bar: 4.25rem;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #13162f; --card: #1c2044; --ink: #f3ecdd; --ink-soft: #b5b3cc; --rule: #383d66; --jute: #eaa837; --chip: #282d57;
-    --gaz: #6fc3a2; --his: #e5ac52; --map: #92a9ec; --soc: #ea8f79; --lit: #d993c0;
-    color-scheme: dark;
-  }
-}
+/* Light is the default for everyone; the moon button sets data-theme. */
 :root[data-theme="dark"] {
   --paper: #13162f; --card: #1c2044; --ink: #f3ecdd; --ink-soft: #b5b3cc; --rule: #383d66; --jute: #eaa837; --chip: #282d57;
   --gaz: #6fc3a2; --his: #e5ac52; --map: #92a9ec; --soc: #ea8f79; --lit: #d993c0;
@@ -138,6 +133,8 @@ p { margin: 0; text-wrap: pretty; }
 .dusk-note { position: absolute; right: 1rem; bottom: .6rem; font: 400 .82rem var(--ui); color: #fff6e4; text-shadow: 0 1px 3px #3a1524; }
 .program { font-size: 1.1rem; color: var(--ink-soft); }
 .program b { color: var(--ink); font-weight: 600; }
+.bn { font-family: var(--bangla); } .bn .dusk h1 { font: 500 clamp(2.1rem, 5vw, 3.6rem)/1.35 var(--bangla); letter-spacing: 0; text-wrap: balance; } .bn .lede, .bn .prose p { font-size: 1.2rem; line-height: 1.85; } .bn .prose { margin-inline: 0; } .bn .btn { font-family: "Hind Siliguri", var(--bangla); }
+.bn-link { margin-top: .2rem; font-family: var(--bangla); }
 .program span { font-family: var(--bangla); }
 .lede { font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; }
 @media (max-width: 700px) { .dusk { min-height: 0; } .dusk .wrap { padding-bottom: 74vw; } .dusk-boat { width: 150%; right: -34%; } .dusk .btns .btn { flex: 1 1 auto; } }
@@ -621,7 +618,7 @@ html.still { scroll-behavior: auto; } .still *, .still *::before, .still *::afte
 
 /* The book reader. */
 .rd { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); height: calc(100svh - var(--bar) - 1px); min-height: 26rem; background: #e8d9b8; }
-:root[data-theme="dark"] .rd { background: #0c0f28; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .rd { background: #0c0f28; } }
+:root[data-theme="dark"] .rd { background: #0c0f28; }
 .rd-bar { display: flex; align-items: center; gap: .6rem 1rem; padding: .55rem max(16px, 2vw); background: var(--paper); border-bottom: 1px solid var(--rule); font: 400 1rem var(--ui); }
 .rd-bar h1 { font: 600 1.05rem/1.25 var(--ui); letter-spacing: 0; flex: 1 1 10rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rd-bar h1 a { color: var(--ink); text-decoration: none; }
 .rd-bar select, .rd-bar input { font: 400 1rem var(--ui); min-height: 2.6rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--card, #fffdf8); color: var(--ink); padding: 0 .7rem; } .rd-bar select { max-width: 15rem; } .rd-bar #rd-num { width: 4.6rem; text-align: center; } .rd-bar #rd-q { width: 11rem; }

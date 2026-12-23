@@ -16,7 +16,7 @@ A static multi-page site (no build step): `index.html` (home, with the district 
 Best: a free subdomain of an existing domain, such as `waymark.areebuzzaman.com`, pointed at the Cloudflare project (Custom domains). Otherwise use the free `<project>.pages.dev` or `<project>.workers.dev` address.
 
 ## Language and theme
-The language menu drives the Google Translate widget, with its banner hidden and the menu's own language names kept untranslated. The light/dark button remembers the choice in the browser. Both are in `index.html`.
+The language menu drives the Google Translate widget, with its banner hidden and the menu's own language names kept untranslated. The site opens in light mode for everyone, whatever the device setting. The light/dark button remembers the choice in the browser. Both are in `index.html`.
 
 ## Host it free on Cloudflare Pages (recommended)
 1. Put `index.html`, `robots.txt` and the `books/` folder in a GitHub repo (for example `bengal-heritage-archive`).
@@ -95,3 +95,5 @@ If you changed anything in `assets/`, run `tools/stamp.sh`. It adds a fresh code
 ## A page for every book, district and place
 
 `book/`, `district/` and `place/` hold one page each for the 44 books, 18 districts and 379 places, so that search engines and shared links can tell them apart. Do not edit them by hand: `tools/stamp.sh` runs `tools/build-pages.js`, which copies `book.html`, `district.html` or `village.html`, gives each copy its own title, description and preview picture, and rewrites `sitemap.xml`. The page names come from the `addresses` lines in `assets/site.js`. Changing them breaks links people have saved. Old addresses such as `district?id=khulna` still work and move to the new ones. After adding a book or district, run `node tools/build-share.js` (needs Playwright) for its preview picture in `img/share/`.
+
+`bangla.html` is a short welcome page written in Bengali, not machine-translated by the language menu. Its text was approved on 23 December 2026; have a fluent reader check any change.

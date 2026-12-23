@@ -363,9 +363,9 @@
   var copy = document.getElementById("copy"), email = document.getElementById("email");
   if (copy) copyOnClick(copy, email);
 
-  // Theme toggle: follows the system until the visitor chooses.
+  // Theme toggle: light until the visitor chooses dark.
   var root = document.documentElement, themeBtn = document.getElementById("theme");
-  function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function isDark() { return root.getAttribute("data-theme") === "dark"; }
   function syncTheme() { var d = isDark(); themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); themeBtn.title = d ? "Light mode" : "Dark mode"; themeBtn.classList.toggle("is-dark", d); }
   try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
   themeBtn.addEventListener("click", function () {
