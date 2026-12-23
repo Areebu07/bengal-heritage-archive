@@ -7,7 +7,7 @@
   var el = W.el, info = window.BOOK_INFO, box = document.getElementById("pl-q"), out = document.getElementById("pl-out");
   var opts = document.getElementById("pl-list"), status = document.getElementById("pl-status"), map = document.getElementById("pl-map");
   var words = null, run = 0, view = [3, 3, 709, 778], pins = {};
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var still = document.documentElement.classList.contains("still");
 
   function flat(s) { return s.normalize("NFKD").toLowerCase().replace(/[^a-z]/g, ""); }
   // How a name sounds: Maiskhal and Moheshkhali, Serajganj and Sirajgunge come out alike.

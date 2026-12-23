@@ -88,6 +88,6 @@ If you changed anything in `assets/`, run `tools/stamp.sh`. It adds a fresh code
 ## Design and shared parts
 
 - `assets/site.css` holds the design: color tokens at the top (light and dark), then header, home, components, pages, footer and motion.
-- `assets/ui.js` runs the phone menu, the About menu, the progress bar, back to top and the scroll animations. The site works without it, and motion is off for visitors who ask their device for less.
+- `assets/ui.js` runs the phone menu, the About menu, the progress bar, back to top and the scroll animations. The site works without it, and the "Turn off animations" button in the footer. Motion plays on every computer, whatever its system setting, until a visitor presses that button.
 - There is no build step, so the header and footer are repeated in every page. When you change one, change it in all of them.
 - The home page's book shelf and its counts are written in `index.html`. Update them when books are added.

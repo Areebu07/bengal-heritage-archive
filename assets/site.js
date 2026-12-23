@@ -166,7 +166,7 @@
     qbox.value = ""; apply("ALL");
     var n = document.getElementById("book-" + id.replace(/[^A-Za-z0-9]/g, "_"));
     if (!n) return;
-    n.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    n.scrollIntoView({ block: "center", behavior: document.documentElement.classList.contains("still") ? "auto" : "smooth" });
     n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
   }
   function goSearch(q) {
@@ -224,7 +224,7 @@
     }
     tl.appendChild(li);
   });
-  function tlStep(dir) { tl.scrollBy({ left: dir * Math.min(tl.clientWidth * 0.8, 320), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+  function tlStep(dir) { tl.scrollBy({ left: dir * Math.min(tl.clientWidth * 0.8, 320), behavior: document.documentElement.classList.contains("still") ? "auto" : "smooth" }); }
   if (tl) document.getElementById("tl-prev").addEventListener("click", function () { tlStep(-1); });
   if (tl) document.getElementById("tl-next").addEventListener("click", function () { tlStep(1); });
 

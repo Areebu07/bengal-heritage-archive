@@ -19,7 +19,7 @@
   W.svg("polyline", { points: STOPS.map(function (s) { return s.x + "," + (s.y * .83333).toFixed(2); }).join(" ") }, path);
   STOPS.forEach(function (s, i) {
     s.pin = el("button", "w-pin", String(i + 1)); s.pin.type = "button"; s.pin.tabIndex = -1; s.pin.style.left = s.x + "%"; s.pin.style.top = s.y + "%"; plane.appendChild(s.pin);
-    s.pin.addEventListener("click", function () { s.li.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); });
+    s.pin.addEventListener("click", function () { s.li.scrollIntoView({ behavior: document.documentElement.classList.contains("still") ? "auto" : "smooth", block: "center" }); });
     var g = pics[s.f], li = s.li = el("li"), fig = el("figure"), a = el("a"), p = el("img"), cap = el("div", "w-say"), src = el("p", "fine"), h = el("h2");
     a.href = W.page(BOOK, g.p); a.setAttribute("aria-label", "See " + s.t + " in the book"); p.src = "img/old/" + s.f + ".webp"; p.width = g.w; p.height = g.h; p.alt = g.n; p.loading = "lazy"; a.appendChild(p); fig.appendChild(a); li.appendChild(fig);
     h.appendChild(el("span", "w-n", String(i + 1))); h.appendChild(document.createTextNode(s.t)); cap.appendChild(h); if (s.n) cap.appendChild(el("p", null, s.n));

@@ -112,7 +112,7 @@
   wrap.appendChild(say); wrap.appendChild(fig); top.appendChild(wrap); box.appendChild(top);
   var from = [3, 3, 709, 778], size = 300, to = [Math.max(3, Math.min(712 - size, d[5] - size / 2)), Math.max(3, Math.min(781 - size, d[6] - size / 2)), size, size];
   function frame(v) { map.setAttribute("viewBox", v.map(function (k) { return k.toFixed(1); }).join(" ")); }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) frame(to);
+  if (document.documentElement.classList.contains("still")) frame(to);
   else {
     var t0 = 0;
     requestAnimationFrame(function step(t) {
