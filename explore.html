@@ -6,13 +6,13 @@
 <title>Map and timeline · Waymark Project</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="A free, volunteer-run reading room for the history of Bengal and Bangladesh: public-domain books, district gazetteers, censuses and ballads, with plain notes on each.">
-<link rel="canonical" href="https://waymark.areebuzzaman.com/explore.html">
+<link rel="canonical" href="https://waymark.areebuzzaman.com/explore">
 <meta name="theme-color" content="#1d2540">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Waymark Project">
 <meta property="og:title" content="Map and timeline · Waymark Project">
 <meta property="og:description" content="A free, volunteer-run reading room for the history of Bengal and Bangladesh: public-domain books, district gazetteers, censuses and ballads, with plain notes on each.">
-<meta property="og:url" content="https://waymark.areebuzzaman.com/explore.html">
+<meta property="og:url" content="https://waymark.areebuzzaman.com/explore">
 <meta property="og:image" content="https://waymark.areebuzzaman.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,27 +20,38 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Bengali:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500&display=swap">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css">
+<script>if(/^#(timeline|glossary)$/.test(location.hash))location.replace("learn"+location.hash)</script>
+<link rel="stylesheet" href="assets/site.css?v=9c1adea7">
 </head>
 <body class="inner">
 <div id="gt-host" aria-hidden="true"><div id="google_translate_element"></div></div>
 <a class="skip" href="#top">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="mk-stone" d="M5 30V14a11 11 0 0 1 22 0v16z"/><path class="mk-river" d="M16 7c-5 4 5 7 0 11.500s4 7 0 11.500"/></svg><span>Waymark Project</span></a>
+    <a class="brand" href="./"><svg class="mark" viewBox="60 40 392 448" aria-hidden="true" focusable="false"><path class="mk-stone" fill-rule="evenodd" d="M76 472V236a180 180 0 0 1 360 0v236zM104 273C164 250 224 265 256 308C246 332 214 340 216 366C218 396 262 392 258 420C256 432 241 438 228 444H104zM408 273C348 250 288 265 256 308C260 331 240 338 242 360C244 386 318 382 318 416C318 430 313 438 306 444H408z"/><path class="mk-sun" d="M174 256a82 82 0 1 1 164 0C305 252 276 275 256 303C236 275 207 252 174 256z"/></svg><span>Waymark Project</span></a>
     <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="catalog.html">Catalog</a></li>
-        <li><a href="explore.html" aria-current="page">Explore</a></li>
+        <li><a href="./">Home</a></li>
+        <li><a href="catalog">Catalog</a></li>
+        <li class="has-sub">
+          <button type="button" class="sub-btn current" aria-expanded="false" aria-controls="nav-explore">Explore</button>
+          <ul id="nav-explore" class="sub">
+            <li><a href="explore" aria-current="page">Maps and districts</a></li>
+            <li><a href="places">Place names</a></li>
+            <li><a href="explore#stories">Stories</a></li>
+            <li><a href="gallery">Pictures</a></li>
+          </ul>
+        </li>
+        <li><a href="learn">Learn</a></li>
         <li class="has-sub">
           <button type="button" class="sub-btn" aria-expanded="false" aria-controls="nav-about">About</button>
           <ul id="nav-about" class="sub">
-            <li><a href="about.html">About us</a></li>
-            <li><a href="governance.html">Governance</a></li>
-            <li><a href="contact.html">FAQ &amp; contact</a></li>
+            <li><a href="about">About us</a></li>
+            <li><a href="governance">Governance</a></li>
+            <li><a href="contact">FAQ &amp; contact</a></li>
           </ul>
         </li>
       </ul>
@@ -193,75 +204,80 @@
 </header>
 
 <main id="top">
-  <section id="map">
+  <div class="d-top night p-top" id="map">
     <div class="wrap">
-      <div class="prose stack">
-        <p class="label">Explore by place</p>
+      <div class="d-say">
         <h1>Which district was your family from?</h1>
-        <p>Tap a dot to open that district's gazetteer. Not sure? Take the quiz.</p>
+        <p>Tap a dot, or pick a name. Each district has its own page: how many people lived there, its old book, its pictures and its place on the map of 1781.</p>
+        <div class="d-all" id="district-list" role="group" aria-label="Districts"></div>
+        <p>Know the village but not the district? <a href="places">Find its old name</a>. Not sure of either? <a href="#quiz">Take the short quiz</a>.</p>
       </div>
-      <div class="explore">
-        <div class="mapbox">
-          <div id="map-svg"></div>
-          <div class="dlist" id="district-list" role="group" aria-label="Districts with a gazetteer"></div>
-          <p class="mapnote">Dots are the approximate centers of the districts we hold gazetteers for. Borders shown are today's, from Natural Earth (public domain). District boundaries changed after 1947 and again since, so use the gazetteer to check which villages belonged to which district.</p>
-        </div>
-        <div class="quiz" id="quiz" aria-live="polite"></div>
-      </div>
+      <figure class="x-map"><div id="map-svg"></div><figcaption>Dots mark the rough center of each district. Rivers and borders are today’s, from Natural Earth. District borders have changed since the books were written.</figcaption></figure>
     </div>
-  </section>
+    <div class="frieze thin" aria-hidden="true"></div>
+  </div>
 
-  <hr class="stitch">
-
-  <section id="timeline">
+  <section id="stories">
     <div class="wrap">
-      <div class="prose stack">
-        <p class="label">Context</p>
-        <h2>Bengal in ten dates</h2>
-        <p>A short frame for reading the catalog. The gazetteers, for instance, were written for the province of Eastern Bengal and Assam, which existed only from 1905 to 1912.</p>
+      <h2>Step inside</h2>
+      <div class="tales">
+        <a class="tale malua" href="malua"><span class="t-art" style="--pic:url(../img/story-malua-2.webp)"></span><span class="t-txt"><b>Malua</b><span>A village love story, told in the drawings and words of a 1923 book.</span></span></a>
+        <a class="tale river" href="river"><span class="t-art"><img src="img/atlas/east.webp" alt="" loading="lazy"><svg viewBox="0 0 6724 3208" aria-hidden="true"><path d="M2575 235C2640 300 2600 420 2650 500S2760 690 2880 755S3110 850 3260 845S3560 960 3610 1110S3700 1420 3850 1560S3850 1790 4010 1820S4150 1980 4200 2060S4340 2070 4350 2120S4290 2330 4160 2370S4020 2480 3990 2620S3900 2880 3730 3070"/></svg></span><span class="t-txt"><b>The river that moved</b><span>In 1781 the Brahmaputra ran past Mymensingh. Then it left.</span></span></a>
+        <a class="tale atlas-t" href="atlas"><span class="t-art"><img src="img/atlas/delta-3-1.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Bengal in 1781</b><span>The first detailed atlas, close enough to read the village names.</span></span></a>
+        <a class="tale photo" href="dhaka"><span class="t-art"><img src="img/old/bara-katra.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Dhaka in 1906</b><span>Seven old photographs, pinned to the city of today.</span></span></a>
+        <a class="tale atlas-t c-tale" href="closer"><span class="t-art"><img src="img/closer-band.webp" alt="" loading="lazy"></span><span class="t-txt"><b>Look closer</b><span>The Emperor’s band and his mint, one detail at a time.</span></span></a>
       </div>
-      <div class="tl-ctl"><button type="button" id="tl-prev" aria-label="Earlier events">&larr;</button><button type="button" id="tl-next" aria-label="Later events">&rarr;</button><span>Swipe or use the arrows</span></div>
-      <ol class="tl-track" id="tl" tabindex="0" role="region" aria-label="Timeline of Bengal, scroll sideways"></ol>
     </div>
   </section>
 
-  <hr class="stitch">
+  <section class="night" id="people">
+    <div class="wrap pop">
+      <div class="stack">
+        <h2>How Bengal filled up</h2>
+        <p>Each circle is a district. The bigger the circle, the more people the census counted.</p>
+        <p class="pop-year" id="pop-year" aria-live="off">1872</p>
+        <p id="pop-sum" class="pop-sum"></p>
+        <div class="pop-ctl"><button type="button" class="btn solid" id="pop-play">Play</button><label class="sr" for="pop-range">Year</label><input type="range" id="pop-range" min="1872" max="1911" step="1" value="1872"></div>
+        <p id="pop-say" class="pop-say" aria-live="polite">Tap a circle for its numbers.</p>
+        <p class="fine"><span class="k-up"></span>more people than in 1872 <span class="k-down"></span>fewer. Counts were made in 1872, 1881, 1891, 1901 and 1911, and the years between are drawn as a straight line. <a href="read?id=india.history.resource.92566&amp;page=12">Census of India 1911, Table II</a>.</p>
+      </div>
+      <svg id="pop-map" class="rivers-map" viewBox="3 3 709 778" role="group" aria-label="Districts of Bengal by population"></svg>
+    </div>
+  </section>
 
-  <section id="glossary">
+  <section id="then">
     <div class="wrap">
-      <div class="prose stack">
-        <p class="label">Glossary</p>
-        <h2>Old words in the books</h2>
-        <p>Eight terms you will meet in the gazetteers and censuses. Spellings vary from book to book.</p>
-      </div>
-      <dl class="terms">
-        <div><dt>Bigha, kani</dt><dd>Traditional units of land. Their size varied by region.</dd></div>
-        <div><dt>Jote, raiyat</dt><dd>A tenant farmer's holding, and the tenant who farmed it.</dd></div>
-        <div><dt>Mouza</dt><dd>The basic revenue village, with its own survey map.</dd></div>
-        <div><dt>Pargana</dt><dd>An older revenue division, a group of villages, in use since Mughal times.</dd></div>
-        <div><dt>Subah, Diwani</dt><dd>A Mughal province, and the right to collect its revenue. The East India Company received the Diwani of Bengal in 1765.</dd></div>
-        <div><dt>Taluk</dt><dd>A land holding or sub-estate, often below a zamindar.</dd></div>
-        <div><dt>Thana</dt><dd>A police-station area. Gazetteers and censuses use it to place a village within a district.</dd></div>
-        <div><dt>Zamindar</dt><dd>A landlord who collected revenue for the government under the Permanent Settlement of 1793.</dd></div>
-      </dl>
+      <h2>Then and now</h2>
+      <p>Drag across the picture to move between 1906 and 2018.</p>
+      <div class="tn-all" id="then-now"></div>
     </div>
   </section>
+
+  <section class="band" id="quiz-band">
+    <div class="wrap"><h2>Not sure where they came from?</h2><div class="quiz" id="quiz" aria-live="polite"></div></div>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <div class="f-about">
-      <p class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="mk-stone" d="M5 30V14a11 11 0 0 1 22 0v16z"/><path class="mk-river" d="M16 7c-5 4 5 7 0 11.500s4 7 0 11.500"/></svg><span>Waymark Project</span></p>
+      <p class="brand"><svg class="mark" viewBox="60 40 392 448" aria-hidden="true" focusable="false"><path class="mk-stone" fill-rule="evenodd" d="M76 472V236a180 180 0 0 1 360 0v236zM104 273C164 250 224 265 256 308C246 332 214 340 216 366C218 396 262 392 258 420C256 432 241 438 228 444H104zM408 273C348 250 288 265 256 308C260 331 240 338 242 360C244 386 318 382 318 416C318 430 313 438 306 444H408z"/><path class="mk-sun" d="M174 256a82 82 0 1 1 164 0C305 252 276 275 256 303C236 275 207 252 174 256z"/></svg><span>Waymark Project</span></p>
       <p><b>Waymark Project, Inc.</b> is a Maryland nonprofit corporation run by volunteers. It is recognized by the IRS as a 501(c)(3) public charity. It does not accept donations at this time. Its first program is the <b>Bengal Heritage Archive</b>.</p>
     </div>
-    <div><p class="label">Collection</p><ul><li><a href="catalog.html">Catalog</a></li><li><a href="explore.html">Map and quiz</a></li><li><a href="explore.html#timeline">Timeline</a></li><li><a href="explore.html#glossary">Glossary</a></li></ul></div>
-    <div><p class="label">Organization</p><ul><li><a href="about.html">About us</a></li><li><a href="governance.html">Governance</a></li><li><a href="about.html#papers">Family papers</a></li><li><a href="contact.html">FAQ &amp; contact</a></li></ul></div>
-    <div><p class="label">Standards</p><ul><li><a href="about.html#standards">Standards</a></li><li><a href="about.html#cite">How to cite</a></li><li><a href="about.html#corrections">Corrections</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="places">Place names</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Districts</a></li><li><a href="malua">Malua, a ballad</a></li><li><a href="dhaka">Dhaka in 1906</a></li><li><a href="closer">Look closer</a></li><li><a href="river">The river that moved</a></li><li><a href="atlas">Atlas of 1781</a></li><li><a href="learn">Learn</a></li><li><a href="learn#sheets">Classroom sheets</a></li><li><a href="learn#data">Downloads</a></li></ul></div>
+    <div><p class="label">Organization</p><ul><li><a href="about">About us</a></li><li><a href="governance">Governance</a></li><li><a href="about#papers">Family papers</a></li><li><a href="contact">FAQ &amp; contact</a></li></ul></div>
+    <div><p class="label">Standards</p><ul><li><a href="about#standards">Standards</a></li><li><a href="about#cite">How to cite</a></li><li><a href="about#corrections">Corrections</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></div>
     <p class="f-src">Book scans come from the Internet Archive, the Digital Library of India and Project Gutenberg. Catalog descriptions are our own and may be reused with credit.</p>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
-<script src="assets/ui.js"></script>
+<script src="assets/gallery.js?v=9c1adea7"></script>
+<script src="assets/rivers.js?v=9c1adea7"></script>
+<script src="assets/site.js?v=9c1adea7"></script>
+<script src="assets/then.js?v=9c1adea7"></script>
+<script src="assets/districts.js?v=9c1adea7"></script>
+<script src="assets/people.js?v=9c1adea7"></script>
+<script src="assets/ui.js?v=9c1adea7"></script>
 </body>
 </html>

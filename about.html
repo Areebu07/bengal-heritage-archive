@@ -6,13 +6,13 @@
 <title>About, standards and privacy · Waymark Project</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="A free, volunteer-run reading room for the history of Bengal and Bangladesh: public-domain books, district gazetteers, censuses and ballads, with plain notes on each.">
-<link rel="canonical" href="https://waymark.areebuzzaman.com/about.html">
+<link rel="canonical" href="https://waymark.areebuzzaman.com/about">
 <meta name="theme-color" content="#1d2540">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Waymark Project">
 <meta property="og:title" content="About, standards and privacy · Waymark Project">
 <meta property="og:description" content="A free, volunteer-run reading room for the history of Bengal and Bangladesh: public-domain books, district gazetteers, censuses and ballads, with plain notes on each.">
-<meta property="og:url" content="https://waymark.areebuzzaman.com/about.html">
+<meta property="og:url" content="https://waymark.areebuzzaman.com/about">
 <meta property="og:image" content="https://waymark.areebuzzaman.com/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,27 +20,37 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+Bengali:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500&display=swap">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=9c1adea7">
 </head>
 <body class="inner">
 <div id="gt-host" aria-hidden="true"><div id="google_translate_element"></div></div>
 <a class="skip" href="#top">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="mk-stone" d="M5 30V14a11 11 0 0 1 22 0v16z"/><path class="mk-river" d="M16 7c-5 4 5 7 0 11.500s4 7 0 11.500"/></svg><span>Waymark Project</span></a>
+    <a class="brand" href="./"><svg class="mark" viewBox="60 40 392 448" aria-hidden="true" focusable="false"><path class="mk-stone" fill-rule="evenodd" d="M76 472V236a180 180 0 0 1 360 0v236zM104 273C164 250 224 265 256 308C246 332 214 340 216 366C218 396 262 392 258 420C256 432 241 438 228 444H104zM408 273C348 250 288 265 256 308C260 331 240 338 242 360C244 386 318 382 318 416C318 430 313 438 306 444H408z"/><path class="mk-sun" d="M174 256a82 82 0 1 1 164 0C305 252 276 275 256 303C236 275 207 252 174 256z"/></svg><span>Waymark Project</span></a>
     <nav id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="catalog.html">Catalog</a></li>
-        <li><a href="explore.html">Explore</a></li>
+        <li><a href="./">Home</a></li>
+        <li><a href="catalog">Catalog</a></li>
+        <li class="has-sub">
+          <button type="button" class="sub-btn" aria-expanded="false" aria-controls="nav-explore">Explore</button>
+          <ul id="nav-explore" class="sub">
+            <li><a href="explore">Maps and districts</a></li>
+            <li><a href="places">Place names</a></li>
+            <li><a href="explore#stories">Stories</a></li>
+            <li><a href="gallery">Pictures</a></li>
+          </ul>
+        </li>
+        <li><a href="learn">Learn</a></li>
         <li class="has-sub">
           <button type="button" class="sub-btn current" aria-expanded="false" aria-controls="nav-about">About</button>
           <ul id="nav-about" class="sub">
-            <li><a href="about.html" aria-current="page">About us</a></li>
-            <li><a href="governance.html">Governance</a></li>
-            <li><a href="contact.html">FAQ &amp; contact</a></li>
+            <li><a href="about" aria-current="page">About us</a></li>
+            <li><a href="governance">Governance</a></li>
+            <li><a href="contact">FAQ &amp; contact</a></li>
           </ul>
         </li>
       </ul>
@@ -193,14 +203,21 @@
 </header>
 
 <main id="top">
+  <div class="d-top night p-top">
+    <div class="wrap">
+      <div class="d-say">
+        <h1>Free history of Bengal, in one place</h1>
+        <p>The books that explain where a Bengali family comes from, such as district gazetteers, old censuses and ballad collections, are scattered across digital libraries and hard to find if you don't know their titles. We gather the useful ones here, say why each matters, and make them free to read and download.</p>
+      </div>
+      <a class="p-art lamps" href="read?id=india.history.resource.323&amp;page=265" style="--pic:url(../img/ink-lamps.webp);aspect-ratio:900/543" aria-label="Engraving of a man lighting oil lamps. Open the page in the Ain-i-Akbari, 1873."></a>
+    </div>
+    <div class="frieze thin" aria-hidden="true"></div>
+  </div>
   <section id="mission">
     <div class="wrap">
       <div class="prose stack">
-        <p class="label">About</p>
-        <h1>Free history of Bengal, in one place</h1>
-        <p>The books that explain where a Bengali family comes from, such as district gazetteers, old censuses and ballad collections, are scattered across digital libraries and hard to find if you don't know their titles. We gather the useful ones here, say why each matters, and make them free to read and download.</p>
         <h2>Who runs it</h2>
-        <p>Waymark Project, Inc. is a Maryland nonprofit run by volunteers and recognized by the IRS as a 501(c)(3) public charity. The Bengal Heritage Archive is its first program. It has no paid staff, sponsors, ads or tracking, and it does not accept donations at this time. The <a href="governance.html">governance page</a> has the legal details.</p>
+        <p>Waymark Project, Inc. is a Maryland nonprofit run by volunteers and recognized by the IRS as a 501(c)(3) public charity. The Bengal Heritage Archive is its first program. It has no paid staff, sponsors, ads or tracking, and it does not accept donations at this time. The <a href="governance">governance page</a> has the legal details.</p>
       </div>
     </div>
   </section>
@@ -217,7 +234,7 @@
         <article><h3>Public domain only</h3><p>Every book was first published in 1930 or earlier. We skip later reprints, which can carry new copyright.</p></article>
         <article><h3>Checked, with limits</h3><p>We confirm each title, author and date against the library record. We have not read every page of every scan, so some may have missing or unreadable pages.</p></article>
         <article><h3>Read with care</h3><p>Colonial-era books show what officials believed, not settled fact. Where the framing of caste, religion or race is dated, the card says so.</p></article>
-        <article><h3>Families decide</h3><p>Family papers and photos appear only with the family's written consent. Anyone can ask us to <a href="privacy.html">remove an item</a>.</p></article>
+        <article><h3>Families decide</h3><p>Family papers and photos appear only with the family's written consent. Anyone can ask us to <a href="privacy">remove an item</a>.</p></article>
       </div>
     </div>
   </section>
@@ -243,7 +260,7 @@
         <p class="label">Citation</p>
         <h2>How to cite a book from here</h2>
         <p>Every book page has a "Copy citation" button. It gives you this:</p>
-        <p class="cite">B. C. Allen. Dacca (Eastern Bengal and Assam District Gazetteers). 1912. Waymark Project, Bengal Heritage Archive, call no. BHA·GAZ·1912·01. https://waymark.areebuzzaman.com/book.html?id=daccaallen00alle. Accessed 23 December 2026.</p>
+        <p class="cite">B. C. Allen. Dacca (Eastern Bengal and Assam District Gazetteers). 1912. Waymark Project, Bengal Heritage Archive, call no. BHA·GAZ·1912·01. https://waymark.areebuzzaman.com/book?id=daccaallen00alle. Accessed 23 December 2026.</p>
       </div>
     </div>
   </section>
@@ -259,6 +276,9 @@
       </div>
       <details><summary>See all entries</summary>
       <ul class="stack" style="padding-left:1.2rem;gap:.5rem;max-width:44rem">
+        <li><b>23 Dec 2026.</b> <i>Calcutta and Environs</i>: we replaced our faint copy with a clearer scan. Pages 20 and 149 still come from the older one.</li>
+        <li><b>23 Dec 2026.</b> <i>The Tribes and Castes of Bengal: Anthropometric Data</i> was described as covering Bengal's communities. Its tables cover Bihar, the North-Western Provinces and Oudh, and Punjab.</li>
+        <li><b>23 Dec 2026.</b> Eighteen books that were only pictures of pages can now be searched. The text was read by computer and has mistakes.</li>
         <li><b>23 Dec 2026.</b> <i>The Sayings of Muhammad</i> was withdrawn. We listed it as the 1905 edition, but the file was a later reprint.</li>
         <li><b>23 Dec 2026.</b> <i>First Steps in Muslim Jurisprudence</i> was dated 1911. Its title page says 1906.</li>
         <li><b>23 Dec 2026.</b> <i>Calcutta and Environs</i> was dated 1925. Its title page says December 1923, second edition.</li>
@@ -266,7 +286,7 @@
         <li><b>23 Dec 2026.</b> <i>The History of Bengal</i>: pages 434 and 435 were missing. We added them from another scan.</li>
         <li><b>23 Dec 2026.</b> <i>Census of India 1901</i>, Vol. 6, Pt. 1: pages 185 and 186 are missing from the scan. The book page now says so.</li>
         <li><b>23 Dec 2026.</b> <i>The Tribes and Castes of Bengal: Anthropometric Data</i>: four spoiled or repeated scans were removed. Every page they showed is still in the file.</li>
-        <li><b>23 Dec 2026.</b> Notes were added where a scan is hard to read: <i>Calcutta and Environs</i>, <i>Murshidabad</i> (pages 31 and 32) and Taylor's <i>Dacca</i> (page 361).</li>
+        <li><b>23 Dec 2026.</b> Notes were added where a scan is hard to read: <i>Murshidabad</i> (pages 31 and 32) and Taylor's <i>Dacca</i> (page 361).</li>
         <li><b>23 Dec 2026.</b> Authors and titles were corrected from the title pages: <i>Dinajpur</i> is by F. W. Strong, <i>Chittagong Hill Tracts</i> is by R. H. Sneyd Hutchinson, the census volumes now name E. A. Gait and L. S. S. O'Malley, and <i>The Annals of Rural Bengal</i> is the second edition.</li>
         <li><b>24 Oct 2026.</b> <i>Eastern Bengal Ballads</i>, Vol. 4 (1932) was left out because it was published after 1930. Volumes 1 and 2 are listed.</li>
         <li><b>24 Oct 2026.</b> Our copy of <i>A Grammar of the Arabic Language</i> (1873) has only three pages. It is labeled an excerpt.</li>
@@ -281,17 +301,17 @@
 <footer>
   <div class="wrap">
     <div class="f-about">
-      <p class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path class="mk-stone" d="M5 30V14a11 11 0 0 1 22 0v16z"/><path class="mk-river" d="M16 7c-5 4 5 7 0 11.500s4 7 0 11.500"/></svg><span>Waymark Project</span></p>
+      <p class="brand"><svg class="mark" viewBox="60 40 392 448" aria-hidden="true" focusable="false"><path class="mk-stone" fill-rule="evenodd" d="M76 472V236a180 180 0 0 1 360 0v236zM104 273C164 250 224 265 256 308C246 332 214 340 216 366C218 396 262 392 258 420C256 432 241 438 228 444H104zM408 273C348 250 288 265 256 308C260 331 240 338 242 360C244 386 318 382 318 416C318 430 313 438 306 444H408z"/><path class="mk-sun" d="M174 256a82 82 0 1 1 164 0C305 252 276 275 256 303C236 275 207 252 174 256z"/></svg><span>Waymark Project</span></p>
       <p><b>Waymark Project, Inc.</b> is a Maryland nonprofit corporation run by volunteers. It is recognized by the IRS as a 501(c)(3) public charity. It does not accept donations at this time. Its first program is the <b>Bengal Heritage Archive</b>.</p>
     </div>
-    <div><p class="label">Collection</p><ul><li><a href="catalog.html">Catalog</a></li><li><a href="explore.html">Map and quiz</a></li><li><a href="explore.html#timeline">Timeline</a></li><li><a href="explore.html#glossary">Glossary</a></li></ul></div>
-    <div><p class="label">Organization</p><ul><li><a href="about.html">About us</a></li><li><a href="governance.html">Governance</a></li><li><a href="about.html#papers">Family papers</a></li><li><a href="contact.html">FAQ &amp; contact</a></li></ul></div>
-    <div><p class="label">Standards</p><ul><li><a href="about.html#standards">Standards</a></li><li><a href="about.html#cite">How to cite</a></li><li><a href="about.html#corrections">Corrections</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    <div><p class="label">Collection</p><ul><li><a href="catalog">Catalog</a></li><li><a href="search">Search inside</a></li><li><a href="places">Place names</a></li><li><a href="gallery">Pictures</a></li><li><a href="explore">Districts</a></li><li><a href="malua">Malua, a ballad</a></li><li><a href="dhaka">Dhaka in 1906</a></li><li><a href="closer">Look closer</a></li><li><a href="river">The river that moved</a></li><li><a href="atlas">Atlas of 1781</a></li><li><a href="learn">Learn</a></li><li><a href="learn#sheets">Classroom sheets</a></li><li><a href="learn#data">Downloads</a></li></ul></div>
+    <div><p class="label">Organization</p><ul><li><a href="about">About us</a></li><li><a href="governance">Governance</a></li><li><a href="about#papers">Family papers</a></li><li><a href="contact">FAQ &amp; contact</a></li></ul></div>
+    <div><p class="label">Standards</p><ul><li><a href="about#standards">Standards</a></li><li><a href="about#cite">How to cite</a></li><li><a href="about#corrections">Corrections</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms</a></li></ul></div>
     <p class="f-src">Book scans come from the Internet Archive, the Digital Library of India and Project Gutenberg. Catalog descriptions are our own and may be reused with credit.</p>
   </div>
 </footer>
 
-<script src="assets/site.js"></script>
-<script src="assets/ui.js"></script>
+<script src="assets/site.js?v=9c1adea7"></script>
+<script src="assets/ui.js?v=9c1adea7"></script>
 </body>
 </html>

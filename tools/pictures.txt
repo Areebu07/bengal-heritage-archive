@@ -1,0 +1,46 @@
+# Where the pictures that are not from the hosted books were found.
+# file in img/old/ | source | Internet Archive item and leaf (n), or other address
+kantanagar-1871 | From a photograph by John Henry Ravenshaw, 1871, in the British Library. (1871) | https://commons.wikimedia.org/wiki/File:Kantaji_Temple_1870's.jpg
+dinajpur-gate-b | Bengal and Assam, Behar and Orissa, by Somerset Playne (1917) | bengalassambehar00playuoft n539
+dinajpur-gate-a | Bengal and Assam, Behar and Orissa, by Somerset Playne (1917) | bengalassambehar00playuoft n539
+dinajpur-palace | Bengal and Assam, Behar and Orissa, by Somerset Playne (1917) | bengalassambehar00playuoft n540
+dinajpur-oil | The History, Antiquities, Topography, and Statistics of Eastern India, by Montgomery Martin (1838) | in.ernet.dli.2015.283673 n270
+murshidabad-river | Bengal and Assam, Behar and Orissa, by Somerset Playne (1917) | bengalassambehar00playuoft n588
+chowk-procession | Bengal and Assam, Behar and Orissa, by Somerset Playne (1917) | bengalassambehar00playuoft n594
+katra-mosque | Bengal and Assam, Behar and Orissa, by Somerset Playne (1917) | bengalassambehar00playuoft n591
+jaffarganj | From the Hooghly to the Himalayas (1913) | cu31924011701566 n76
+murshidabad-drawing-room | Bengal and Assam, Behar and Orissa, by Somerset Playne (1917) | bengalassambehar00playuoft n587
+mulnath-market | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n117
+krishnagar-college | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n74
+krishnagar-church | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n73
+indigo-beating | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n142
+indigo-vats | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n135
+calcutta-suburb-temples | A photograph taken between 1858 and 1861. The Metropolitan Museum of Art, New York, open access. (1858) | https://www.metmuseum.org/art/collection/search/287624
+khardah-temples | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n30
+barrackpore-rhinoceros | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n33
+barrackpore-house | A photograph taken between 1858 and 1861. The Metropolitan Museum of Art, New York, open access. (1858) | https://www.metmuseum.org/art/collection/search/287630
+hooghly-imambara | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n38
+bandel | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n39
+chandernagore | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n36
+chinsurah | Rural Life in Bengal, by Colesworthey Grant (1860) | in.gov.ignca.9351 n37
+sara-bridge | From the Hooghly to the Himalayas (1913) | cu31924011701566 n38
+sara-bridge-river | From the Hooghly to the Himalayas (1913) | cu31924011701566 n38
+sara-ferry | From the Hooghly to the Himalayas (1913) | cu31924011701566 n36
+jainti-hills | From the Hooghly to the Himalayas (1913) | cu31924011701566 n68
+jainti-timber | From the Hooghly to the Himalayas (1913) | cu31924011701566 n68
+hill-weaving | The Chittagong Hill-Tribes, by Emil Riebeck (1885) | india.history.resource.93676 n35
+hill-baskets | The Chittagong Hill-Tribes, by Emil Riebeck (1885) | india.history.resource.93676 n39
+hill-collection | The Chittagong Hill-Tribes, by Emil Riebeck (1885) | india.history.resource.93676 n45
+mahasthan-plan | Alexander Cunningham’s survey report, volume XV (1882) | india.history.resource.84537 n256
+mahasthan-map | Alexander Cunningham’s survey report, volume XV (1882) | india.history.resource.84537 n254
+paharpur-dig | the Archaeological Survey of India’s report for 1925-26 (1928) | dli.ministry.09389 n408
+paharpur-plaques | the Archaeological Survey of India’s report for 1925-26 (1928) | dli.ministry.09389 n414
+paharpur-reliefs | the Archaeological Survey of India’s report for 1925-26 (1928) | dli.ministry.09389 n416
+paharpur-carving | Alexander Cunningham’s survey report, volume XV (1882) | india.history.resource.84537 n260
+rangpur-vishnu | The History, Antiquities, Topography, and Statistics of Eastern India, by Montgomery Martin (1838) | in.ernet.dli.2015.283696 n140
+rangpur-water | The History, Antiquities, Topography, and Statistics of Eastern India, by Montgomery Martin (1838) | in.ernet.dli.2015.283696 n286
+storm-wave | the Report on the Vizagapatam and Backergunge Cyclones (1877) | india.history.resource.94042 n194
+storm-tracks | the Report on the Vizagapatam and Backergunge Cyclones (1877) | india.history.resource.94042 n195
+noakhali-tiger | Letters on Sport in Eastern Bengal, by Frank B. Simson (1886) | india.history.resource.77807 n168
+sixty-dome | Jashohar-Khulnar Itihas, by Satish Chandra Mitra (1914) | dli.bengal.10689.5493 n408
+sixty-dome-plan | Jashohar-Khulnar Itihas, by Satish Chandra Mitra (1914) | JashoharKhulnarItihasVol.1 n400

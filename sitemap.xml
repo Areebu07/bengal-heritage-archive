@@ -1,11 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://waymark.areebuzzaman.com/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://waymark.areebuzzaman.com/about.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://waymark.areebuzzaman.com/catalog.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://waymark.areebuzzaman.com/contact.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://waymark.areebuzzaman.com/explore.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://waymark.areebuzzaman.com/governance.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://waymark.areebuzzaman.com/privacy.html</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://waymark.areebuzzaman.com/terms.html</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/about</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/catalog</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/contact</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/explore</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/gallery</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/governance</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/privacy</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/search</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/places</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/terms</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/atlas</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/district</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/malua</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/river</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/dhaka</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/closer</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/learn</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/lesson?n=map</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/lesson?n=census</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/lesson?n=dhaka</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/lesson?n=words</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://waymark.areebuzzaman.com/lesson?n=names</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>
