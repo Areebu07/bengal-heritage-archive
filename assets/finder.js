@@ -41,7 +41,7 @@
   // The map: every old district as a pin. The one a place belongs to lights up and the map moves in.
   map.innerHTML = window.RIVERS;
   W.districts.forEach(function (o) {
-    var g = W.svg("a", { "class": "pin", href: "district?id=" + o[0], "aria-label": o[1] }, map);
+    var g = W.svg("a", { "class": "pin", href: W.district(o[0]), "aria-label": o[1] }, map);
     W.svg("circle", { cx: o[5], cy: o[6], r: 3 }, g);
     W.svg("text", { x: o[5] + 8, y: o[6] + 4 }, g).textContent = o[0] === "cht" ? "Hill Tracts" : o[1].replace(/ \(.*\)/, "");
     pins[o[0]] = [g, o];
@@ -90,10 +90,10 @@
     function fact(k, v) { dl.appendChild(el("dt", null, k)); var dd = el("dd"); dd.appendChild(typeof v === "string" ? document.createTextNode(v) : v); dl.appendChild(dd); return dd; }
     if (p[1].length) { var dd = fact("Other names", p[1].join(", ")); dd.className = "notranslate"; dd.translate = false; }
     if (p[2]) fact("Today\u2019s district", p[2].replace(" (India)", ", India"));
-    if (d) fact("Old district", link(d[1], "district?id=" + d[0]));
+    if (d) fact("Old district", link(d[1], W.district(d[0])));
     c.appendChild(dl);
     var say = el("blockquote", "pl-say"); c.appendChild(say);
-    var act = el("p", "acts"); act.appendChild(link("Read the page about it", W.page(p[4], p[5]), "btn solid")); act.appendChild(link("Make a page to print", "village?n=" + encodeURIComponent(p[0]), "btn")); act.appendChild(el("span", "pl-src", b.title + ", " + b.year)); c.appendChild(act);
+    var act = el("p", "acts"); act.appendChild(link("Read the page about it", W.page(p[4], p[5]), "btn solid")); act.appendChild(link("Open its page, to print or share", W.place(p), "btn")); act.appendChild(el("span", "pl-src", b.title + ", " + b.year)); c.appendChild(act);
     var more = el("div", "pl-more"); c.appendChild(more);
     load().then(function (x) {
       var book = x.books.filter(function (k) { return k[0] === p[4]; })[0][1], at = x.place(book, book[0][1] + p[5] - 1);

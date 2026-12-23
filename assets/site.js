@@ -113,7 +113,19 @@
   function bookCall(b) { var same = BOOKS.filter(function (x) { return x[0] === b[0]; }); return "BHA·" + b[0] + "·" + b[3] + "·" + String(same.indexOf(b) + 1).padStart(2, "0"); }
   function readCall(r, i) { return "BHA·READ·" + r[2] + "·" + String(i + 1).padStart(2, "0"); }
   function bookKey(b) { return b[5].split("/").pop(); }
-  function bookPage(b) { return "book?id=" + encodeURIComponent(bookKey(b)); }
+  // Addresses. Every book, district and place has a page of its own: book/noakhali-gazetteer-1911, district/khulna, place/savar.
+  // tools/build-pages.js writes those pages and reads the lines between these two marks, so the names always agree.
+  /* addresses */
+  function slug(s) { return s.normalize("NFKD").replace(/[\u0300-\u036f'\u2019]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function bookSlug(title, year, theme) { return slug(title.replace(/ \(.*\)/, "").replace(/^(The|A|An) /, "")).replace(/^(.{1,60})(-.*)?$/, "$1").replace(/-(and|of|the)$/, "") + (theme === "GAZ" && !/gazetteer/i.test(title.replace(/ \(.*\)/, "")) ? "-gazetteer-" : "-") + year; }
+  // Two places can share a name, such as Kaliganj, so those also carry their district.
+  function placeSlugs(list) { var n = {}; list.forEach(function (p) { n[slug(p[0])] = (n[slug(p[0])] || 0) + 1; }); return list.map(function (p) { return slug(p[0]) + (n[slug(p[0])] > 1 ? "-" + slug(p[2].replace(/ \(.*\)/, "") || p[3]) : ""); }); }
+  /* end addresses */
+  function bookPage(b) { return "book/" + bookSlug(b[1], b[3], b[0]); }
+  function readPage(i) { return "book/" + bookSlug(READING[i][0], READING[i][2], READ_THEME[i]); }
+  function pageOf(id) { var b = BOOKS.filter(function (x) { return bookKey(x) === id; })[0], m = /^read-(\d+)$/.exec(id); return b ? bookPage(b) : m && READING[+m[1]] ? readPage(+m[1]) : ""; }
+  function districtPage(id) { return "district/" + slug(DISTRICTS.filter(function (d) { return d[0] === id; })[0][1]); }
+  function placePage(p) { var all = window.PLACE_NAMES; return "place/" + placeSlugs(all)[all.indexOf(p)]; }
   var OV = window.OVERVIEWS || {};
 
   var drawer = document.getElementById("drawer");
@@ -127,7 +139,7 @@
   });
   (drawer ? READING : []).forEach(function (r, i) {
     if (!r) return;
-    var page = "book?id=read-" + i, theme = READ_THEME[i];
+    var page = readPage(i), theme = READ_THEME[i];
     var node = card({ title: r[0], by: r[1], year: r[2], cover: RCOVERS[r[5][0][1]], page: page, get: getLink(r[5], null, "read-" + i) });
     node.id = "book-read_" + i;
     node.classList.add("t-" + theme);
@@ -162,7 +174,7 @@
   var inside = document.getElementById("inside");
   if (inside) inside.addEventListener("submit", function (e) { e.preventDefault(); var v = document.getElementById("inside-q").value.trim(); location.href = "search" + (v ? "#q=" + encodeURIComponent(v) : ""); });
   function goBook(id) {
-    if (!drawer) { location.href = "book?id=" + encodeURIComponent(id); return; }
+    if (!drawer) { location.href = pageOf(id); return; }
     qbox.value = ""; apply("ALL");
     var n = document.getElementById("book-" + id.replace(/[^A-Za-z0-9]/g, "_"));
     if (!n) return;
@@ -232,7 +244,7 @@
   function n(tag, attrs, parent) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
   function addPins(svg, left) {
     DISTRICTS.forEach(function (d) {
-      var g = n("a", { "class": "pin", href: "district?id=" + d[0], "aria-label": d[1] + " district" }, svg), l = left.indexOf(d[0]) > -1;
+      var g = n("a", { "class": "pin", href: districtPage(d[0]), "aria-label": d[1] + " district" }, svg), l = left.indexOf(d[0]) > -1;
       n("circle", { cx: d[5], cy: d[6], r: 20, "class": "hit" }, g);
       n("circle", { cx: d[5], cy: d[6], r: 7 }, g);
       n("text", { x: d[5] + (l ? -11 : 11), y: d[6] + 4, "text-anchor": l ? "end" : "start" }, g).textContent = d[0] === "cht" ? "Hill Tracts" : d[1].replace(/ \(.*\)/, "");
@@ -245,7 +257,7 @@
     var mc = document.getElementById("map-card");
     var showDistrict = function (d) {
       var b = BOOKS.filter(function (x) { return bookKey(x) === d[3]; })[0], t = el("span");
-      mc.textContent = ""; mc.href = "district?id=" + d[0]; mc.classList.add("t-GAZ");
+      mc.textContent = ""; mc.href = districtPage(d[0]); mc.classList.add("t-GAZ");
       mc.appendChild(cloth({ cover: COVERS[d[3]], eager: true }));
       t.appendChild(el("b", null, d[1])); t.appendChild(el("span", null, b[4])); t.appendChild(el("span", null, b[2] + ", " + b[3]));
       mc.appendChild(t);
@@ -256,7 +268,7 @@
   }
   if (pick) {
     DISTRICTS.slice().sort(function (a, b) { return a[1].localeCompare(b[1]); }).forEach(function (d) { var o = el("option", null, d[1]); o.value = d[0]; pick.appendChild(o); });
-    document.getElementById("district-go").addEventListener("click", function () { if (pick.value) location.href = "district?id=" + pick.value; else pick.focus(); });
+    document.getElementById("district-go").addEventListener("click", function () { if (pick.value) location.href = districtPage(pick.value); else pick.focus(); });
   }
 
   // District map: today's borders (Natural Earth, public domain) with a pin per gazetteer district.
@@ -267,7 +279,7 @@
     addPins(svg, ["dinajpur"]);
     document.getElementById("map-svg").appendChild(svg);
     var list = document.getElementById("district-list");
-    DISTRICTS.forEach(function (d) { var a = el("a", null, d[1]); a.href = "district?id=" + d[0]; list.appendChild(a); });
+    DISTRICTS.forEach(function (d) { var a = el("a", null, d[1]); a.href = districtPage(d[0]); list.appendChild(a); });
   })();
 
   // District quiz: a pointer to the right sources, not a genealogical determination.
@@ -351,9 +363,9 @@
   var copy = document.getElementById("copy"), email = document.getElementById("email");
   if (copy) copyOnClick(copy, email);
 
-  // Theme toggle: follows the system until the visitor chooses.
+  // Theme toggle: light until the visitor chooses dark.
   var root = document.documentElement, themeBtn = document.getElementById("theme");
-  function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
+  function isDark() { return root.getAttribute("data-theme") === "dark"; }
   function syncTheme() { var d = isDark(); themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); themeBtn.title = d ? "Light mode" : "Dark mode"; themeBtn.classList.toggle("is-dark", d); }
   try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
   themeBtn.addEventListener("click", function () {
@@ -367,7 +379,7 @@
   // The search page needs each hosted book's title and address.
   window.BOOK_INFO = {};
   BOOKS.forEach(function (b) { if (FILES[bookKey(b)]) window.BOOK_INFO[bookKey(b)] = { title: b[1], year: b[3], page: bookPage(b), files: FILES[bookKey(b)] }; });
-  READING.forEach(function (x, i) { if (x) window.BOOK_INFO["read-" + i] = { title: x[0], year: x[2], page: "book?id=read-" + i, files: x[5] }; });
+  READING.forEach(function (x, i) { if (x) window.BOOK_INFO["read-" + i] = { title: x[0], year: x[2], page: readPage(i), files: x[5] }; });
 
   // A page of a hosted book, opened in the reader. part counts from 1.
   function readAt(id, page) { return "read?id=" + encodeURIComponent(id) + "&page=" + page; }
@@ -407,7 +419,7 @@
     document.body.appendChild(d); show(at); d.showModal();
   }
   // What the other pages' own scripts use (districts.js, reader.js and so on).
-  window.WAYMARK = { el: el, svg: n, cloth: cloth, covers: COVERS, districts: DISTRICTS, map: MAPD, page: readAt, pictures: pictures, view: view };
+  window.WAYMARK = { el: el, svg: n, cloth: cloth, covers: COVERS, districts: DISTRICTS, map: MAPD, page: readAt, district: districtPage, place: placePage, pictures: pictures, view: view };
   document.querySelectorAll("[data-pics]").forEach(function (box) {
     pictures(box, box.getAttribute("data-pics").split(" ").map(function (f) { return GALLERY.filter(function (x) { return x.f === f; })[0]; }));
   });
@@ -424,10 +436,12 @@
     showPics("");
   }
 
-  // Book page: book?id=<Internet Archive id, Gutenberg number or read-N>
+  // Book page. The id is an Internet Archive id, a Gutenberg number or read-N. Old addresses, book?id=<id>, move to the new ones.
   var bp = document.getElementById("book-page");
   if (bp) (function () {
-    var id = new URLSearchParams(location.search).get("id") || "";
+    var id = document.body.dataset.id || new URLSearchParams(location.search).get("id") || "";
+    if (!document.body.dataset.id && pageOf(id)) { location.replace(pageOf(id)); return; }
+    bp.textContent = "";
     var b = null, rd = null, i;
     for (i = 0; i < BOOKS.length; i++) if (bookKey(BOOKS[i]) === id) b = BOOKS[i];
     var m = /^read-(\d+)$/.exec(id);
@@ -469,7 +483,7 @@
     }
     var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], now = new Date();
     var cite = el("p", "cite", by.replace(/\.$/, "") + ". " + title + ". " + year + ". Waymark Project, Bengal Heritage Archive, call no. " + (b ? bookCall(b) : readCall(rd, +m[1])) +
-      ". https://waymark.areebuzzaman.com/book?id=" + encodeURIComponent(id) + ". Accessed " + now.getDate() + " " + MONTHS[now.getMonth()] + " " + now.getFullYear() + ".");
+      ". https://waymark.areebuzzaman.com/" + pageOf(id) + ". Accessed " + now.getDate() + " " + MONTHS[now.getMonth()] + " " + now.getFullYear() + ".");
     var cb = el("button", "btn", "Copy citation"); cb.type = "button"; cb.setAttribute("aria-live", "polite"); copyOnClick(cb, cite);
     ht.querySelector(".btns").appendChild(cb);
     head.appendChild(ht); inner.appendChild(head);
@@ -507,7 +521,7 @@
     if (b && b[0] === "GAZ") section("How a gazetteer is organised", el("p", null, "District gazetteers in this series follow one plan: the land and rivers, history, the people, public health, agriculture, natural calamities, rents and prices, trades, communications, land revenue, administration, education, and an alphabetical gazetteer of places with an index. The same plan makes it easy to compare two districts."));
     if (b) {
       var ds = DISTRICTS.filter(function (d) { return d[3] === id; });
-      if (ds.length) { var dl = el("p"); var da = el("a", null, "See the district page"); da.href = "district?id=" + ds[0][0]; dl.appendChild(document.createTextNode(ds.map(function (d) { return d[1]; }).join(", ") + ". ")); dl.appendChild(da); section("Place covered", dl); }
+      if (ds.length) { var dl = el("p"); var da = el("a", null, "See the district page"); da.href = districtPage(ds[0][0]); dl.appendChild(document.createTextNode(ds.map(function (d) { return d[1]; }).join(", ") + ". ")); dl.appendChild(da); section("Place covered", dl); }
       var rights = "Published " + b[3] + ", so in the public domain in the United States. " + (gut ? "Text from Project Gutenberg ebook " + id + "." : "Scan from Internet Archive item " + id + ".") + (files ? " Hosted here as a PDF for reading and download." : "");
       section("Source and rights", el("p", null, rights));
       section("Cite this book", cite);

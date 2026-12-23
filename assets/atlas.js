@@ -161,7 +161,7 @@
     var p = PLACES[id], d = W.districts.filter(function (x) { return x[0] === id; })[0];
     if (p[3]) { say.appendChild(document.createTextNode("Look for ")); say.appendChild(W.el("b", "notranslate", p[3])); say.appendChild(document.createTextNode((p[4] ? ", " + p[4] : "") + ". ")); }
     else say.appendChild(document.createTextNode(p[4] + ". "));
-    var a = W.el("a", null, "More about " + d[1]); a.href = "district?id=" + id; say.appendChild(a);
+    var a = W.el("a", null, "More about " + d[1]); a.href = W.district(id); say.appendChild(a);
   }
   var both = document.getElementById("a-both"), credit = document.getElementById("a-credit");
   function two(on, asked) { m.compare(on, asked); both.setAttribute("aria-pressed", String(on)); both.textContent = on ? "Show only 1781" : "Slide to today"; credit.hidden = !on; }

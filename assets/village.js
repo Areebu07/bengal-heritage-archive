@@ -1,8 +1,10 @@
-// One sheet about one place, made to be printed: /village?n=Sabhar. The place comes from the finder's list (assets/places.js).
+// One sheet about one place, made to be printed: /place/sabhar, written by tools/build-pages.js. The place comes from the finder's list (assets/places.js).
 (function () {
   "use strict";
-  var W = window.WAYMARK, box = document.getElementById("v-sheet"), want = new URLSearchParams(location.search).get("n") || ""; if (!W || !box) return;
-  var el = W.el, p = window.PLACE_NAMES.filter(function (x) { return x[0] === want; })[0];
+  var W = window.WAYMARK, box = document.getElementById("v-sheet"), at = document.body.dataset.at, want = new URLSearchParams(location.search).get("n") || ""; if (!W || !box) return;
+  var el = W.el, p = at ? window.PLACE_NAMES[+at] : window.PLACE_NAMES.filter(function (x) { return x[0] === want; })[0];
+  if (p && !at) { location.replace(W.place(p)); return; }
+  box.textContent = "";
   document.getElementById("v-print").addEventListener("click", function () { window.print(); });
   if (!p) { box.appendChild(el("h1", null, "Choose a place first")); var c = el("p"), ca = el("a", "btn solid", "Open the place-name finder"); ca.href = "places"; c.appendChild(ca); box.appendChild(c); document.getElementById("v-print").hidden = true; return; }
   var d = W.districts.filter(function (o) { return o[0] === p[3]; })[0], x = d && window.DISTRICT_INFO[d[0]], b = window.BOOK_INFO[p[4]];
@@ -24,7 +26,8 @@
     l.appendChild(el("p", "fine", "From James Rennell\u2019s Bengal Atlas." + (spot[3] ? " He wrote " + spot[3] + (spot[4] ? ", " + spot[4] : "") + "." : "")));
   }
   if (x) { l.appendChild(el("h2", null, "People in the district")); l.appendChild(el("p", null, x.pop[0].toLocaleString("en-US") + " in 1872, " + x.pop[4].toLocaleString("en-US") + " in 1911.")); }
-  var foot = el("footer", "v-foot"); foot.textContent = "waymark.areebuzzaman.com/places#q=" + encodeURIComponent(p[0]) + "  \u00b7  Free to copy and share"; box.appendChild(foot);
+  box.appendChild(el("p", "v-care", "Old spellings, borders and scans are hard to match, so this may contain errors. Please check it against the book."));
+  var foot = el("footer", "v-foot"); foot.textContent = "waymark.areebuzzaman.com/" + W.place(p) + "  \u00b7  Free to copy and share"; box.appendChild(foot);
 
   // How often the books name it.
   if (window.WAYMARK_WORDS && window.DecompressionStream) window.WAYMARK_WORDS().then(function (X) {
@@ -41,7 +44,7 @@
   var base = new URL("assets/pdfjs/", document.baseURI).href, wait = el("p", "fine", "Fetching the page from the book\u2026"); r.appendChild(wait);
   import(base + "pdf.js").then(function (lib) {
     lib.GlobalWorkerOptions.workerSrc = base + "pdf.worker.js";
-    return lib.getDocument({ url: b.files[0][1], disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, isEvalSupported: false }).promise;
+    return lib.getDocument({ url: new URL(b.files[0][1], document.baseURI).href, disableAutoFetch: true, disableStream: true, rangeChunkSize: 262144, isEvalSupported: false }).promise;
   }).then(function (doc) { return doc.getPage(p[5]); }).then(function (pg) {
     var v = pg.getViewport({ scale: 1 }), cv = el("canvas"); v = pg.getViewport({ scale: 1500 / v.width }); cv.width = v.width; cv.height = v.height;
     return pg.render({ canvasContext: cv.getContext("2d"), viewport: v }).promise.then(function () {

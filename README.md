@@ -16,7 +16,7 @@ A static multi-page site (no build step): `index.html` (home, with the district 
 Best: a free subdomain of an existing domain, such as `waymark.areebuzzaman.com`, pointed at the Cloudflare project (Custom domains). Otherwise use the free `<project>.pages.dev` or `<project>.workers.dev` address.
 
 ## Language and theme
-The language menu drives the Google Translate widget, with its banner hidden and the menu's own language names kept untranslated. The light/dark button remembers the choice in the browser. Both are in `index.html`.
+The language menu drives the Google Translate widget, with its banner hidden and the menu's own language names kept untranslated. The site opens in light mode for everyone, whatever the device setting. The light/dark button remembers the choice in the browser. Both are in `index.html`.
 
 ## Host it free on Cloudflare Pages (recommended)
 1. Put `index.html`, `robots.txt` and the `books/` folder in a GitHub repo (for example `bengal-heritage-archive`).
@@ -76,7 +76,7 @@ In December 2026 the hosted PDFs were re-compressed from 964 MB to 668 MB. Text 
 - `district.html?id=<district>` is drawn by `assets/districts.js`, which holds each district's census counts, quotation, books and pictures. Check every number and quotation against the scan before changing one. `assets/rivers.js` is the shared river map.
 - `atlas.html` and `river.html` use `assets/atlas.js`. The maps are three double sheets of Rennell's atlas, joined and cut into 1000-pixel tiles in `img/atlas/`. `PLACES` says where each district is on a sheet.
 - The maps slide to a satellite picture (EOxCloudless 2016, CC BY 4.0, credit required) that was bent to fit each sheet: `img/atlas/*-now*.webp`.
-- `dhaka.html` uses `assets/walk.js` and `img/dhaka-now.webp` (same source). `closer.html` uses `assets/closer.js`. `village.html?n=<place>` uses `assets/village.js` and is styled for one printed page. `assets/people.js` draws the census circles on `explore.html`, and `assets/home.js` the map slider and the page of the day on the home page.
+- `dhaka.html` uses `assets/walk.js` and `img/dhaka-now.webp` (same source). `closer.html` uses `assets/closer.js`. Place pages (`place/<name>`, made from `village.html`) use `assets/village.js` and are styled for one printed page. `assets/people.js` draws the census circles on `explore.html`, and `assets/home.js` the map slider and the page of the day on the home page.
 - `lesson.html?n=<name>` draws a classroom sheet and its answer page from `assets/lessons.js`; each prints on one page, A4 or US Letter. The downloads in `data/` are written by `node tools/build-data.js`: run it after changing `assets/places.js` or the census counts.
 - `malua.html` tells one ballad by scrolling (`assets/story.js`). The two drawings in `img/story-malua-*.webp` are ink on a clear ground, so the paper color can change.
 - `img/ink-*.webp` (page banners) and `img/frieze.webp` (painted covers) come from the Ain-i-Akbari of 1873 and the History of Bengali Language and Literature of 1911.
@@ -91,3 +91,9 @@ If you changed anything in `assets/`, run `tools/stamp.sh`. It adds a fresh code
 - `assets/ui.js` runs the phone menu, the About menu, the progress bar, back to top and the scroll animations. The site works without it, and the "Turn off animations" button in the footer. Motion plays on every computer, whatever its system setting, until a visitor presses that button.
 - There is no build step, so the header and footer are repeated in every page. When you change one, change it in all of them.
 - The home page's book shelf and its counts are written in `index.html`. Update them when books are added.
+
+## A page for every book, district and place
+
+`book/`, `district/` and `place/` hold one page each for the 44 books, 18 districts and 379 places, so that search engines and shared links can tell them apart. Do not edit them by hand: `tools/stamp.sh` runs `tools/build-pages.js`, which copies `book.html`, `district.html` or `village.html`, gives each copy its own title, description and preview picture, and rewrites `sitemap.xml`. The page names come from the `addresses` lines in `assets/site.js`. Changing them breaks links people have saved. Old addresses such as `district?id=khulna` still work and move to the new ones. After adding a book or district, run `node tools/build-share.js` (needs Playwright) for its preview picture in `img/share/`.
+
+`bangla.html` is a short welcome page written in Bengali, not machine-translated by the language menu. Its text was approved on 23 December 2026; have a fluent reader check any change.

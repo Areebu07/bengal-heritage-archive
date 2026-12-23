@@ -5,3 +5,5 @@ cd "$(dirname "$0")/.." || exit 1
 v=$(cat assets/*.css assets/*.js | sha1sum | cut -c1-8)
 sed -i -E "s#(href|src)=\"(/?)assets/([a-z-]+\.(css|js))(\?v=[0-9a-f]*)?\"#\1=\"\2assets/\3?v=$v\"#g" *.html
 echo "stamped $v"
+# The book, district and place pages are copies of the stamped pages, so write them again.
+node tools/build-pages.js
