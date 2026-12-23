@@ -16,7 +16,7 @@
 
   // Each question is [question, lines to write on, answer for the teacher].
   var L = {
-    map: { t: "Read a map from 1781", s: "James Rennell\u2019s map of the country around Dacca.", from: [["A Bengal Atlas, 1781", "book?id=" + ATLAS], ["See this map up close", "atlas?id=dacca"]],
+    map: { t: "Read a map from 1781", s: "James Rennell\u2019s map of the country around Dacca.", from: [["A Bengal Atlas, 1781", window.BOOK_INFO[ATLAS].page], ["See this map up close", "atlas?id=dacca"]],
       show: function () { return [pic("img/lesson-map.webp", "Part of James Rennell\u2019s map of the Ganges delta, 1781.", "l-wide")]; },
       q: [
         ["Find the city written in capital letters near the middle of the map. What is it called today?", 1, "Dacca, now spelled Dhaka."],
@@ -34,7 +34,7 @@
         ["Births are one reason a number goes up. Write two other reasons a district\u2019s number could change.", 2, "People moving in or out for work, disease, famine, changed borders, or a more careful count."],
         ["The census was run by the British government. Why might some people not have wanted to be counted?", 2, "There is no single right answer. Students may suggest fear of new taxes, distrust of officials, or not knowing what the count was for."]
       ], aim: "Students read a table, compare numbers, and ask who collected them and why.", more: "Have students draw a line for each district on graph paper, then compare with the moving map on the Explore page." },
-    dhaka: { t: "Dhaka then and now", s: "Two buildings, photographed about a hundred years apart.", from: [["The Romance of an Eastern Capital, 1906", "book?id=" + BIRT], ["Walk through Dhaka in 1906", "dhaka"]],
+    dhaka: { t: "Dhaka then and now", s: "Two buildings, photographed about a hundred years apart.", from: [["The Romance of an Eastern Capital, 1906", window.BOOK_INFO[BIRT].page], ["Walk through Dhaka in 1906", "dhaka"]],
       show: function () { var g = el("div", "l-four"); g.appendChild(pic("img/old/dhakeshwari.webp", "A. Dhakeshwari temple, 1906")); g.appendChild(pic("img/now/dhakeshwari.webp", "B. The same shrines, 2018")); g.appendChild(pic("img/old/pari-bibi.webp", "C. Tomb of Pari Bibi, 1906")); g.appendChild(pic("img/now/pari-bibi.webp", "D. The same tomb, 2006")); return [g]; },
       q: [
         ["Look at A and B. Write two things that are the same and two that have changed.", 3, "Same: the four shrines and their ridged, pointed roofs. Changed: fresh paint, new railings, trimmed plants, and tall buildings behind."],

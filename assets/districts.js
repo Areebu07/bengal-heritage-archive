@@ -1,4 +1,4 @@
-// The district pages: /district?id=noakhali. Each entry holds
+// The district pages: /district/noakhali, written by tools/build-pages.js. /district lists them all. Each entry holds
 //   now    today's districts on roughly the same ground
 //   pop    people counted in 1872, 1881, 1891, 1901 and 1911 (Census of India 1911, Bengal tables, Table II)
 //   q      a passage from the district's own book, with the page it is on
@@ -70,8 +70,10 @@
   var W = window.WAYMARK, box = document.getElementById("district-page");
   if (!box || !W) return;
   var el = W.el, info = window.BOOK_INFO, list = W.districts;
-  var id = new URLSearchParams(location.search).get("id") || "", at = -1;
+  var id = document.body.dataset.id || new URLSearchParams(location.search).get("id") || "", at = -1;
   list.forEach(function (d, i) { if (d[0] === id) at = i; });
+  if (at > -1 && !document.body.dataset.id) { location.replace(W.district(id)); return; }
+  box.textContent = "";
 
   function link(text, href, cls) { var a = el("a", cls, text); a.href = href; return a; }
   function section(h, to, cls) { var s = el("section", "d-sec" + (cls ? " " + cls : "")); s.appendChild(el("h2", null, h)); to.appendChild(s); return s; }
@@ -80,7 +82,7 @@
     box.className = "wrap bp-missing stack";
     box.appendChild(el("h1", null, "Pick a district"));
     var all = el("ul", "d-all");
-    list.slice().sort(function (a, b) { return a[1].localeCompare(b[1]); }).forEach(function (d) { var li = el("li"); li.appendChild(link(d[1], "district?id=" + d[0])); all.appendChild(li); });
+    list.slice().sort(function (a, b) { return a[1].localeCompare(b[1]); }).forEach(function (d) { var li = el("li"); li.appendChild(link(d[1], W.district(d[0]))); all.appendChild(li); });
     box.appendChild(all);
     return;
   }
@@ -103,7 +105,7 @@
   var map = W.svg("svg", { viewBox: "3 3 709 778", "class": "rivers-map d-map", role: "img", "aria-label": "Where " + name + " lies among the rivers of Bengal" });
   map.innerHTML = window.RIVERS;
   list.forEach(function (o) {
-    var here = o[0] === id, g = W.svg("a", { "class": "pin" + (here ? " here" : ""), href: "district?id=" + o[0], "aria-label": o[1] }, map);
+    var here = o[0] === id, g = W.svg("a", { "class": "pin" + (here ? " here" : ""), href: W.district(o[0]), "aria-label": o[1] }, map);
     if (here) W.svg("circle", { cx: o[5], cy: o[6], r: 6, "class": "ring" }, g);
     W.svg("circle", { cx: o[5], cy: o[6], r: here ? 5 : 3 }, g);
     W.svg("text", { x: o[5] + 8, y: o[6] + 4 }, g).textContent = o[0] === "cht" ? "Hill Tracts" : o[1].replace(/ \(.*\)/, "");
@@ -183,6 +185,7 @@
   // The next districts over, by distance on the map.
   var near = section("Next door", body, "d-near"), nl = el("ul", "d-all");
   list.filter(function (o) { return o !== d; }).sort(function (a, b) { return Math.hypot(a[5] - d[5], a[6] - d[6]) - Math.hypot(b[5] - d[5], b[6] - d[6]); }).slice(0, 4)
-    .forEach(function (o) { var li = el("li"); li.appendChild(link(o[1], "district?id=" + o[0])); nl.appendChild(li); });
+    .forEach(function (o) { var li = el("li"); li.appendChild(link(o[1], W.district(o[0]))); nl.appendChild(li); });
   near.appendChild(nl);
+  var care = el("p", "care", "District borders and spellings have changed, so this may contain errors. Please check it against the books. "); care.appendChild(link("More on accuracy", "terms#accuracy")); body.appendChild(care);
 })();

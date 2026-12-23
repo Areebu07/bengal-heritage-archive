@@ -15,7 +15,7 @@
   if (n % 3 === 0) {
     var d = dist[n / 3 * 5 % dist.length], x = D[d[0]]; im.src = "img/old/" + x.bg[0] + ".webp"; im.alt = ""; im.style.objectPosition = x.bg[1];
     txt.appendChild(el("blockquote", null, "\u201c" + x.q[0] + "\u201d")); txt.appendChild(el("p", null, (x.q[2] ? x.q[2] + ", quoted in the book on " : "From the book on ") + d[1] + ", " + window.BOOK_INFO[d[3]].year + "."));
-    more.textContent = "Read the page"; more.href = W.page(d[3], x.q[1]); fig.href = "district?id=" + d[0]; fig.setAttribute("aria-label", d[1] + " district");
+    more.textContent = "Read the page"; more.href = W.page(d[3], x.q[1]); fig.href = W.district(d[0]); fig.setAttribute("aria-label", d[1] + " district");
   } else {
     var g = pics[(n - Math.floor(n / 3)) * 7 % pics.length], b = window.BOOK_INFO[g.b]; im.src = "img/old/" + g.f + ".webp"; im.alt = g.t;
     txt.appendChild(el("p", "day-t", g.t)); txt.appendChild(el("p", null, g.n)); txt.appendChild(el("p", "fine", "From " + b.title + ", " + b.year + "."));

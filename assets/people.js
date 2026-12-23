@@ -16,7 +16,7 @@
   });
   function words() {
     if (!picked) return; say.textContent = "";
-    var a = W.el("a", null, picked.name), p = picked.p, d = Math.round((p[4] / p[0] - 1) * 100); a.href = "district?id=" + picked.id; say.appendChild(a);
+    var a = W.el("a", null, picked.name), p = picked.p, d = Math.round((p[4] / p[0] - 1) * 100); a.href = W.district(picked.id); say.appendChild(a);
     say.appendChild(document.createTextNode(": " + p[0].toLocaleString("en-US") + " people in 1872 and " + p[4].toLocaleString("en-US") + " in 1911, " + (Math.abs(d) < 2 ? "about the same." : Math.abs(d) + "% " + (d > 0 ? "more." : "fewer."))));
   }
   function draw(y) {
