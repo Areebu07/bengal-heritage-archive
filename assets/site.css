@@ -270,7 +270,7 @@ details p { padding-bottom: 1.1rem; }
 .timeline .yr { font-family: var(--mono); font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--ink); }
 .timeline .ev { min-width: 0; }
 .timeline .ev small { display: block; font-size: .85rem; color: var(--ink-soft); }
-.cite { border-left: 3px solid var(--rule); padding-left: 1rem; font-size: .95rem; }
+.cite { overflow-wrap: anywhere; border-left: 3px solid var(--rule); padding-left: 1rem; font-size: .95rem; }
 .contact { display: grid; gap: .75rem; }
 .email { font-size: 1.15rem; user-select: all; }
 
