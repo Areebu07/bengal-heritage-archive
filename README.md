@@ -63,7 +63,7 @@ Links leave out `.html` (`catalog`, not `catalog.html`), and the home page is `.
 
 ## Smaller PDFs
 
-In December 2026 the hosted PDFs were re-compressed from 964 MB to 679 MB. Text is stored in black and white over a plain paper color, and pages with photographs or stains were left as they were. The text layers did not change, so the search files did not need rebuilding. Rennell's atlas was left alone to keep the fine detail of the maps.
+In December 2026 the hosted PDFs were re-compressed from 964 MB to 668 MB. Text is stored in black and white over a plain paper color, and pages with photographs or stains were left as they were. The text layers did not change, so the search files did not need rebuilding. Rennell's atlas keeps its map images; only its very large masks were halved in width and height, so a map opens in about 3 seconds instead of 15.
 
 ## Book reader
 
