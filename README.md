@@ -1,6 +1,6 @@
 # Bengal Heritage Archive website
 
-A static multi-page site (no build step): `index.html` (home), `catalog.html`, `reading-room.html`, `explore.html` (map, quiz, timeline, glossary), `guide.html` (redirect to the glossary), `papers.html`, `about.html` (mission, who runs it, standards, citation, corrections) and `contact.html` (FAQ, contact). Shared styles are in `assets/site.css` and scripts in `assets/site.js`; the book list, hosted-file map and district data are at the top of `site.js`. The language menu sets Google's `googtrans` cookie and reloads; choosing English clears it plus the PDFs in `books/` (about 945 MB in 67 files, each under 25 MB so they fit Cloudflare Pages' 25 MiB per-file cap and GitHub's 100 MB limit). `books/catalog/` holds the hosted copies of the Internet Archive catalog books; long books are split into `-partN.pdf` files. A repo this size is near GitHub's recommended 1 GB; Cloudflare Pages handles it, but keep the repo public and avoid re-committing PDFs. Fonts load from Google Fonts; everything else is inline.
+A static multi-page site (no build step): `index.html` (home, with the district map), `catalog.html`, `book.html` (one book), `explore.html` (map, quiz, timeline, glossary), `about.html` (about, standards, family papers, citation, corrections), `governance.html` (legal facts, finances, documents), `contact.html` (FAQ, contact), `privacy.html` and `terms.html`. `guide.html`, `reading-room.html`, `papers.html`, `programs.html`, `finances.html` and `documents.html` only redirect, so old links keep working. Shared styles are in `assets/site.css` and scripts in `assets/site.js`; the book list, hosted-file map and district data are at the top of `site.js`. The language menu sets Google's `googtrans` cookie and reloads; choosing English clears it plus the PDFs in `books/` (about 945 MB in 67 files, each under 25 MB so they fit Cloudflare Pages' 25 MiB per-file cap and GitHub's 100 MB limit). `books/catalog/` holds the hosted copies of the Internet Archive catalog books; long books are split into `-partN.pdf` files. A repo this size is near GitHub's recommended 1 GB; Cloudflare Pages handles it, but keep the repo public and avoid re-committing PDFs. Fonts load from Google Fonts; everything else is inline.
 
 ## Credibility pieces
 `about.html` holds the mission, the standards and method, the citation form and the corrections log. Add a dated line to the corrections log (`#corrections`) whenever a card is fixed. `sitemap.xml` and the canonical and social tags use `https://waymark.areebuzzaman.com/`; update them if the address changes. `404.html` is served for unknown paths (`not_found_handling` in `wrangler.jsonc`).
@@ -10,7 +10,7 @@ A static multi-page site (no build step): `index.html` (home), `catalog.html`, `
 - Waymark Project, Inc. is a Maryland nonprofit, recognized by the IRS as a 501(c)(3) public charity (letter dated 30 Nov 2026, effective 2 Nov 2026). No donate button or donation wording until the board passes a resolution.
 - Scope: history books only. The site gives no guidance on official or identity documents.
 - Keep personal details minimal: no street address, no founder biography.
-- Family papers stay "Closed" and unnamed until the family signs off. No photos of living people.
+- Family papers stay offline and undescribed until the family signs off. No photos of living people.
 
 ## Address
 Best: a free subdomain of an existing domain, such as `waymark.areebuzzaman.com`, pointed at the Cloudflare project (Custom domains). Otherwise use the free `<project>.pages.dev` or `<project>.workers.dev` address.
@@ -30,18 +30,18 @@ The language menu drives the Google Translate widget, with its banner hidden and
 3. The site appears at `https://<username>.github.io/<repo>/` in a minute or two. (Free GitHub Pages needs a public repo.)
 
 ## Editing the catalog
-The books are the `BOOKS` list near the bottom of `index.html`. Each row is
+The books are the `BOOKS` list near the top of `assets/site.js`. Each row is
 `[theme, title, author, year, why it matters, link, starred (1 or 0), context note]`.
 Hosted PDFs for a book are listed in the `FILES` map, keyed by the Internet Archive id at the end of its link.
 Themes: GAZ (places and gazetteers), HIS (history), MAP (maps and census), SOC (people and society), LIT (literature).
 Call numbers are generated from theme, year and order.
 
-## Adding a PDF to the Reading room
-Copy the file into `books/` and add a row to the `READING` list in `index.html`. Only add works published in 1930 or earlier. Keep each file under 15 MB, or split it into parts. Family papers and anything newer stay out until written permission is on file.
+## Adding a book from our own shelf
+Copy the file into `books/` and add a row at the end of the `READING` list in `assets/site.js`, plus its theme in `READ_THEME`. Only add works published in 1930 or earlier. Keep each file under 15 MB, or split it into parts. Family papers and anything newer stay out until written permission is on file.
 
 ## Book overview pages
 
-Each catalog and reading-room title links to `book.html?id=...`, which `assets/site.js` renders from the book data and `assets/overviews.js`. To add a book, add its row to `BOOKS` in `site.js` and an entry (summary, contents, why it helps, cautions) to `overviews.js`, written from the book's own contents pages.
+Each catalog title links to `book.html?id=...`, which `assets/site.js` renders from the book data and `assets/overviews.js`. To add a book, add its row to `BOOKS` in `site.js` and an entry (summary, contents, why it helps, cautions) to `overviews.js`, written from the book's own contents pages.
 
 ## Design and shared parts
 
