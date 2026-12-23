@@ -41,3 +41,10 @@ Copy the file into `books/` and add a row to the `READING` list in `index.html`.
 ## Book overview pages
 
 Each catalog and reading-room title links to `book.html?id=...`, which `assets/site.js` renders from the book data and `assets/overviews.js`. To add a book, add its row to `BOOKS` in `site.js` and an entry (summary, contents, why it helps, cautions) to `overviews.js`, written from the book's own contents pages.
+
+## Design and shared parts
+
+- `assets/site.css` holds the design: color tokens at the top (light and dark), then header, home, components, pages, footer and motion.
+- `assets/ui.js` runs the phone menu, the About menu, the progress bar, back to top and the scroll animations. The site works without it, and motion is off for visitors who ask their device for less.
+- There is no build step, so the header and footer are repeated in every page. When you change one, change it in all of them.
+- The home page's book shelf and its four counts are written in `index.html`. Update them when books are added.

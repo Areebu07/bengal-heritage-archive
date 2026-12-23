@@ -128,22 +128,24 @@
     var node = card({
       call: "BHA·" + b[0] + "·" + b[3] + "·" + String(seq[b[0]]).padStart(2, "0"),
       access: "open", title: b[1], by: b[2], year: b[3], why: b[4], page: bookPage(b), star: b[6], note: b[7],
-      foot: [THEMES[b[0]], pg ? "Project Gutenberg" : "Internet Archive scan", "Public domain (pre-1931)"],
+      foot: [pg ? "Project Gutenberg" : "Internet Archive scan", "Public domain (pre-1931)"],
       cover: COVERS[b[5].split("/").pop()]
     });
     var iaid = b[5].split("/").pop();
     node.id = "book-" + iaid.replace(/[^A-Za-z0-9]/g, "_");
     var dwords = DISTRICTS.filter(function (d) { return d[3] === iaid; }).map(function (d) { return d[1] + " " + d[4]; }).join(" ");
-    node.insertBefore(el("p", "note", "Source and rights: " + (pg ? "Project Gutenberg ebook" : "Internet Archive item " + b[5].split("/").pop()) + ". Published " + b[3] + ", in the public domain in the United States."), node.querySelector(".foot"));
     node.classList.add("t-" + b[0]);
+    var more = el("p", "more"); more.setAttribute("aria-hidden", "true"); more.textContent = "Read the overview"; node.querySelector(".txt").appendChild(more);
     var fl = FILES[b[5].split("/").pop()];
-    if (fl) node.appendChild(fileButtons(b[1], fl, bookPage(b)));
+    if (fl && fl.length > 1) {
+      var mp = el("div", "btns"), mb = el("a", "btn solid", "Read or download · " + fl.length + " parts"); mb.href = bookPage(b); mp.appendChild(mb); node.appendChild(mp);
+    } else if (fl) node.appendChild(fileButtons(b[1], fl));
     else {
-      var gb = el("div", "btns"), ovb = el("a", "btn solid", "Overview"); ovb.href = bookPage(b); gb.appendChild(ovb);
-      var src = el("a", "btn", "Read at " + (pg ? "Project Gutenberg" : "Internet Archive")); src.href = b[5]; src.target = "_blank"; src.rel = "noopener"; gb.appendChild(src);
+      var gb = el("div", "btns");
+      var src = el("a", "btn solid", "Read at " + (pg ? "Project Gutenberg" : "Internet Archive")); src.href = b[5]; src.target = "_blank"; src.rel = "noopener"; gb.appendChild(src);
       node.appendChild(gb);
     }
-    return { theme: b[0], node: node, id: iaid, text: [b[1], b[2], b[3], b[4], b[7] || "", THEMES[b[0]], dwords, (OV[iaid] ? OV[iaid].s + " " + OV[iaid].i.join(" ") : "")].join(" ").toLowerCase() };
+    return { theme: b[0], node: node, year: b[3], title: b[1], id: iaid, text: [b[1], b[2], b[3], b[4], b[7] || "", THEMES[b[0]], dwords, (OV[iaid] ? OV[iaid].s + " " + OV[iaid].i.join(" ") : "")].join(" ").toLowerCase() };
   });
   items.forEach(function (i) { drawer.appendChild(i.node); });
   var fb = document.getElementById("fact-books"); if (fb) fb.textContent = BOOKS.length;
@@ -161,9 +163,16 @@
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.t === curTheme)); });
     count.textContent = n === 0 ? "No books match. Try fewer words, or clear the search." : n + (n === 1 ? " book" : " books") + (curTheme === "ALL" ? " in the catalog" : " in " + THEMES[curTheme]) + (words.length ? " matching your search" : "");
   }
+  var sortSel = document.getElementById("sort");
+  if (sortSel) sortSel.addEventListener("change", function () {
+    var v = sortSel.value, list = items.slice();
+    if (v === "az") list.sort(function (a, b) { return a.title.localeCompare(b.title); });
+    else if (v) list.sort(function (a, b) { return v === "old" ? a.year - b.year : b.year - a.year; });
+    list.forEach(function (i) { drawer.appendChild(i.node); });
+  });
   if (qbox) qbox.addEventListener("input", function () { apply(); });
   function goBook(id) {
-    if (!drawer) { location.href = "catalog.html?book=" + encodeURIComponent(id); return; }
+    if (!drawer) { location.href = "book.html?id=" + encodeURIComponent(id); return; }
     qbox.value = ""; apply("ALL");
     var n = document.getElementById("book-" + id.replace(/[^A-Za-z0-9]/g, "_"));
     if (!n) return;
@@ -205,7 +214,7 @@
     li.appendChild(el("h3", null, t[1]));
     li.appendChild(el("p", null, t[2]));
     if (TLQ[t[0]]) {
-      var a = el("a", null, "See related books"); a.href = "#collection";
+      var a = el("a", null, "See related books"); a.href = "catalog.html?q=" + encodeURIComponent(TLQ[t[0]]);
       a.addEventListener("click", function (e) { e.preventDefault(); goSearch(TLQ[t[0]]); });
       li.appendChild(a);
     }
@@ -224,7 +233,7 @@
     n("rect", { width: MAPD.W, height: MAPD.H, "class": "map-sea" }, svg);
     ["india", "mm", "np", "bt"].forEach(function (k) { n("path", { d: MAPD[k], "class": "map-land" }, svg); });
     n("path", { d: MAPD.bd, "class": "map-bd" }, svg);
-    [["INDIA", 14, 26], ["BANGLADESH", 232, 362], ["MYANMAR", 560, 520], ["BAY OF BENGAL", 250, 770]].forEach(function (l) { var t = n("text", { x: l[1], y: l[2], "class": "map-lbl" }, svg); t.textContent = l[0]; });
+    [["INDIA", 14, 26], ["BANGLADESH", 232, 362], ["MYANMAR", 642, 690], ["BAY OF BENGAL", 250, 770]].forEach(function (l) { var t = n("text", { x: l[1], y: l[2], "class": "map-lbl" }, svg); t.textContent = l[0]; });
     DISTRICTS.forEach(function (d) {
       var g = n("g", { "class": "pin", tabindex: "0", role: "link", "aria-label": d[1] + ": open its gazetteer in the catalog" }, svg);
       var left = d[5] < 190 && d[0] !== "rajshahi" && d[0] !== "murshidabad";
@@ -326,7 +335,7 @@
   // Theme toggle: follows the system until the visitor chooses.
   var root = document.documentElement, themeBtn = document.getElementById("theme");
   function isDark() { var t = root.getAttribute("data-theme"); return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; }
-  function syncTheme() { themeBtn.textContent = isDark() ? "Light mode" : "Dark mode"; }
+  function syncTheme() { var d = isDark(); themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); themeBtn.title = d ? "Light mode" : "Dark mode"; themeBtn.classList.toggle("is-dark", d); }
   try { var saved = localStorage.getItem("theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
   themeBtn.addEventListener("click", function () {
     var next = isDark() ? "light" : "dark"; root.setAttribute("data-theme", next);
