@@ -308,11 +308,10 @@
       box.appendChild(el("h3", null, "Here is how to find it"));
       var res = el("div", "result"), ul = el("ul");
       ["Ask the oldest relatives for the village, thana (police station), post office and district names, and write down every spelling you hear.",
-       "Check any paper from Bangladesh: a national ID, birth certificate or passport lists a permanent address with district and upazila.",
-       "Old deeds and land records name the mouza (revenue village) and plot numbers.",
+       "Look for place names in old letters, diaries and on the backs of photographs.",
        "Once you have a district, come back here and take the quiz again."].forEach(function (t) { ul.appendChild(el("li", null, t)); });
       res.appendChild(ul);
-      var b = el("div", "btns"); var a = el("a", "btn", "Open the records guide"); a.href = "guide.html#guide"; b.appendChild(a); res.appendChild(b);
+      var b = el("div", "btns"); var a = el("a", "btn", "Look up old place words"); a.href = "#glossary"; b.appendChild(a); res.appendChild(b);
       box.appendChild(res); box.appendChild(link("Start over", reset));
     }
     step1();
