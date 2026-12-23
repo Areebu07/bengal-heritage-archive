@@ -260,8 +260,8 @@ window.OVERVIEWS = {
     c: "Tables only; the explanation is in the Part 1 report. Hosted in two parts."
   },
   "tribesandcastes00rislgoog": {
-    s: "H. H. Risley's Tribes and Castes of Bengal: Anthropometric Data, Volume 2 (1891). It is a book of body measurements and tables for Bengal's communities, collected by a colonial official.",
-    i: ["Tables of body measurements for castes and tribes across Bengal.",
+    s: "H. H. Risley's Tribes and Castes of Bengal: Anthropometric Data, Volume 2 (1891). It is a book of body measurements by caste, collected by a colonial official. Despite the title, this volume covers Bihar, the North-Western Provinces and Oudh (now Uttar Pradesh), and Punjab.",
+    i: ["Tables for ten castes in Bihar, twenty-three in the North-Western Provinces and Oudh, and nine in Punjab. Each row gives a person's name, district and age.",
         "Companion volumes hold the ethnographic glossary of castes and tribes."],
     u: "Historic evidence of how the colonial state classified communities.",
     c: "Risley's method has since been discredited as racial science. Read it as a source on colonial thinking, not as a guide to identity."
@@ -372,7 +372,7 @@ window.OVERVIEWS = {
         "The university, colleges and hospitals, and the city's Christian, Hindu, Parsi, Muslim and Jewish burial and cremation grounds.",
         "The suburbs and trips by river, rail and car to places such as Barrackpore, Serampore, Chandernagore and Hooghly, then an index of localities and lists of hotels, clubs, theatres and banks."],
     u: "Useful if a relative studied, worked or was buried in Calcutta in the 1920s. The index lists the city by locality, and the chapters on colleges, hospitals and cemeteries describe places that appear in family stories.",
-    c: "The scan is black and white. Some lines are too faint to read on many pages, and its text cannot be searched. The contents page lists a map of Calcutta at the end, but we did not find it in this scan."
+    c: "The scan is black and white. Pages 20 and 149 come from a second, fainter copy because the clearer one lacks them. The contents page lists a map of Calcutta at the end, but we did not find it in either copy."
   },
   "read-4": {
     s: "A first-aid handbook by Major Hassan Suhrawardy, a Calcutta doctor and St. John Ambulance lecturer. The first edition came out in 1925. This revised second edition of 1927 was written because the English textbook did not suit Indian conditions.",

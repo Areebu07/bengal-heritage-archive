@@ -392,3 +392,33 @@ footer li a:hover { text-decoration-color: var(--jute); }
 @keyframes flow { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
 @media print { .top, .to-top, .toolbar, footer { display: none; } .rv { opacity: 1; } }
+
+/* Search inside the books, and chapter links */
+.s-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-block: 1.4rem .8rem; max-width: 52rem; min-width: 0; }
+.s-form > label:not(.sr) { flex-basis: 100%; font: 600 1rem var(--ui); }
+.s-form input, .s-form select, .bp-find input { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: .6rem .9rem; min-height: 2.9rem; min-width: 0; }
+.s-form input { flex: 1 1 16rem; }
+.s-form select { flex: 0 1 15rem; width: 15rem; max-width: 100%; }
+.s-form .btn, .bp-find .btn { min-height: 2.9rem; }
+.s-near { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.s-near:empty { display: none; }
+.s-near .chip { border: 1px solid var(--rule); border-radius: 999px; background: var(--card); padding: .3rem .8rem; text-decoration: none; }
+.s-near .chip:hover { border-color: var(--jute); }
+.s-out { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; max-width: 52rem; margin-top: 1rem; }
+.s-book { background: var(--card); border: 1px solid var(--rule); border-radius: 10px; padding: 1.1rem 1.2rem; display: grid; gap: .5rem; justify-items: start; min-width: 0; }
+.s-book h2 { font-size: 1.3rem; margin: 0; }
+.s-book p { margin: 0; }
+.s-count { color: var(--ink-soft); }
+.s-book ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; width: 100%; }
+.s-book li { display: grid; gap: .15rem; border-top: 1px solid var(--rule); padding-top: .7rem; min-width: 0; }
+.s-book li a { font-weight: 600; justify-self: start; }
+.s-snip { overflow-wrap: anywhere; color: var(--ink-soft); }
+.s-snip mark { background: color-mix(in srgb, var(--jute) 35%, transparent); color: var(--ink); border-radius: 2px; padding-inline: .1em; }
+.s-note { margin-top: 2.5rem; }
+.s-note h2 { font-size: 1.3rem; }
+.bp-find { display: flex; gap: .6rem; max-width: 30rem; }
+.bp-find input { flex: 1 1 0; width: 0; }
+.bp-sec h3 { font-size: 1rem; margin: 1rem 0 .3rem; }
+.bp-sec .bp-chaps { list-style: none; padding: 0; gap: 0; columns: 2 18rem; column-gap: 2rem; display: block; }
+.bp-chaps li { display: flex; justify-content: space-between; gap: 1rem; break-inside: avoid; border-bottom: 1px solid var(--rule); padding: .4rem 0; }
+.bp-chaps span { white-space: nowrap; color: var(--ink-soft); font-size: .9rem; }

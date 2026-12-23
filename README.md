@@ -1,6 +1,6 @@
 # Bengal Heritage Archive website
 
-A static multi-page site (no build step): `index.html` (home, with the district map), `catalog.html`, `book.html` (one book), `explore.html` (map, quiz, timeline, glossary), `about.html` (about, standards, family papers, citation, corrections), `governance.html` (legal facts, finances, documents), `contact.html` (FAQ, contact), `privacy.html` and `terms.html`. `guide.html`, `reading-room.html`, `papers.html`, `programs.html`, `finances.html` and `documents.html` only redirect, so old links keep working. Shared styles are in `assets/site.css` and scripts in `assets/site.js`; the book list, hosted-file map and district data are at the top of `site.js`. The language menu sets Google's `googtrans` cookie and reloads; choosing English clears it plus the PDFs in `books/` (about 943 MB in 67 files, each under 25 MB so they fit Cloudflare Pages' 25 MiB per-file cap and GitHub's 100 MB limit). `books/catalog/` holds the hosted copies of the Internet Archive catalog books; long books are split into `-partN.pdf` files. A repo this size is near GitHub's recommended 1 GB; Cloudflare Pages handles it, but keep the repo public and avoid re-committing PDFs. Fonts load from Google Fonts; everything else is inline.
+A static multi-page site (no build step): `index.html` (home, with the district map), `catalog.html`, `book.html` (one book), `search.html` (search inside the books), `explore.html` (map, quiz, timeline, glossary), `about.html` (about, standards, family papers, citation, corrections), `governance.html` (legal facts, finances, documents), `contact.html` (FAQ, contact), `privacy.html` and `terms.html`. `guide.html`, `reading-room.html`, `papers.html`, `programs.html`, `finances.html` and `documents.html` only redirect, so old links keep working. Shared styles are in `assets/site.css` and scripts in `assets/site.js`; the book list, hosted-file map and district data are at the top of `site.js`. The language menu sets Google's `googtrans` cookie and reloads; choosing English clears it plus the PDFs in `books/` (about 977 MB in 66 files, each under 25 MB so they fit Cloudflare Pages' 25 MiB per-file cap and GitHub's 100 MB limit). `books/catalog/` holds the hosted copies of the Internet Archive catalog books; long books are split into `-partN.pdf` files. A repo this size is near GitHub's recommended 1 GB; Cloudflare Pages handles it, but keep the repo public and avoid re-committing PDFs. Fonts load from Google Fonts; everything else is inline.
 
 ## Credibility pieces
 `about.html` holds the mission, the standards and method, the citation form and the corrections log. Add a dated line to the corrections log (`#corrections`) whenever a card is fixed. `sitemap.xml` and the canonical and social tags use `https://waymark.areebuzzaman.com/`; update them if the address changes. `404.html` is served for unknown paths (`not_found_handling` in `wrangler.jsonc`).
@@ -42,6 +42,22 @@ Copy the file into `books/` and add a row at the end of the `READING` list in `a
 ## Book overview pages
 
 Each catalog title links to `book.html?id=...`, which `assets/site.js` renders from the book data and `assets/overviews.js`. To add a book, add its row to `BOOKS` in `site.js` and an entry (summary, contents, why it helps, cautions) to `overviews.js`, written from the book's own contents pages.
+
+## Addresses
+
+Links leave out `.html` (`catalog`, not `catalog.html`), and the home page is `./`. GitHub Pages serves both, so old links keep working. To preview the short addresses on your own computer, use a server that adds `.html`, such as `npx serve`.
+
+## Search inside the books
+
+`search.html` and `assets/search.js` search the files in `search/`, which `tools/build-search.py` makes from the text inside the PDFs. Run it again after adding or replacing a book, and commit `search/` with the book. A new PDF needs a text layer first (for example with OCRmyPDF).
+
+## Chapter links
+
+`assets/chapters.js` lists where each chapter starts, by file and PDF page. Check each page against the scan when adding a book.
+
+## Before you commit
+
+If you changed anything in `assets/`, run `tools/stamp.sh`. It adds a fresh code to the style and script links, so visitors' browsers never mix an old saved style with a new page. Keep the whole site under GitHub Pages' 1 GB limit (`du -sb --exclude=.git .`).
 
 ## Design and shared parts
 
