@@ -191,11 +191,29 @@
 
   var tl = document.getElementById("tl");
   var TLQ = { "1576": "ain", "1765": "statistical", "1905": "eastern bengal and assam", "1911": "census" };
-  // A picture for some of the dates: [gallery name, caption].
-  var TLP = { "1576": ["akbar-throne", "Akbar\u2019s throne"], "1793": ["william-carey", "The printer William Carey came to Bengal this year"], "1828": ["rammohun-roy", ""], "1905": ["census-map-1901", "Bengal at the 1901 census"] };
+  // A picture for every date: [gallery name, caption], or [picture, caption, where it leads, photographer, licence, licence address].
+  var TLP = {
+    "1576": ["akbar-throne", "Akbar\u2019s throne, from the Ain-i-Akbari"], "1757": ["jaffarganj", "Graves of the Nawabs\u2019 family in Murshidabad"],
+    "1765": ["murshidabad-river", "The Nawab\u2019s palace at Murshidabad"], "1781": ["img/lesson-map.webp", "The country around Dacca on Rennell\u2019s map", "atlas?id=dacca"],
+    "1793": ["dinajpur-palace", "A great landholder\u2019s palace at Dinajpur"], "1828": ["rammohun-roy", "Raja Rammohun Roy"],
+    "1858": ["barrackpore-house", "The Governor-General\u2019s country house"], "1905": ["census-map-1901", "Bengal at the census of 1901, before it was divided"],
+    "1911": ["sara-bridge-river", "Building the Hardinge Bridge over the Padma, 1913"], "1947": ["map", "The border drawn in 1947 is, almost everywhere, the border today"],
+    "1952": ["img/now/shaheed-minar.webp", "The Shaheed Minar in Dhaka, with flowers for the dead of 1952", "https://commons.wikimedia.org/wiki/File:Shaheed_Minar.JPG", "Mostaque Ahammed, 2009, resized, ", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"],
+    "1971": ["img/now/martyrs-memorial.webp", "The National Martyrs\u2019 Memorial at Savar", "https://commons.wikimedia.org/wiki/File:National_Martyrs%E2%80%99_Memorial_08.jpg", "Azim Khan Ronnie, 2018, cropped, ", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"]
+  };
+  function tlPic(p) {
+    var g = (window.GALLERY || []).filter(function (x) { return x.f === p[0]; })[0], to = g ? (g.b ? readAt(g.b, g.p) : "gallery") : p[2], box = el("figure", "tl-pic"), cap = el("figcaption", null, p[1]), a = to ? el("a") : box, i;
+    if (p[0] === "map") {
+      i = n("svg", { viewBox: "0 60 715 724", preserveAspectRatio: "xMidYMid meet", role: "img", "aria-label": p[1] });
+      n("path", { d: MAPD.india, "class": "tl-in" }, i); n("path", { d: MAPD.bd, "class": "tl-bd" }, i);
+    } else { i = el("img"); i.src = g ? "img/old/" + g.f + "-s.webp" : p[0]; i.alt = g ? g.t : p[1]; i.loading = "lazy"; }
+    a.appendChild(i); if (to) { a.href = to; box.appendChild(a); }
+    if (p[3]) { var by = el("small", null, "Photo: " + p[3]), lic = el("a", null, p[4]); lic.href = p[5]; by.appendChild(lic); cap.appendChild(by); } box.appendChild(cap); return box;
+  }
   (tl ? TIMELINE : []).forEach(function (t) {
-    var li = el("li", "tl-card"), tp = TLP[t[0]], pic = tp && (window.GALLERY || []).filter(function (g) { return g.f === tp[0]; })[0];
+    var li = el("li", "tl-card");
     li.appendChild(el("span", "yr", t[0]));
+    li.appendChild(tlPic(TLP[t[0]]));
     li.appendChild(el("h3", null, t[1]));
     li.appendChild(el("p", null, t[2]));
     if (t[0] === "1781") { var ra = el("a", null, "Open the atlas"); ra.href = "atlas"; li.appendChild(ra); }
@@ -204,7 +222,6 @@
       a.addEventListener("click", function (e) { e.preventDefault(); goSearch(TLQ[t[0]]); });
       li.appendChild(a);
     }
-    if (pic) { var ta = el("a", "tl-pic"), ti = el("img"); ta.href = readAt(pic.b, pic.p); ti.src = "img/old/" + pic.f + "-s.webp"; ti.alt = pic.t; ti.loading = "lazy"; ta.appendChild(ti); if (tp[1]) ta.appendChild(el("span", null, tp[1])); li.appendChild(ta); }
     tl.appendChild(li);
   });
   function tlStep(dir) { tl.scrollBy({ left: dir * Math.min(tl.clientWidth * 0.8, 320), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
