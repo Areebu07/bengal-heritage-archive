@@ -20,7 +20,7 @@
       show: function () { return [pic("img/lesson-map.webp", "Part of James Rennell\u2019s map of the Ganges delta, 1781.", "l-wide")]; },
       q: [
         ["Find the city written in capital letters near the middle of the map. What is it called today?", 1, "Dacca, now spelled Dhaka."],
-        ["Find these names: Sabaar, Tizgong, Narangunge, Sunergong. Write today\u2019s name next to each.", 2, "Savar, Tejgaon, Narayanganj and Sonargaon."],
+        ["Find these names: Sabaar, Demrah, Narangunge, Sunergong. Write today\u2019s name next to each.", 2, "Savar, Demra, Narayanganj and Sonargaon."],
         ["What do most of the towns stand beside? What does that tell you about how people travelled?", 2, "Rivers. In this country boats were the main way to move people and goods."],
         ["The right side of the map is nearly empty. Does that mean nobody lived there? Give another reason.", 2, "No. This sheet was made to show the delta. The land beyond the Megna is on another sheet of the same atlas. A gap on a map shows what the mapmaker left out, not what was there."],
         ["Rennell was English. How might that explain his spellings?", 2, "He wrote down Bengali names by ear, using English spelling, and there was no agreed way to do it."]
