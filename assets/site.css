@@ -75,10 +75,9 @@ p { margin: 0; text-wrap: pretty; }
 .top.scrolled { border-bottom-color: var(--rule); }
 .top .wrap { display: flex; align-items: center; gap: 1rem; min-height: var(--bar); }
 .brand { display: inline-flex; align-items: center; gap: .55rem; font-size: 1.25rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
-.mark { width: 1.75rem; height: 1.75rem; flex: none; }
+.mark { width: 1.95rem; height: 2.2rem; flex: none; }
 .mk-stone { fill: var(--ink); }
-.mk-river { fill: none; stroke: var(--jute); stroke-width: 2.6; stroke-linecap: round; }
-:root:not([data-theme="dark"]) .mk-river { stroke: #e0ae52; }
+.mk-sun { fill: #eaa837; }
 .top nav { margin-left: auto; }
 .top nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .15rem; }
 .top nav a, .sub-btn { display: block; font: 400 .98rem/1.3 var(--ui); color: var(--ink-soft); text-decoration: none; padding: .5rem .7rem; border-radius: 8px; background: none; border: 0; cursor: pointer; white-space: nowrap; transition: color .15s, background-color .15s; }
@@ -491,7 +490,7 @@ footer li a:hover { text-decoration-color: var(--jute); }
 .bp-chaps span { white-space: nowrap; color: var(--ink-soft); font-size: .9rem; }
 .top:not(.scrolled):not(.menu-open *):has(~ main :is(.bp-banner, .d-top)) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) .brand, .top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) .tools ~ *, .top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) nav > ul > li > a, .top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) .sub-btn { color: #fff8ea; }
-.top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) .mk-stone { fill: #fff8ea; } .top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) .mk-river { stroke: #a83f29; }
+.top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) .mk-stone { fill: #fff8ea; }
 .top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) nav > ul > li > a:hover, .top:not(.scrolled):has(~ main :is(.bp-banner, .d-top)) .sub-btn:hover { background: rgb(255 255 255 / .15); }
 
 /* District pages. */
