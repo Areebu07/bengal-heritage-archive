@@ -11,7 +11,7 @@ function write(from, page, o) {
   let t = fs.readFileSync(from, "utf8");
   const put = (re, v) => { if (!re.test(t)) throw new Error(from + " has no " + re); t = t.replace(re, () => v); };
   const url = site + page, title = esc(o.title + " · Waymark Project"), desc = esc(short(o.desc));
-  const pic = fs.existsSync("img/share/" + o.pic + ".jpg") ? site + "img/share/" + o.pic + ".jpg" : site + "img/share.jpg";
+  const pic = fs.existsSync("img/share/" + o.pic + ".jpg") ? site + "img/share/" + o.pic + ".jpg" : site + "img/share/home.jpg";
   t = t.replace(/<link rel="canonical"[^>]*>\n?/, "").replace(/<meta property="og:url"[^>]*>\n?/, "");
   put(/<meta charset="utf-8">/, '<meta charset="utf-8">\n<base href="../">');
   put(/<title>[^<]*<\/title>/, "<title>" + title + '</title>\n<link rel="canonical" href="' + url + '">\n<meta property="og:url" content="' + url + '">');
